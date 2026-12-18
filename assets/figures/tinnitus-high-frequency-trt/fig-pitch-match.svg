@@ -1,0 +1,29 @@
+<svg class="fig-svg" viewBox="0 0 440 262" role="img" aria-labelledby="fig-pitch-match-t" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-pitch-match-t">이명 높이와 청력이 떨어진 높이가 같은 예시</title>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fx-ink"/></marker></defs>
+<line x1="380" x2="380" y1="40" y2="184" class="fx-dash"/>
+<line x1="40" x2="380" y1="190" y2="190" class="fx-axis" marker-end="url(#a2)"/>
+<line x1="40" x2="40" y1="184" y2="196" class="fx-axis"/>
+<text x="40" y="222" class="fx-t fx-s" text-anchor="middle">250</text>
+<line x1="108" x2="108" y1="184" y2="196" class="fx-axis"/>
+<text x="108" y="222" class="fx-t fx-s" text-anchor="middle">500</text>
+<line x1="176" x2="176" y1="184" y2="196" class="fx-axis"/>
+<text x="176" y="222" class="fx-t fx-s" text-anchor="middle">1천</text>
+<line x1="244" x2="244" y1="184" y2="196" class="fx-axis"/>
+<text x="244" y="222" class="fx-t fx-s" text-anchor="middle">2천</text>
+<line x1="312" x2="312" y1="184" y2="196" class="fx-axis"/>
+<text x="312" y="222" class="fx-t fx-s" text-anchor="middle">4천</text>
+<line x1="380" x2="380" y1="184" y2="196" class="fx-axis"/>
+<text x="380" y="222" class="fx-t fx-s" text-anchor="middle">8천</text>
+<text x="30" y="250" class="fx-t fx-xs fx-soft">낮은 소리</text>
+<text x="432" y="250" class="fx-t fx-xs fx-soft" text-anchor="end">높은 소리 (헤르츠)</text>
+<text x="40" y="46" class="fx-t fx-s fx-b">청력검사</text>
+<rect x="40" y="60" width="296" height="30" rx="6" class="fx-ok"/>
+<text x="188" y="81" class="fx-t fx-xs fx-ear" text-anchor="middle">잘 들림</text>
+<rect x="342" y="60" width="78" height="30" rx="6" class="fx-bad"/>
+<text x="381" y="81" class="fx-t fx-xs fx-on" text-anchor="middle">떨어짐</text>
+<text x="40" y="128" class="fx-t fx-s fx-b">이명 높이 검사</text>
+<path d="M330.0 140 q 5 -12 10 0 t 10 0 q 5 -12 10 0 t 10 0 q 5 -12 10 0 t 10 0 q 5 -12 10 0 t 10 0 q 5 -12 10 0 t 10 0" class="fx-wave-crim" transform="translate(0,5)"/>
+<circle cx="380" cy="150" r="9" class="fx-dot-crim"/>
+<text x="368" y="34" class="fx-t fx-xs fx-crim fx-b" text-anchor="end">같은 높이</text>
+</svg>

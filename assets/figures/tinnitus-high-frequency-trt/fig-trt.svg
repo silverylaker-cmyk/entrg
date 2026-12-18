@@ -1,0 +1,25 @@
+<svg class="fig-svg" viewBox="0 0 440 372" role="img" aria-labelledby="fig-trt-t" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-trt-t">빗물 소리로 고음 신호가 늘면 뇌가 확대를 멈추고 이명이 덜 느껴짐</title>
+<defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fx-ink"/></marker></defs>
+<rect x="8" y="8" width="424" height="96" rx="14" class="fx-box"/>
+<text x="30" y="64.0" class="fx-t fx-m fx-b">빗물 소리</text>
+<path d="M152 32.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<path d="M178 52.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<path d="M204 28.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<path d="M230 48.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<path d="M166 68.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<path d="M248 34.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<path d="M216 70.0 q 6 10 0 14 q -6 -4 0 -14z" class="fx-drop"/>
+<text x="280" y="50" class="fx-t fx-s">고음 신호가</text>
+<text x="280" y="74" class="fx-t fx-s">늘어남</text>
+<line x1="220.0" x2="220.0" y1="108" y2="132" class="fx-axis" marker-end="url(#a4)"/>
+<rect x="8" y="138" width="424" height="96" rx="14" class="fx-box"/>
+<text x="30" y="194.0" class="fx-t fx-m fx-b">뇌</text>
+<line x1="142" x2="250" y1="180.0" y2="180.0" class="fx-track"/><line x1="142" x2="180" y1="180.0" y2="180.0" class="fx-track-on"/><circle cx="180" cy="180.0" r="11" class="fx-knob"/><text x="142" y="214.0" class="fx-t fx-xs fx-soft">볼륨</text>
+<text x="280" y="192" class="fx-t fx-s">확대를 멈춤</text>
+<line x1="220.0" x2="220.0" y1="238" y2="262" class="fx-axis" marker-end="url(#a4)"/>
+<rect x="8" y="268" width="424" height="96" rx="14" class="fx-box"/>
+<text x="30" y="324.0" class="fx-t fx-m fx-b">이명</text>
+<path d="M136 316.0 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4" class="fx-wave-crim"/>
+<text x="280" y="322" class="fx-t fx-s">덜 느껴짐</text>
+</svg>

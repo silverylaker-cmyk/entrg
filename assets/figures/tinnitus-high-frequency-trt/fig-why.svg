@@ -1,0 +1,26 @@
+<svg class="fig-svg" viewBox="0 0 440 372" role="img" aria-labelledby="fig-why-t" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-why-t">고음 신호가 줄면 뇌가 볼륨을 올리고, 그때 생기는 잡음이 이명</title>
+<defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fx-ink"/></marker></defs>
+<rect x="8" y="8" width="424" height="96" rx="14" class="fx-box"/>
+<text x="30" y="64.0" class="fx-t fx-m fx-b">귀</text>
+<rect x="142" y="42" width="11" height="30" rx="3" class="fx-bar-ear"/>
+<rect x="160" y="44" width="11" height="28" rx="3" class="fx-bar-ear"/>
+<rect x="178" y="46" width="11" height="26" rx="3" class="fx-bar-ear"/>
+<rect x="196" y="64" width="11" height="8" rx="3" class="fx-bar-ear"/>
+<rect x="214" y="68" width="11" height="4" rx="3" class="fx-bar-ear"/>
+<rect x="232" y="69" width="11" height="3" rx="3" class="fx-bar-ear"/>
+<text x="280" y="50" class="fx-t fx-s">고음 신호가</text>
+<text x="280" y="74" class="fx-t fx-s">적게 올라감</text>
+<line x1="220.0" x2="220.0" y1="108" y2="132" class="fx-axis" marker-end="url(#a3)"/>
+<rect x="8" y="138" width="424" height="96" rx="14" class="fx-box"/>
+<text x="30" y="194.0" class="fx-t fx-m fx-b">뇌</text>
+<line x1="142" x2="250" y1="180.0" y2="180.0" class="fx-track"/><line x1="142" x2="239" y1="180.0" y2="180.0" class="fx-track-on"/><circle cx="239" cy="180.0" r="11" class="fx-knob"/><text x="142" y="214.0" class="fx-t fx-xs fx-soft">볼륨</text>
+<text x="280" y="180" class="fx-t fx-s">고음 쪽</text>
+<text x="280" y="204" class="fx-t fx-s">볼륨을 올림</text>
+<line x1="220.0" x2="220.0" y1="238" y2="262" class="fx-axis" marker-end="url(#a3)"/>
+<rect x="8" y="268" width="424" height="96" rx="14" class="fx-box-crim"/>
+<text x="30" y="324.0" class="fx-t fx-m fx-b">이명</text>
+<path d="M136 316.0 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12 l 6 -12 l 6 12" class="fx-wave-crim"/>
+<text x="280" y="310" class="fx-t fx-s">볼륨을 올릴 때</text>
+<text x="280" y="334" class="fx-t fx-s">생기는 잡음</text>
+</svg>

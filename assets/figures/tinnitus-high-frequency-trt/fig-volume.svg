@@ -1,0 +1,14 @@
+<svg class="fig-svg" viewBox="0 0 440 316" role="img" aria-labelledby="fig-volume-t" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-volume-t">빗물 소리는 이명이 살짝 들릴 정도로 작게</title>
+<rect x="58" y="113" width="64" height="137" rx="8" class="fx-bar-crim"/>
+<text x="90" y="280" class="fx-t fx-s fx-b" text-anchor="middle">이명</text>
+<rect x="188" y="161" width="64" height="89" rx="8" class="fx-bar-ear"/>
+<text x="220" y="280" class="fx-t fx-s fx-b" text-anchor="middle">빗물 소리</text>
+<text x="220" y="304" class="fx-t fx-xs fx-soft" text-anchor="middle">알맞음</text>
+<rect x="318" y="65" width="64" height="185" rx="8" class="fx-bar-ghost"/>
+<text x="350" y="280" class="fx-t fx-s fx-b" text-anchor="middle">빗물 소리</text>
+<text x="350" y="304" class="fx-t fx-xs fx-soft" text-anchor="middle">클 필요 없음</text>
+<line x1="40" x2="420" y1="113" y2="113" class="fx-dash"/>
+<text x="130" y="103" class="fx-t fx-xs fx-crim fx-b">이명 크기</text>
+<line x1="24" x2="430" y1="250" y2="250" class="fx-axis"/>
+</svg>

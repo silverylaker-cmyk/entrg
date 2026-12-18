@@ -1,0 +1,36 @@
+<svg class="fig-svg" viewBox="0 0 440 320" role="img" aria-labelledby="fig-audiogram-t" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-audiogram-t">고음 쪽만 떨어진 청력도 예시</title>
+<line x1="76" x2="416" y1="50" y2="50" class="fx-grid"/>
+<line x1="76" x2="416" y1="102" y2="102" class="fx-grid"/>
+<line x1="76" x2="416" y1="154" y2="154" class="fx-grid"/>
+<line x1="76" x2="416" y1="206" y2="206" class="fx-grid"/>
+<line x1="76" x2="416" y1="258" y2="258" class="fx-grid"/>
+<line x1="76" x2="76" y1="50" y2="258" class="fx-grid"/>
+<text x="76" y="284" class="fx-t fx-s" text-anchor="middle">250</text>
+<line x1="144" x2="144" y1="50" y2="258" class="fx-grid"/>
+<text x="144" y="284" class="fx-t fx-s" text-anchor="middle">500</text>
+<line x1="212" x2="212" y1="50" y2="258" class="fx-grid"/>
+<text x="212" y="284" class="fx-t fx-s" text-anchor="middle">1천</text>
+<line x1="280" x2="280" y1="50" y2="258" class="fx-grid"/>
+<text x="280" y="284" class="fx-t fx-s" text-anchor="middle">2천</text>
+<line x1="348" x2="348" y1="50" y2="258" class="fx-grid"/>
+<text x="348" y="284" class="fx-t fx-s" text-anchor="middle">4천</text>
+<line x1="416" x2="416" y1="50" y2="258" class="fx-grid"/>
+<text x="416" y="284" class="fx-t fx-s" text-anchor="middle">8천</text>
+<text x="66" y="310" class="fx-t fx-xs fx-soft">낮은 소리</text>
+<text x="432" y="310" class="fx-t fx-xs fx-soft" text-anchor="end">높은 소리 (헤르츠)</text>
+<path d="M90 107 Q212 86 340 112 L360 159 Q212 196 90 164 Z" class="fx-band"/>
+<text x="212" y="144" class="fx-t fx-xs fx-ear fx-b" text-anchor="middle">대화 소리가 주로 있는 곳</text>
+<text x="62" y="55" class="fx-t fx-xs fx-soft" text-anchor="end">잘</text>
+<text x="62" y="73" class="fx-t fx-xs fx-soft" text-anchor="end">들림</text>
+<text x="62" y="242" class="fx-t fx-xs fx-soft" text-anchor="end">잘 안</text>
+<text x="62" y="260" class="fx-t fx-xs fx-soft" text-anchor="end">들림</text>
+<path d="M76 76 L144 76 L212 76 L280 89 L348 115 L416 219" class="fx-line-ear"/>
+<circle cx="76" cy="76" r="7" class="fx-dot-ear"/>
+<circle cx="144" cy="76" r="7" class="fx-dot-ear"/>
+<circle cx="212" cy="76" r="7" class="fx-dot-ear"/>
+<circle cx="280" cy="89" r="7" class="fx-dot-ear"/>
+<circle cx="348" cy="115" r="7" class="fx-dot-ear"/>
+<circle cx="416" cy="219" r="9" class="fx-dot-crim"/>
+<text x="400" y="225" class="fx-t fx-s fx-crim fx-b" text-anchor="end">고음 쪽 청력이 떨어짐</text>
+</svg>

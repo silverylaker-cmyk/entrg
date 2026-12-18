@@ -28,9 +28,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://entrg.net"
-CSS_V = "20261109a"
+CSS_V = "20261218a"
 DATA = json.loads((ROOT / "data" / "diseases.json").read_text(encoding="utf-8"))
 COND_DIR = ROOT / "data" / "conditions"
+ART_DIR = ROOT / "data" / "articles"
 
 SITE_NAME = "귀코목 알지"
 SITE_DESC = "귀, 코, 목 안쪽 길을 따라가며 이비인후과 질환의 증상, 검사, 치료를 이비인후과 전문의가 설명하는 의학정보 사이트."
@@ -374,6 +375,146 @@ def build_condition(r, seg, st, c):
     out.write_text(h + body + FOOT, encoding="utf-8")
 
 
+# ---------- 글(article) 페이지 ----------
+FIG_DIR = ROOT / "assets" / "figures"
+
+
+def load_articles():
+    if not ART_DIR.exists():
+        return []
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ART_DIR.glob("*.json"))]
+
+
+def article_path(a):
+    return f"/{a['region']}/{a['slug']}/"
+
+
+def render_article_blocks(a, ind="      "):
+    fdir = FIG_DIR / a["slug"]
+    out, rest = [], []
+
+    def flush():
+        if rest:
+            out.append(render_blocks(rest, ind))
+            rest.clear()
+
+    first_img = True
+    for b in a["body"]:
+        if "svg" in b:
+            flush()
+            svg = (fdir / f"{b['svg']}.svg").read_text(encoding="utf-8").strip()
+            cap = f"\n{ind}  <figcaption>{b['caption']}</figcaption>" if b.get("caption") else ""
+            out.append(f'\n{ind}<figure class="fig">\n{svg}{cap}\n{ind}</figure>')
+        elif "img" in b:
+            flush()
+            src = next((fdir / f"{b['img']}.{ext}" for ext in ("webp", "jpg", "png") if (fdir / f"{b['img']}.{ext}").exists()), None)
+            if not src:
+                print(f"  (그림 없음, 건너뜀: {a['slug']}/{b['img']})")
+                continue
+            rel = "/" + str(src.relative_to(ROOT)).replace("\\", "/")
+            load = 'fetchpriority="high"' if first_img else 'loading="lazy"'
+            first_img = False
+            cap = f"\n{ind}  <figcaption>{b['caption']}</figcaption>" if b.get("caption") else ""
+            out.append(f'\n{ind}<figure class="fig">\n{ind}  <img src="{rel}" alt="{escape(b["alt"])}" {load} decoding="async">{cap}\n{ind}</figure>')
+        elif "note" in b:
+            flush()
+            out.append(f'{ind}<p class="note">{b["note"]}</p>')
+        elif "summary" in b:
+            flush()
+            out.append(f'{ind}<section class="summary" aria-labelledby="summary-title">')
+            out.append(f'{ind}  <h2 id="summary-title">요약</h2>')
+            out.append(f"{ind}  <ul>")
+            out += [f"{ind}    <li>{li}</li>" for li in b["summary"]]
+            out.append(f"{ind}  </ul>")
+            out.append(f"{ind}</section>")
+        else:
+            rest.append(b)
+    flush()
+    return "\n".join(out)
+
+
+def article_jsonld(a, r, url):
+    cond = a["condition"]
+    cid = url + "#condition"
+    page = {
+        "@type": "MedicalWebPage", "@id": url + "#webpage", "url": url, "name": a["seoTitle"],
+        "description": a["metaDescription"], "inLanguage": "ko-KR",
+        "isPartOf": {"@id": WEBSITE}, "breadcrumb": {"@id": url + "#breadcrumb"},
+        "about": {"@id": cid}, "mainEntity": {"@id": cid},
+        "specialty": SPECIALTY,
+        "audience": {"@type": "PeopleAudience", "audienceType": "환자"},
+        "medicalAudience": {"@type": "MedicalAudience", "audienceType": "Patient"},
+        "author": {"@id": PHYSICIAN}, "reviewedBy": {"@id": PHYSICIAN},
+        "datePublished": a["published"], "lastReviewed": a["lastReviewed"], "dateModified": a["dateModified"],
+    }
+    imgs = [b for b in a["body"] if "img" in b]
+    for b in imgs:
+        for ext in ("webp", "jpg", "png"):
+            f = FIG_DIR / a["slug"] / f"{b['img']}.{ext}"
+            if f.exists():
+                page["image"] = f"{SITE}/assets/figures/{a['slug']}/{f.name}"
+                break
+        if "image" in page:
+            break
+    condition = {
+        "@type": "MedicalCondition", "@id": cid, "name": cond["name"],
+        "alternateName": cond["alternateName"], "url": url, "description": cond["description"],
+        "code": [{"@type": "MedicalCode", "code": x["code"], "codingSystem": x["codingSystem"]} for x in cond["codes"]],
+        "relevantSpecialty": SPECIALTY,
+        "associatedAnatomy": {"@type": "AnatomicalStructure", **cond["anatomy"]},
+        "signOrSymptom": [{"@type": "MedicalSymptom", "name": n} for n in cond["symptoms"]],
+        "riskFactor": [{"@type": "MedicalRiskFactor", "name": n} for n in cond["riskFactors"]],
+        "typicalTest": [{"@type": t["type"], "name": t["name"]} for t in cond["tests"]],
+        "possibleTreatment": [{"@type": t["type"], "name": t["name"],
+                               **({"alternateName": t["alternateName"]} if t.get("alternateName") else {})}
+                              for t in cond["treatments"]],
+    }
+    faq = {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"},
+           "mainEntity": [{"@type": "Question", "name": strip_tags(f["q"]),
+                           "acceptedAnswer": {"@type": "Answer", "text": strip_tags(f["a"])}} for f in a["faq"]]}
+    crumbs = breadcrumb(url, [(SITE_NAME, f"{SITE}/"), (r["name"], f"{SITE}/{r['id']}/"), (a["title"], url)])
+    return [page, person_stub(), condition, faq, crumbs]
+
+
+def build_article(a):
+    r = next(x for x in DATA["regions"] if x["id"] == a["region"])
+    path = article_path(a)
+    url = SITE + path
+    h = head(title=f"{a['seoTitle']} | 귀코목 알지", og_title=a["seoTitle"], og_type="article",
+             desc=a["metaDescription"], og_desc=a.get("ogDescription"), url=url,
+             jsonld=ld(article_jsonld(a, r, url)), nav_current=r["id"])
+    faq = "\n".join(f"""        <details>
+          <summary>{f['q']}</summary>
+          <p>{f['a']}</p>
+        </details>""" for f in a["faq"])
+    cta = f'\n      <p class="cta">{a["cta"]}</p>\n' if a.get("cta") else ""
+    body = f"""
+  <main id="main" class="wrap c-{r['id']}">
+    <div class="page-head">
+      <p class="crumbs"><a href="/">귀코목 알지</a><span aria-hidden="true">/</span><a href="/{r['id']}/">{r['name']}</a><span aria-hidden="true">/</span>{escape(a['segment'])}</p>
+      <h1><span class="dot" aria-hidden="true"></span>{a['title']}</h1>
+    </div>
+
+    <article class="article prose">
+{render_article_blocks(a)}
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+{faq}
+      </section>
+{cta}
+      <div class="reviewed">
+        <p><strong>작성·검수</strong> 이비인후과 전문의 <a href="/about/">박종원</a><br>
+        <strong>최종 검수일</strong> <time datetime="{a['lastReviewed']}">{ko_date(a['lastReviewed'])}</time></p>
+      </div>
+    </article>
+  </main>
+"""
+    out = ROOT / path.strip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(h + body + FOOT, encoding="utf-8")
+
+
 # ---------- sitemap, llms.txt ----------
 def build_sitemap():
     urls = [(f"{SITE}/", None), (f"{SITE}/about/", None)]
@@ -381,6 +522,7 @@ def build_sitemap():
     for r, s, st in published_stops():
         c = load_condition(st["slug"])
         urls.append((SITE + stop_path(r, s, st), (c or {}).get("dateModified", st["published"])))
+    urls += [(SITE + article_path(a), a["dateModified"]) for a in load_articles()]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod in urls:
@@ -404,6 +546,10 @@ def build_llms():
         c = load_condition(st["slug"])
         desc = c["metaDescription"] if c else st["symptom"]
         out.append(f"- [{st['name']}]({SITE}{stop_path(r, s, st)}): {desc}")
+    arts = load_articles()
+    if arts:
+        out += ["", "## 글", ""]
+        out += [f"- [{a['title']}]({SITE}{article_path(a)}): {a['metaDescription']}" for a in arts]
     out += ["", "## 작성자", "", f"- [이비인후과 전문의 박종원]({SITE}/about/): 약력과 전문 분야", ""]
     (ROOT / "llms.txt").write_text("\n".join(out), encoding="utf-8")
 
@@ -418,7 +564,11 @@ if __name__ == "__main__":
         if c:
             build_condition(r, s, st, c)
             built.append(st["slug"])
+    arts = []
+    for a in load_articles():
+        build_article(a)
+        arts.append(a["slug"])
     build_sitemap()
     build_llms()
-    print("built: index, hubs", [r["id"] for r in DATA["regions"]], "conditions", built, "sitemap, llms.txt")
+    print("built: index, hubs", [r["id"] for r in DATA["regions"]], "conditions", built, "articles", arts, "sitemap, llms.txt")
     sys.exit(subprocess.call([sys.executable, str(ROOT / "tools" / "check.py")]))
