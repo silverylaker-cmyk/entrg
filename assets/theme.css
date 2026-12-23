@@ -1,0 +1,193 @@
+/*
+  귀코목 알지 — 새 디자인 층 (site.css 뒤에 읽습니다)
+  - site.css의 내용과 구조는 그대로 두고, 그 위에 옷만 갈아입힙니다.
+  - 참고: Apple 건강 앱의 화면 구성 방식(회색 바탕 위 흰 카드, 왼쪽 큰 제목, 둥근 라벨).
+    Apple의 아이콘·이미지·글꼴은 쓰지 않습니다.
+  - 주요색: 딥그린 #17463C, 주황 #E5552B, 하늘색 #7CC4E8.
+    귀·코·목 길 색(파랑·초록·호박색)은 3D 지도와 맞추기 위해 그대로 둡니다.
+*/
+:root {
+  --t-bg: #f2f4f3;
+  --t-card: #ffffff;
+  --t-card-2: #fbfcfb;
+  --t-fill: #eef1f0;
+  --t-ink: #12201c;
+  --t-muted: #5d6a66;
+  --t-faint: #8a9692;
+  --t-line: rgba(18, 32, 28, .08);
+  --t-green: #17463c;
+  --t-green-hover: #0f342c;
+  --t-green-tint: #e5efeb;
+  --t-orange: #e5552b;
+  --t-orange-ink: #b9401c;
+  --t-orange-tint: #fdebe4;
+  --t-sky: #7cc4e8;
+  --t-sky-ink: #1d6b93;
+  --t-sky-tint: #e6f4fb;
+  --t-radius: 22px;
+  --t-radius-lg: 30px;
+  --t-radius-sm: 14px;
+  --t-shadow: 0 1px 2px rgba(18, 32, 28, .04), 0 8px 24px rgba(18, 32, 28, .05);
+  --t-shell: 1240px;
+  /* site.css의 바탕 색을 새 바탕으로 */
+  --paper: var(--t-bg);
+  --paper-2: #e6eae8;
+  --ink: var(--t-ink);
+  --ink-soft: var(--t-muted);
+  --line: #d5ddd9;
+  --focus: var(--t-green);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --t-bg: #0d1813;
+    --t-card: #15231d;
+    --t-card-2: #1a2a23;
+    --t-fill: #1f3029;
+    --t-ink: #e6eeea;
+    --t-muted: #a3b2ac;
+    --t-faint: #7d8d87;
+    --t-line: rgba(230, 238, 234, .1);
+    --t-green: #6cc4a4;
+    --t-green-hover: #8ad4b9;
+    --t-green-tint: #1c3a30;
+    --t-orange: #f07a55;
+    --t-orange-ink: #f39a7d;
+    --t-orange-tint: #3a2119;
+    --t-sky-ink: #8fd0ef;
+    --t-sky-tint: #16303d;
+    --t-shadow: none;
+    --paper: var(--t-bg);
+    --paper-2: #12201a;
+    --ink: var(--t-ink);
+    --ink-soft: var(--t-muted);
+    --line: #2a3b34;
+    --focus: var(--t-green);
+  }
+}
+
+body { background: var(--t-bg); color: var(--t-ink); font-size: 16.5px; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--t-green-tint); }
+:focus-visible { outline-color: color-mix(in srgb, var(--t-green) 55%, transparent); border-radius: 10px; }
+
+/* 머리글: 반투명 막대 + 둥근 메뉴 */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  max-width: none; margin: 0;
+  padding-inline: max(var(--gutter), calc((100% - var(--t-shell)) / 2 + var(--gutter)));
+  background: color-mix(in srgb, var(--t-bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--t-line);
+}
+.wordmark { font-weight: 800; letter-spacing: -.05em; }
+.site-nav { gap: 2px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--t-card) 75%, transparent); box-shadow: inset 0 0 0 1px var(--t-line); }
+.site-nav a { padding: 6px 15px; border-radius: 999px; font-size: 14.5px; color: var(--t-muted); transition: background .18s, color .18s; }
+.site-nav a:hover { color: var(--t-ink); background: var(--t-fill); }
+.site-nav a[aria-current="page"] { border-bottom: 0; background: var(--t-green); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-nav a[aria-current="page"] { color: #0d1813; } }
+
+/* 공통 카드 */
+.t-card { background: var(--t-card); border-radius: var(--t-radius); box-shadow: var(--t-shadow); }
+.t-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--t-green-tint); color: var(--t-green); font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
+
+/* ── 첫 화면: 질문 상자 ── */
+.ask-hero { max-width: var(--t-shell); margin: 0 auto; padding: 24px var(--gutter) 0; }
+.ask-card { background: var(--t-card); border-radius: var(--t-radius-lg); box-shadow: var(--t-shadow); padding: clamp(36px, 6vw, 60px) clamp(20px, 6vw, 72px) clamp(28px, 4vw, 40px); text-align: center; }
+.ask-title { margin: 18px 0 0; font-size: clamp(32px, 5.6vw, 56px); line-height: 1.14; font-weight: 800; letter-spacing: -.045em; }
+.ask-sub { margin: 12px 0 0; color: var(--t-muted); font-size: 17.5px; }
+.ask-box { margin: 28px auto 0; max-width: 720px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 20px; background: var(--t-fill); border-radius: 26px; transition: box-shadow .18s, background .18s; }
+.ask-box:focus-within { background: var(--t-card); box-shadow: inset 0 0 0 2px var(--t-green), 0 10px 30px rgba(23, 70, 60, .1); }
+.ask-box svg { flex: none; color: var(--t-faint); }
+.ask-box input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 13px 0; font: inherit; font-size: 17.5px; color: var(--t-ink); outline: none; }
+.ask-box input::placeholder { color: var(--t-faint); }
+.ask-box button { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--t-green); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .18s, opacity .18s; }
+.ask-box button:hover:not(:disabled) { background: var(--t-green-hover); }
+.ask-box button:disabled { opacity: .3; cursor: default; }
+.ask-examples { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ask-examples button { font: inherit; border: 0; cursor: pointer; background: var(--t-card); color: var(--t-ink); box-shadow: inset 0 0 0 1px var(--t-line); border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 550; transition: background .18s; }
+.ask-examples button:hover { background: var(--t-green-tint); }
+.ask-answer { max-width: 720px; margin: 0 auto; text-align: left; }
+.ask-answer:not(:empty) { margin-top: 26px; }
+.ask-note { margin: 22px auto 0; max-width: 640px; color: var(--t-faint); font-size: 13px; line-height: 1.6; }
+
+.chat-thread { display: grid; gap: 12px; }
+.chat-user { justify-self: end; max-width: 85%; padding: 10px 17px; border-radius: 20px 20px 6px 20px; background: var(--t-green); color: #fff; font-weight: 550; line-height: 1.5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat-user { color: #0d1813; } }
+.answer-card { justify-self: start; width: 100%; max-width: 640px; padding: 20px 22px; border-radius: 6px 22px 22px 22px; background: var(--t-card-2); box-shadow: inset 0 0 0 1px var(--t-line); }
+.answer-card .a-label { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--a-c, var(--t-green)); }
+.answer-card .a-label::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.answer-card h2 { font-size: 20px; line-height: 1.4; font-weight: 750; margin: 0; }
+.answer-card p.a-text { margin: 8px 0 0; color: var(--t-ink); opacity: .86; line-height: 1.7; }
+.answer-card.is-urgent { background: var(--t-orange-tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-orange) 30%, transparent); --a-c: var(--t-orange-ink); }
+.answer-card[data-r="ear"] { --a-c: var(--ear); }
+.answer-card[data-r="nose"] { --a-c: var(--nose); }
+.answer-card[data-r="throat"] { --a-c: var(--throat); }
+.answer-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-link { display: inline-flex; align-items: center; gap: 4px; font: inherit; border: 0; cursor: pointer; padding: 8px 15px; border-radius: 999px; background: var(--t-fill); color: var(--t-ink); font-size: 14px; font-weight: 650; text-decoration: none; transition: filter .18s, background .18s; }
+.chip-link:hover { background: color-mix(in srgb, var(--t-fill) 80%, var(--t-ink) 8%); }
+.chip-link.primary { background: var(--a-c, var(--t-green)); color: #fff; }
+.chip-link.primary:hover { filter: brightness(.92); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip-link.primary { color: #0d1813; } }
+
+/* ── 3D 지도 무대: 밤색 큰 카드 ── */
+.stage-band { max-width: calc(var(--t-shell) - 2 * var(--gutter)); margin: 14px auto 0; border-radius: var(--t-radius-lg); width: calc(100% - 2 * var(--gutter)); }
+.stage-band .hero { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 48px); padding-inline: clamp(20px, 4vw, 48px); }
+.stage-band .stage-kicker { margin: 0 0 14px; }
+.stage-band .stage-kicker .t-pill { background: rgba(255, 255, 255, .08); color: var(--ink); }
+.hero h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.routes-pick a { border-width: 0; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px var(--line); }
+.map.is-guided .m-pin circle { stroke-width: 4; }
+
+/* ── 아래 구역: 흰 카드로 ── */
+.expeditions, .connect, .guide {
+  background: var(--t-card) !important;
+  border-radius: var(--t-radius-lg);
+  box-shadow: var(--t-shadow);
+  max-width: calc(var(--t-shell) - 2 * var(--gutter));
+  width: calc(100% - 2 * var(--gutter));
+  margin: 14px auto 0;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px) !important;
+}
+.guide { margin-bottom: 56px; }
+.section-head h2, .connect h2, .guide h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.035em; }
+.route-col { background: var(--t-card-2); border-radius: var(--t-radius); box-shadow: inset 0 0 0 1px var(--t-line); padding: 22px 22px 18px; }
+.route-col h3 { font-size: 1.5rem; }
+.line .stop::before { background: var(--t-card); }
+.route-col .line .stop::before { background: var(--t-card-2); }
+.line .stop.open::before { background: var(--c); }
+.line .stop a { color: var(--t-ink); }
+.line .stop .soon em { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--t-fill); font-size: .72rem; font-weight: 650; line-height: 1.7; }
+
+/* ── 허브·글 페이지 ── */
+.page-head { padding-top: clamp(28px, 5vw, 56px); }
+.crumbs a { display: inline-block; }
+.page-head h1 { font-size: clamp(34px, 5vw, 48px); letter-spacing: -.04em; }
+.hub-body .line { background: var(--t-card); border-radius: var(--t-radius); box-shadow: var(--t-shadow); padding: 22px 24px 18px; max-width: 40rem; }
+.hub-body .line::before { left: 31px; top: 32px; bottom: 28px; }
+.hub-body .line .seg:first-child { margin-top: 0; }
+.article.prose { background: var(--t-card); border-radius: var(--t-radius-lg); box-shadow: var(--t-shadow); padding: clamp(24px, 4vw, 44px); max-width: 48rem; }
+.article .definition { border-left: 0; padding: 18px 20px; border-radius: var(--t-radius-sm); background: var(--t-fill); }
+.alert { background: var(--t-orange-tint); border-radius: var(--t-radius-sm); }
+.summary { background: var(--t-fill); border-radius: var(--t-radius-sm); }
+.fig .fig-svg { background: var(--t-fill); }
+.faq details { border-color: var(--t-line); }
+.reviewed { border-color: var(--t-line); }
+
+/* 바닥글 */
+.site-footer { background: transparent; border-top: 1px solid var(--t-line); }
+
+@media (max-width: 760px) {
+  .ask-hero { padding-top: 14px; }
+  .ask-card { border-radius: 26px; }
+  .ask-box { padding-left: 14px; border-radius: 22px; }
+  .ask-box input { font-size: 16px; }
+  .ask-box button { width: 44px; height: 44px; }
+  .stage-band, .expeditions, .connect, .guide { border-radius: 26px; width: calc(100% - 24px); }
+  .route-grid { gap: 12px; }
+  .site-nav a { padding: 6px 11px; }
+}
+@media (max-width: 480px) {
+  .site-header { flex-direction: row; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+  .wordmark { font-size: 17px; }
+  .site-nav a { padding: 5px 9px; font-size: 14px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

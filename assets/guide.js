@@ -1,0 +1,183 @@
+// 귀코목 알지 — 첫 화면 질문 상자
+// 서버나 외부 API 없이 브라우저 안에서만 낱말을 대조합니다. 입력한 문장은 저장하지 않습니다.
+// 답이 맞으면 아래 지도에서 해당 길(귀·코·목)을 켭니다.
+(function () {
+  var form = document.getElementById("ask-form");
+  if (!form) return;
+  var input = document.getElementById("ask-input");
+  var send = form.querySelector("button[type=submit]");
+  var out = document.getElementById("ask-answer");
+
+  var REGION = { ear: "귀", nose: "코", throat: "목" };
+
+  // 답변 문장 중 귀·머리목 문장은 원장 확인 문장, 나머지는 검토 전 초안입니다.
+  var TOPICS = {
+    nose: {
+      region: "nose",
+      label: "코 증상 안내",
+      title: "코막힘·콧물·재채기가 반복되나요?",
+      answer: "코막힘·콧물·재채기가 반복된다면 코 탐험로의 비염·부비동 글을 먼저 살펴보세요. 증상이 언제, 얼마나 자주 생기는지 메모해 두면 이비인후과 진료 때 도움이 됩니다.",
+      links: [{ href: "/nose/", label: "코 탐험로 보기" }],
+      extra: [{ when: /축농|부비동|누런코|누런콧물|코가목뒤/, href: "/nose/chronic-sinusitis/", label: "만성 부비동염(축농증) 글" }],
+      keywords: [["코막힘"], ["코가막"], ["코막"], ["콧물"], ["재채기"], ["비염"], ["알레르기"], ["축농"], ["부비동"],
+        ["코가간지"], ["코간지"], ["후비루"], ["냄새"], ["코피"], ["코", 0.5]]
+    },
+    ear: {
+      region: "ear",
+      label: "귀 증상 안내",
+      title: "잘 안 들리거나 귀에서 소리가 나나요?",
+      answer: "듣기 어렵거나 귀울림이 있다면 귀 탐험로의 난청·이명 글을 살펴보세요. 갑자기 한쪽 귀가 잘 안 들리면 기다리지 말고 가능한 빨리 진료를 받으세요.",
+      links: [{ href: "/ear/", label: "귀 탐험로 보기" }],
+      extra: [
+        { when: /이명|귀울림|삐소리|삐-|윙소리|소리가나|매미/, href: "/ear/tinnitus-high-frequency-trt/", label: "고음 쪽 이명 글" },
+        { when: /귀앞|구멍|누공/, href: "/ear/preauricular-fistula/", label: "전이개 누공 글" }
+      ],
+      keywords: [["이명"], ["난청"], ["귀울림"], ["먹먹"], ["안들"], ["잘안들"], ["삐소리"], ["삐-"], ["윙소리"], ["소리가나"],
+        ["매미"], ["보청기"], ["청력"], ["귀앞"], ["누공"], ["어지러"], ["어지럼"], ["빙빙"], ["중이염"], ["귀", 0.5]]
+    },
+    throat: {
+      region: "throat",
+      label: "목 증상 안내",
+      title: "목의 혹, 쉰 목소리, 낫지 않는 입안 상처가 있나요?",
+      answer: "목이나 턱 아래의 혹, 오래가는 쉰 목소리, 잘 낫지 않는 입안 상처가 있다면 목 탐험로를 살펴보세요. 몇 주 넘게 계속되면 이비인후과 진료를 받아 보세요.",
+      links: [{ href: "/throat/", label: "목 탐험로 보기" }],
+      extra: [],
+      keywords: [["혹"], ["멍울"], ["덩어리"], ["쉰목소리"], ["목소리"], ["목이쉬"], ["목쉼"], ["입안"], ["혀"], ["구내염"],
+        ["삼키"], ["이물감"], ["편도"], ["침샘"], ["암"], ["종양"], ["목", 0.5]]
+    },
+    sleep: {
+      region: "throat",
+      label: "잠잘 때 숨길 안내",
+      title: "코골이나 자다가 숨이 멈춘다는 말을 들었나요?",
+      answer: "코골이와 수면무호흡은 목 탐험로의 '잠잘 때의 숨길'에 모여 있어요.",
+      links: [{ href: "/throat/", label: "목 탐험로 보기" }],
+      extra: [],
+      keywords: [["코골"], ["코를골"], ["수면무호흡"], ["무호흡"], ["숨이멈"], ["잘때숨"], ["자다가숨"]]
+    },
+    visit: {
+      label: "시간·위치 문의",
+      title: "이 사이트는 병원이 아니에요",
+      answer: "이 사이트는 귀·코·목 건강 정보를 모아 둔 곳이어서 진료 시간, 위치, 예약은 안내하지 않습니다. 증상이 계속되면 가까운 이비인후과에 문의해 보세요.",
+      links: [{ href: "/about/", label: "이 사이트 소개" }],
+      extra: [],
+      keywords: [["진료시간"], ["몇시"], ["시간"], ["휴진"], ["주말"], ["토요일"], ["일요일"], ["공휴일"], ["점심"], ["위치"],
+        ["주소"], ["주차"], ["오시는길"], ["예약"], ["접수"], ["대기"], ["어디", 0.5]]
+    }
+  };
+
+  var EMERGENCY = ["숨이안", "숨을못", "숨쉬기힘", "숨쉬기어", "호흡곤란", "숨막", "피가멈추지", "피가안멈", "코피가안멈", "피를토", "의식", "쓰러"];
+  var URGENT = ["갑자기안들", "갑자기들리지", "갑자기한쪽", "얼굴이마비", "얼굴마비", "입이돌아", "얼굴한쪽"];
+
+  function match(q) {
+    // "혹시"의 "혹"이 혹(덩어리)으로 잡히지 않게 먼저 지웁니다.
+    var t = q.replace(/\s+/g, "").replace(/혹시/g, "");
+    if (!t) return null;
+    if (EMERGENCY.some(function (w) { return t.indexOf(w) > -1; })) return { kind: "emergency", text: t };
+    if (URGENT.some(function (w) { return t.indexOf(w) > -1; })) return { kind: "urgent", text: t };
+    var best = null;
+    Object.keys(TOPICS).forEach(function (k) {
+      var s = TOPICS[k].keywords.reduce(function (sum, kw) { return sum + (t.indexOf(kw[0]) > -1 ? (kw[1] || 1) : 0); }, 0);
+      if (s > 0 && (!best || s > best.score)) best = { topic: k, score: s };
+    });
+    if (!best) return { kind: "none", text: t };
+    return { kind: "topic", topic: best.topic, text: t };
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function link(href, label, primary) {
+    var a = el("a", "chip-link" + (primary ? " primary" : ""), label);
+    a.href = href;
+    return a;
+  }
+  function mapButton(r) {
+    var b = el("button", "chip-link", "지도에서 " + REGION[r] + " 보기");
+    b.type = "button";
+    b.addEventListener("click", function () {
+      focusRegion(r);
+      var m = document.getElementById("map");
+      if (m) m.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    });
+    return b;
+  }
+
+  // 아래 지도(그림·3D)에서 해당 길을 켭니다. 지도를 직접 만지면 그쪽이 우선합니다.
+  function focusRegion(r) {
+    var map = document.getElementById("map");
+    if (!map) return;
+    map.classList.toggle("is-guided", !!r);
+    if (r) map.setAttribute("data-focus", r); else map.removeAttribute("data-focus");
+    document.querySelectorAll(".routes-pick a[data-route]").forEach(function (a) {
+      var on = a.getAttribute("data-route") === r;
+      a.classList.toggle("is-on", on);
+      if (on) {
+        try { a.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" })); } catch (e) {}
+      }
+    });
+  }
+
+  function render(q, res) {
+    out.textContent = "";
+    var thread = el("div", "chat-thread");
+    thread.appendChild(el("p", "chat-user", q));
+    var card = el("div", "answer-card");
+    var links = el("div", "answer-links");
+    if (res.kind === "emergency") {
+      card.classList.add("is-urgent");
+      card.appendChild(el("p", "a-label", "응급"));
+      card.appendChild(el("h2", null, "지금 바로 119에 연락하세요."));
+      card.appendChild(el("p", "a-text", "숨쉬기 어렵거나 피가 멈추지 않거나 의식이 흐려지면 기다리지 말고 119에 연락하세요."));
+      links.appendChild(link("tel:119", "119 전화", true));
+      focusRegion(null);
+    } else if (res.kind === "urgent") {
+      card.classList.add("is-urgent");
+      card.appendChild(el("p", "a-label", "빠른 진료"));
+      card.appendChild(el("h2", null, "가능한 빨리 진료를 받으세요."));
+      card.appendChild(el("p", "a-text", "갑자기 한쪽 귀가 잘 안 들리거나 얼굴 한쪽이 움직이지 않으면 기다리지 말고 가능한 빨리 진료를 받으세요."));
+      var r0 = /얼굴|입이돌아/.test(res.text) ? null : "ear";
+      if (r0) { links.appendChild(link("/ear/", "귀 탐험로 보기", false)); focusRegion(r0); } else focusRegion(null);
+    } else if (res.kind === "topic") {
+      var d = TOPICS[res.topic];
+      if (d.region) card.setAttribute("data-r", d.region);
+      card.appendChild(el("p", "a-label", d.label));
+      card.appendChild(el("h2", null, d.title));
+      card.appendChild(el("p", "a-text", d.answer));
+      var extra = d.extra.filter(function (x) { return x.when.test(res.text); });
+      extra.forEach(function (x, i) { links.appendChild(link(x.href, x.label, i === 0)); });
+      d.links.forEach(function (x) { links.appendChild(link(x.href, x.label, extra.length === 0)); });
+      if (d.region) { links.appendChild(mapButton(d.region)); focusRegion(d.region); } else focusRegion(null);
+    } else {
+      card.appendChild(el("p", "a-label", "안내"));
+      card.appendChild(el("h2", null, "맞는 안내를 찾지 못했어요."));
+      card.appendChild(el("p", "a-text", "증상을 조금 다르게 적어 보거나, 아래 귀·코·목 탐험로에서 직접 찾아보세요."));
+      ["ear", "nose", "throat"].forEach(function (r) { links.appendChild(link("/" + r + "/", REGION[r] + " 탐험로", false)); });
+      focusRegion(null);
+    }
+    if (links.childNodes.length) card.appendChild(links);
+    thread.appendChild(card);
+    out.appendChild(thread);
+  }
+
+  function ask(q) {
+    q = q.trim();
+    if (!q) return;
+    render(q, match(q));
+  }
+
+  function sync() { send.disabled = !input.value.trim(); }
+  input.addEventListener("input", sync);
+  sync();
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ask(input.value);
+    input.value = "";
+    sync();
+  });
+  document.querySelectorAll("[data-ask]").forEach(function (b) {
+    b.addEventListener("click", function () { ask(b.getAttribute("data-ask")); });
+  });
+})();

@@ -12,10 +12,11 @@
   <meta property="og:description" content="귀, 코, 목 안쪽으로 떠나는 탐험. 이비인후과 질환을 전문의가 하나씩 짚어 드립니다.">
   <meta property="og:url" content="https://entrg.net/">
   <meta property="og:locale" content="ko_KR">
-  <meta name="theme-color" content="#0a1521">
+  <meta name="theme-color" content="#f2f4f3">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v=20261218a">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261223a">
   <script type="importmap">
   { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
@@ -121,7 +122,7 @@
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <header class="site-header on-stage">
+  <header class="site-header">
     <a class="wordmark" href="/"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>귀코목 알지</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="/ear/">귀</a>
@@ -132,9 +133,32 @@
   </header>
 
   <main id="main">
+    <section class="ask-hero" aria-labelledby="ask-title">
+      <div class="ask-card">
+        <span class="t-pill">귀·코·목 건강 정보</span>
+        <h2 class="ask-title" id="ask-title">귀·코·목, 무엇이 궁금하세요?</h2>
+        <p class="ask-sub">불편한 점을 적으면 맞는 안내를 찾아 드려요.</p>
+        <form class="ask-box" id="ask-form" role="search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="ask-input">궁금한 증상</label>
+          <input id="ask-input" type="text" autocomplete="off" enterkeyhint="send" placeholder="예: 코막힘이 3주째 계속돼요">
+          <button type="submit" aria-label="안내 찾기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+        </form>
+        <div class="ask-examples" aria-label="예시 질문">
+          <button type="button" data-ask="코막힘이 오래가요">코막힘이 오래가요</button>
+          <button type="button" data-ask="귀에서 소리가 나요">귀에서 소리가 나요</button>
+          <button type="button" data-ask="목에 혹이 만져져요">목에 혹이 만져져요</button>
+          <button type="button" data-ask="목소리가 쉬었어요">목소리가 쉬었어요</button>
+        </div>
+        <div class="ask-answer" id="ask-answer" aria-live="polite"></div>
+        <p class="ask-note">일반 안내이며 진단이 아닙니다. 입력한 내용은 저장되지 않습니다. 숨쉬기 어렵거나 피가 멈추지 않으면 119에 연락하세요.</p>
+      </div>
+    </section>
+
     <div class="stage-band on-stage">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
+        <p class="stage-kicker"><span class="t-pill">얼굴 지도로 찾기</span></p>
         <h1 id="hero-title"><span>귀, 코, 목</span><span>안쪽으로 떠나는</span><span class="acc">탐험</span></h1>
         <p class="lede">소리가 들어오는 길, 숨이 지나는 길, 목소리가 나오는 길. 이비인후과 전문의가 그 길 위에서 생기는 질환을 하나씩 짚어 드립니다.</p>
         <div class="routes-pick">
@@ -339,6 +363,7 @@
   </footer>
 
   <script src="/assets/hero.js?v=20261109a" defer></script>
+  <script src="/assets/guide.js?v=20261223a" defer></script>
   <script type="module" src="/assets/hero3d.js?v=20261109a"></script>
 </body>
 </html>

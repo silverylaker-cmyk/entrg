@@ -55,10 +55,11 @@ HEAD = """<!doctype html>
   <meta property="og:description" content="{og_desc}">
   <meta property="og:url" content="{url}">
   <meta property="og:locale" content="ko_KR">
-  <meta name="theme-color" content="#edf1ee">
+  <meta name="theme-color" content="#f2f4f3">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v={css_v}">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261223a">
   <script>try{{var a=sessionStorage.getItem("entrg-arrive");if(a){{sessionStorage.removeItem("entrg-arrive");document.documentElement.classList.add("arrive","arrive-"+a)}}}}catch(e){{}}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
