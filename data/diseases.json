@@ -9,6 +9,7 @@
         {
           "name": "바깥귀",
           "stops": [
+            { "n": 31, "name": "전이개 누공", "slug": "preauricular-fistula", "symptom": "귀 앞 작은 구멍, 냄새나 분비물", "article": "preauricular-fistula" },
             { "n": 21, "name": "외이도염", "slug": "otitis-externa", "symptom": "귀 가려움, 통증, 귀를 당기면 아픔" }
           ]
         },
@@ -24,7 +25,7 @@
           "name": "달팽이관",
           "stops": [
             { "n": 16, "name": "돌발성 난청", "slug": "sudden-hearing-loss", "symptom": "갑자기 한쪽 귀가 안 들림, 먹먹함, 이명" },
-            { "n": 17, "name": "이명", "slug": "tinnitus", "symptom": "외부 소리 없이 들리는 소리" }
+            { "n": 17, "name": "이명", "slug": "tinnitus", "symptom": "외부 소리 없이 들리는 소리", "article": "tinnitus-high-frequency-trt" }
           ]
         },
         {

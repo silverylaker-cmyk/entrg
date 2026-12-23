@@ -15,6 +15,7 @@
 새 질환 발행
   1. data/conditions/chronic-sinusitis.json 을 복사해 <slug>.json 작성
   2. data/diseases.json 해당 항목에 "published": "YYYY-MM-DD" 추가
+     (질환 페이지 대신 글이 있으면 "article": "<글 slug>" 를 달면 목록에서 그 글이 열린다)
   3. python3 tools/build.py
 
 사용: python3 tools/build.py
@@ -121,6 +122,15 @@ def stop_path(region, seg, stop):
     return f"/{base}/{stop['slug']}/"
 
 
+def stop_href(region, seg, stop):
+    """목록에서 이 질환을 여는 주소. 질환 페이지가 있으면 그것, 없고 글이 연결돼 있으면 글."""
+    if stop.get("published"):
+        return stop_path(region, seg, stop)
+    if stop.get("article"):
+        return f"/{region['id']}/{stop['article']}/"
+    return None
+
+
 def published_stops():
     for r in DATA["regions"]:
         for s in r["segments"]:
@@ -164,8 +174,8 @@ def route_list(region, with_symptom=False, indent="        "):
         for st in seg["stops"]:
             name = escape(st["name"])
             sym = f'<span class="sym">{escape(st["symptom"])}</span>' if with_symptom else ""
-            if st.get("published"):
-                href = stop_path(region, seg, st)
+            href = stop_href(region, seg, st)
+            if href:
                 lines.append(f'{indent}  <li class="stop open"><a href="{href}">{name}</a>{sym}</li>')
             else:
                 lines.append(f'{indent}  <li class="stop"><span class="soon">{name}<em>준비 중</em></span>{sym}</li>')
@@ -220,9 +230,10 @@ def build_hub(r):
     items = []
     for s in r["segments"]:
         for st in s["stops"]:
-            if st.get("published"):
+            href = stop_href(r, s, st)
+            if href:
                 items.append({"@type": "ListItem", "position": len(items) + 1,
-                              "url": SITE + stop_path(r, s, st), "name": st["name"]})
+                              "url": SITE + href, "name": st["name"]})
     page = {"@type": "CollectionPage", "@id": url + "#webpage", "url": url,
             "name": f"{r['name']} 질환 안내", "description": desc, "inLanguage": "ko-KR",
             "isPartOf": {"@id": WEBSITE}, "breadcrumb": {"@id": url + "#breadcrumb"},
