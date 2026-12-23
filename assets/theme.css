@@ -107,7 +107,7 @@ body { background: var(--t-bg); color: var(--t-ink); font-size: 16.5px; -webkit-
 .ask-examples button:hover { background: var(--t-green-tint); }
 .ask-answer { max-width: 720px; margin: 0 auto; text-align: left; }
 .ask-answer:not(:empty) { margin-top: 26px; }
-.ask-note { margin: 22px auto 0; max-width: 640px; color: var(--t-faint); font-size: 13px; line-height: 1.6; }
+.ask-note { margin: 22px auto 0; max-width: 640px; color: var(--t-muted); font-size: 13px; line-height: 1.6; }
 
 .chat-thread { display: grid; gap: 12px; }
 .chat-user { justify-self: end; max-width: 85%; padding: 10px 17px; border-radius: 20px 20px 6px 20px; background: var(--t-green); color: #fff; font-weight: 550; line-height: 1.5; }

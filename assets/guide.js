@@ -70,6 +70,7 @@
   var BREATH = /숨이안|숨을못|숨을?.{0,4}못쉬|숨을쉴수가없|숨을쉴수없|숨쉬기(가)?(힘|어려|어렵|곤란)|호흡곤란|호흡이곤란|숨(이)?.{0,2}막|숨이(가빠|차)(서|고)?.{0,4}(못|힘들|쓰러|어지)/;
   var EMERGENCY = [
     /피가?(안멈|안멎|멈추지|멎지|멈추질|멎질)|피를토|피토/,
+    /피(가|를)?섞인.{0,6}(토|뱉|나와|나오|나요|기침)|(가래|기침|침)(에|에서|할때|하면|하다가|하는데)?.{0,4}(피가|피를|피)(섞|나|토|뱉|묻)|피가래|각혈|객혈|토혈|피를?쏟/,
     /(피|코피|출혈).{0,12}(안멈|안멎|멈추지않|멎지않|멈추질않|멎질않)/,
     /의식|쓰러|기절|실신|정신을잃/,
     /말이어눌|발음이어눌|말이꼬|팔다리에힘|팔에힘|다리에힘|한쪽팔|한쪽다리/,
@@ -197,4 +198,31 @@
   document.querySelectorAll("[data-ask]").forEach(function (b) {
     b.addEventListener("click", function () { ask(b.getAttribute("data-ask")); });
   });
+})();
+
+// 대문 휴대폰 화면: 귀·코·목 목록에서 글이 있는 질환을 먼저 보여 주고, 준비 중인 질환은 단추로 펼칩니다.
+(function () {
+  var mq = (typeof window !== "undefined" && window.matchMedia) ? window.matchMedia("(max-width: 880px)") : null;
+  if (!mq) return;
+  var cols = Array.prototype.slice.call(document.querySelectorAll(".route-col"));
+  cols.forEach(function (col) {
+    var btn = col.querySelector(".more-soon");
+    if (!btn) return;
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      var open = col.classList.toggle("folded") === false;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "글이 있는 질환만 보기" : label;
+    });
+  });
+  function apply() {
+    cols.forEach(function (col) {
+      var btn = col.querySelector(".more-soon");
+      if (!btn) return;
+      if (mq.matches) { col.classList.add("folded"); btn.hidden = false; btn.setAttribute("aria-expanded", "false"); }
+      else { col.classList.remove("folded"); btn.hidden = true; }
+    });
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply);
 })();

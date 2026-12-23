@@ -408,6 +408,9 @@ html.arrive main { animation: arriveRise .7s cubic-bezier(.2,.7,.2,1) .15s both;
   .map-card.on { display: block; }
   .route-grid { grid-template-columns: 1fr; }
   .connect, .guide { grid-template-columns: 1fr; }
+  /* 대문 휴대폰: 글이 있는 질환 먼저. 항목과 주소는 그대로 두고 화면에서만 접습니다. */
+  .route-col.folded .line .stop:not(.open), .route-col.folded .line .seg:not(.has-open) { display: none; }
+  .route-col .more-soon:not([hidden]) { display: block; margin: 10px 0 0 30px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--t-fill, rgba(0,0,0,.06)); color: inherit; font: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; }
 }
 @media (max-width: 480px) {
   body { font-size: 16px; }

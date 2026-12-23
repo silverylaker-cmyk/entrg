@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://entrg.net"
-CSS_V = "20261218a"
+CSS_V = "20261223a"
 DATA = json.loads((ROOT / "data" / "diseases.json").read_text(encoding="utf-8"))
 COND_DIR = ROOT / "data" / "conditions"
 ART_DIR = ROOT / "data" / "articles"
@@ -59,7 +59,7 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v={css_v}">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261223a">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261223b">
   <script>try{{var a=sessionStorage.getItem("entrg-arrive");if(a){{sessionStorage.removeItem("entrg-arrive");document.documentElement.classList.add("arrive","arrive-"+a)}}}}catch(e){{}}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
@@ -170,8 +170,11 @@ def breadcrumb(url, items):
 # ---------- 대문 ----------
 def route_list(region, with_symptom=False, indent="        "):
     lines = [f'{indent}<ol class="line {region["id"]}">']
+    soon = 0
     for seg in region["segments"]:
-        lines.append(f'{indent}  <li class="seg" aria-hidden="true">{escape(seg["name"])}</li>')
+        has_open = any(stop_href(region, seg, st) for st in seg["stops"])
+        seg_cls = "seg has-open" if has_open else "seg"
+        lines.append(f'{indent}  <li class="{seg_cls}" aria-hidden="true">{escape(seg["name"])}</li>')
         for st in seg["stops"]:
             name = escape(st["name"])
             sym = f'<span class="sym">{escape(st["symptom"])}</span>' if with_symptom else ""
@@ -180,7 +183,11 @@ def route_list(region, with_symptom=False, indent="        "):
                 lines.append(f'{indent}  <li class="stop open"><a href="{href}">{name}</a>{sym}</li>')
             else:
                 lines.append(f'{indent}  <li class="stop"><span class="soon">{name}<em>준비 중</em></span>{sym}</li>')
+                soon += 1
     lines.append(f"{indent}</ol>")
+    if soon and not with_symptom:
+        # 대문 휴대폰 화면: 글이 있는 질환만 먼저 보이고, 준비 중인 질환은 이 단추로 펼칩니다(guide.js).
+        lines.append(f'{indent}<button type="button" class="more-soon" hidden aria-expanded="false">준비 중인 질환 {soon}개 더 보기</button>')
     return "\n".join(lines)
 
 
@@ -427,7 +434,14 @@ def render_article_blocks(a, ind="      "):
             load = 'fetchpriority="high"' if first_img else 'loading="lazy"'
             first_img = False
             cap = f"\n{ind}  <figcaption>{b['caption']}</figcaption>" if b.get("caption") else ""
-            out.append(f'\n{ind}<figure class="fig">\n{ind}  <img src="{rel}" alt="{escape(b["alt"])}" {load} decoding="async">{cap}\n{ind}</figure>')
+            dim = ""
+            try:
+                from PIL import Image
+                with Image.open(src) as im:
+                    dim = f' width="{im.width}" height="{im.height}"'
+            except Exception:
+                pass
+            out.append(f'\n{ind}<figure class="fig">\n{ind}  <img src="{rel}" alt="{escape(b["alt"])}"{dim} {load} decoding="async">{cap}\n{ind}</figure>')
         elif "note" in b:
             flush()
             out.append(f'{ind}<p class="note">{b["note"]}</p>')
