@@ -65,7 +65,8 @@
     }
   };
 
-  var EMERGENCY = ["숨이안", "숨을못", "숨쉬기힘", "숨쉬기어", "호흡곤란", "숨막", "피가멈추지", "피가안멈", "코피가안멈", "피를토", "의식", "쓰러"];
+  var EMERGENCY = ["숨이안", "숨을못", "숨쉬기힘", "숨쉬기어", "호흡곤란", "숨막", "피가멈추지", "피가안멈", "코피가안멈", "피를토", "의식", "쓰러",
+    "말이어눌", "발음이어눌", "말이꼬", "팔다리에힘", "팔에힘", "다리에힘", "한쪽팔", "한쪽다리"];
   var URGENT = ["갑자기안들", "갑자기들리지", "갑자기한쪽", "얼굴이마비", "얼굴마비", "입이돌아", "얼굴한쪽"];
 
   function match(q) {
@@ -137,7 +138,7 @@
       card.classList.add("is-urgent");
       card.appendChild(el("p", "a-label", "빠른 진료"));
       card.appendChild(el("h2", null, "가능한 빨리 진료를 받으세요."));
-      card.appendChild(el("p", "a-text", "갑자기 한쪽 귀가 잘 안 들리거나 얼굴 한쪽이 움직이지 않으면 기다리지 말고 가능한 빨리 진료를 받으세요."));
+      card.appendChild(el("p", "a-text", "갑자기 한쪽 귀가 잘 안 들리거나 얼굴 한쪽이 움직이지 않으면 기다리지 말고 가능한 빨리 진료를 받으세요. 말이 어눌하거나 팔다리에 힘이 빠지면 119에 연락하세요."));
       var r0 = /얼굴|입이돌아/.test(res.text) ? null : "ear";
       if (r0) { links.appendChild(link("/ear/", "귀 탐험로 보기", false)); focusRegion(r0); } else focusRegion(null);
     } else if (res.kind === "topic") {
