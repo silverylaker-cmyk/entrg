@@ -146,16 +146,42 @@ html[data-fm="a"] .stage-band.fm-dark {
   html[data-fm="a"] .m-pin text { font-size: 25px; }
 }
 
-/* 부위 버튼 → 길 표지판(왼쪽 색 띠, 길 이름, 오른쪽 화살표), 한 줄에 하나 */
-html[data-fm="a"] .stage-band .routes-pick { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; max-width: 400px; }
-html[data-fm="a"] .stage-band .routes-pick a {
-  position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 12px;
-  min-height: 56px; padding: 15px 46px 15px 24px; border-radius: 14px;
-  font-size: 17.5px; font-weight: 750; white-space: normal; overflow: hidden; flex: none;
+/* 부위 버튼 → 노선표(색 원 안에 부위 이름, 길 이름, 오른쪽 화살표). 줄로 나눈 목록, 카드 없음 */
+html[data-fm="a"] .stage-band .routes-pick { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; max-width: 420px; border-top: 1.5px solid color-mix(in srgb, var(--t-ink) 14%, transparent); }
+html[data-fm="a"] .stage-band .routes-pick a,
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a {
+  position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 1px; align-items: center; align-content: center; justify-content: stretch;
+  min-height: 68px; padding: 10px 52px 10px 6px; border-radius: 0; background: transparent; box-shadow: none;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--t-ink) 14%, transparent);
+  color: var(--t-ink); font-size: 18px; font-weight: 750; white-space: normal; overflow: visible; flex: none;
 }
-html[data-fm="a"] .stage-band .routes-pick a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; height: auto; border-radius: 0; box-shadow: none; background: var(--c); translate: none; }
-html[data-fm="a"] .stage-band .routes-pick a::after { content: "→"; position: absolute; right: 18px; top: 50%; translate: 0 -52%; font-weight: 600; opacity: .7; }
-html[data-fm="a"] .stage-band .routes-pick .rp-sub { display: inline; font-size: 15px; font-weight: 500; opacity: .8; }
+html[data-fm="a"] .stage-band .routes-pick a::before {
+  content: attr(data-k) / ""; position: static; grid-row: 1 / span 2; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff;
+  font-size: 19px; font-weight: 800; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); translate: none;
+}
+html[data-fm="a"] .stage-band .routes-pick a::after {
+  content: "→"; position: absolute; right: 8px; top: 50%; translate: 0 -50%;
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--t-ink) 22%, transparent); font-weight: 700; font-size: 17px; opacity: 1;
+}
+html[data-fm="a"] .stage-band .routes-pick .rp-t { grid-column: 2; line-height: 1.25; }
+html[data-fm="a"] .stage-band .routes-pick .rp-sub { display: block; grid-column: 2; font-size: 15.5px; font-weight: 500; color: var(--t-muted); line-height: 1.3; opacity: 1; }
+html[data-fm="a"] .stage-band .routes-pick a:hover,
+html[data-fm="a"] .stage-band .routes-pick a:focus-visible,
+html[data-fm="a"] .stage-band .routes-pick a.is-on,
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a:hover,
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a:focus-visible,
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a.is-on { background: color-mix(in srgb, var(--c) 9%, transparent); color: var(--t-ink); }
+html[data-fm="a"] .stage-band .routes-pick a:hover::after,
+html[data-fm="a"] .stage-band .routes-pick a:focus-visible::after,
+html[data-fm="a"] .stage-band .routes-pick a.is-on::after { background: var(--c); border-color: var(--c); color: #fff; }
+html[data-fm="a"] .stage-band.fm-dark .routes-pick { border-top-color: rgba(255,255,255,.18); }
+html[data-fm="a"] .stage-band.fm-dark .routes-pick a { color: #fff; border-bottom-color: rgba(255,255,255,.18); }
+html[data-fm="a"] .stage-band.fm-dark .routes-pick .rp-sub { color: rgba(255,255,255,.78); }
+html[data-fm="a"] .stage-band.fm-dark .routes-pick a::after { border-color: rgba(255,255,255,.35); }
+html[data-fm="a"] .stage-band.fm-dark .routes-pick a:hover,
+html[data-fm="a"] .stage-band.fm-dark .routes-pick a.is-on { background: rgba(255,255,255,.08); color: #fff; }
 @media (max-width: 880px) {
   html[data-fm="a"] .stage-band .routes-pick { max-width: none; }
 }
@@ -184,3 +210,14 @@ html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass text { fill: var(--t-mute
 .fm-card .mc-fact { font-size: 14.5px; }
 .fm-card .mc-cta { font-size: 16px; }
 .fm-card { width: min(284px, 48%); }
+
+/* 비교안(기본 꺼짐): 휴대폰 처음 화면에 주요 이름표 4개를 미리 보이기. html에 data-lbl="some"을 달면 켜짐 */
+@media (max-width: 880px) {
+  html[data-fm="a"][data-lbl="some"] .map:not([data-focus]) .m-stop.key.ear text { translate: 16px 4px; }
+  html[data-fm="a"][data-lbl="some"] .map:not([data-focus]) .m-stop.key text { opacity: 1; font-size: 20px; font-weight: 750; fill: var(--t-ink, #17201d); stroke-width: 6px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-fm="a"] .stage-band .routes-pick a::before { color: #0d1813; }
+  :root:not([data-theme="light"])[data-fm="a"] .stage-band .routes-pick a:hover::after,
+  :root:not([data-theme="light"])[data-fm="a"] .stage-band .routes-pick a.is-on::after { color: #0d1813; }
+}

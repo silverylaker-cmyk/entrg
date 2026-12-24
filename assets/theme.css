@@ -250,7 +250,9 @@ body { font-size: 17.5px; }
 .article .summary li:first-child { border-top: 0; }
 .article .summary li::before { content: counter(sm); position: absolute; left: 0; top: 13px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; color: #fff; background: var(--pc, var(--t-green)); }
 /* 바로 진료 상자: 주황 띠 + 굵은 제목 */
-.article .alert { border-left: 6px solid var(--throat); border-radius: 14px; padding: 18px 20px; }
+.article .alert { border: 2px solid color-mix(in srgb, var(--throat) 55%, transparent); border-radius: 18px; padding: 18px 22px 16px; }
+.article .alert h2 { display: flex; align-items: center; gap: 10px; }
+.article .alert h2::before { content: "!" / ""; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--throat); color: #fff; font-size: 18px; font-weight: 800; }
 .article .alert h2 { color: var(--t-ink); }
 @media (prefers-color-scheme: dark) {
   .article .note { color: var(--t-ink); }
@@ -264,16 +266,26 @@ body { font-size: 17.5px; }
 .bio ul:first-of-type li { position: relative; padding: 6px 0 6px 30px; margin: 0; }
 .bio ul:first-of-type li::before { content: ""; position: absolute; left: 1px; top: 14px; width: 15px; height: 15px; border-radius: 50%; background: var(--t-card, #fff); border: 3px solid var(--t-green); box-sizing: border-box; }
 /* 404: 세 갈래 길 표지판 */
-.lost-routes { display: grid; gap: 10px; max-width: 440px; margin: 26px 0 22px; }
-.lost-routes a { position: relative; display: flex; align-items: baseline; gap: 12px; padding: 16px 46px 16px 24px; border-radius: 14px; background: var(--t-fill); color: var(--t-ink); text-decoration: none; overflow: hidden; font-size: 18px; }
-.lost-routes a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
-.lost-routes a::after { content: "→"; position: absolute; right: 18px; top: 50%; translate: 0 -52%; opacity: .7; }
-.lost-routes b { font-weight: 800; }
-.lost-routes span { font-size: 15.5px; color: var(--t-muted); }
-.lost-routes a:hover, .lost-routes a:focus-visible { background: var(--c); color: #fff; }
-.lost-routes a:hover span, .lost-routes a:focus-visible span { color: #fff; }
+.lost-routes { display: grid; gap: 0; max-width: 440px; margin: 26px 0 22px; border-top: 1.5px solid color-mix(in srgb, var(--t-ink) 14%, transparent); }
+.lost-routes a { position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; min-height: 68px; padding: 10px 52px 10px 6px; border-bottom: 1.5px solid color-mix(in srgb, var(--t-ink) 14%, transparent); color: var(--t-ink); text-decoration: none; font-size: 18px; }
+.lost-routes b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; font-size: 19px; font-weight: 800; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); }
+.lost-routes span { font-size: 17px; font-weight: 650; color: var(--t-ink); }
+.lost-routes a::after { content: "→" / ""; position: absolute; right: 8px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--t-ink) 22%, transparent); font-weight: 700; }
+.lost-routes a:hover, .lost-routes a:focus-visible { background: color-mix(in srgb, var(--c) 9%, transparent); }
+.lost-routes a:hover::after, .lost-routes a:focus-visible::after { background: var(--c); border-color: var(--c); color: #fff; }
 /* 3회차: 두 줄 제목에서도 점은 첫 줄 옆에 */
 .page-head h1 { align-items: flex-start; }
 .page-head h1 .dot { margin-top: .36em; }
 /* 3회차: 정의 문단도 회색 상자 대신 큰 굵은 첫 문단 */
 .article .definition { background: transparent; padding: 0; border: 0; border-radius: 0; margin: 0 0 1.4em; font-size: 1.12em; line-height: 1.65; font-weight: 700; color: var(--t-ink); }
+
+/* 4회차: 소개의 원칙 목록 — 번호 원과 구분선 */
+.bio ul:not(:first-of-type) { counter-reset: pr; }
+.bio ul:not(:first-of-type) li { counter-increment: pr; position: relative; padding: 12px 0 12px 44px; margin: 0; border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 12%, transparent); }
+.bio ul:not(:first-of-type) li:first-child { border-top: 1px solid color-mix(in srgb, var(--t-ink) 12%, transparent); }
+.bio ul:not(:first-of-type) li::before { content: counter(pr); position: absolute; left: 0; top: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--t-green); color: #fff; font-size: 15px; font-weight: 800; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lost-routes b,
+  :root:not([data-theme="light"]) .article .alert h2::before,
+  :root:not([data-theme="light"]) .bio ul:not(:first-of-type) li::before { color: #0d1813; }
+}

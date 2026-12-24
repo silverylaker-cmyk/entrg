@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v=20261224r3">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261224r3">
-  <link rel="stylesheet" href="/assets/facemap.css?v=20261224r3">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261224r4">
+  <link rel="stylesheet" href="/assets/facemap.css?v=20261224r4">
   <script type="importmap">
   { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
@@ -163,9 +163,9 @@
         <h1 id="hero-title"><span>귀, 코, 목</span><span>안쪽으로 떠나는</span><span class="acc">탐험</span></h1>
         <p class="lede">소리가 들어오는 길, 숨이 지나는 길, 목소리가 나오는 길. 이비인후과 전문의가 그 길 위에서 생기는 질환을 하나씩 짚어 드립니다.</p>
         <div class="routes-pick">
-          <a class="r-ear" href="/ear/" data-route="ear"><span class="rp-t">귀 탐험하기</span><span class="rp-sub">소리와 균형의 길</span></a>
-          <a class="r-nose" href="/nose/" data-route="nose"><span class="rp-t">코 탐험하기</span><span class="rp-sub">숨과 냄새의 길</span></a>
-          <a class="r-throat" href="/throat/" data-route="throat"><span class="rp-t">목 탐험하기</span><span class="rp-sub">목소리와 잠의 길</span></a>
+          <a class="r-ear" href="/ear/" data-route="ear" data-k="귀"><span class="rp-t">귀 탐험하기</span><span class="rp-sub">소리와 균형의 길</span></a>
+          <a class="r-nose" href="/nose/" data-route="nose" data-k="코"><span class="rp-t">코 탐험하기</span><span class="rp-sub">숨과 냄새의 길</span></a>
+          <a class="r-throat" href="/throat/" data-route="throat" data-k="목"><span class="rp-t">목 탐험하기</span><span class="rp-sub">목소리와 잠의 길</span></a>
         </div>
         <p class="map-hint" id="map-hint" hidden>얼굴의 <b>귀·코·목</b>을 가리켜 보고, 눌러서 들어가 보세요.</p>
         <button type="button" class="map-3d-on" id="map-3d-on" hidden>움직이는 3D 지도 보기</button>
@@ -182,7 +182,7 @@
             </radialGradient>
             <mask id="grid-mask"><rect width="640" height="640" fill="url(#grid-fade)"/></mask>
             <clipPath id="head-clip">
-              <path d="M450 640 C448 590 440 545 452 505 C506 440 544 336 524 244 C500 146 392 92 290 100 C220 105 175 150 168 215 C165 245 172 262 168 275 C160 300 140 325 122 348 C115 358 122 368 140 368 C152 368 160 372 160 380 C152 388 150 396 160 402 C168 405 168 408 160 412 C150 418 155 432 168 436 C160 455 165 478 190 488 C220 498 255 500 275 505 C285 540 290 590 292 640 Z"/>
+              <path d="M452 640 C450 598 446 560 454 528 C462 500 486 478 504 452 C528 414 540 350 532 290 C524 214 482 140 410 112 C370 97 322 94 282 100 C222 110 184 146 172 196 C166 222 168 246 174 262 C176 272 174 280 168 288 C156 306 140 326 127 343 C120 352 121 362 132 364 C140 366 146 367 150 371 C149 380 144 386 147 392 C150 398 156 400 160 403 C156 406 150 410 150 416 C150 424 158 428 164 432 C158 444 154 456 158 468 C162 482 172 490 188 494 C220 500 250 502 272 510 C284 540 290 590 292 640 Z"/>
             </clipPath>
             <linearGradient id="fm-skin" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" class="fm-skin-0"/>
@@ -190,7 +190,7 @@
             </linearGradient>
           </defs>
 
-          <path class="fm-face" aria-hidden="true" d="M450 640 C448 590 440 545 452 505 C506 440 544 336 524 244 C500 146 392 92 290 100 C220 105 175 150 168 215 C165 245 172 262 168 275 C160 300 140 325 122 348 C115 358 122 368 140 368 C152 368 160 372 160 380 C152 388 150 396 160 402 C168 405 168 408 160 412 C150 418 155 432 168 436 C160 455 165 478 190 488 C220 498 255 500 275 505 C285 540 290 590 292 640 Z"/>
+          <path class="fm-face" aria-hidden="true" d="M452 640 C450 598 446 560 454 528 C462 500 486 478 504 452 C528 414 540 350 532 290 C524 214 482 140 410 112 C370 97 322 94 282 100 C222 110 184 146 172 196 C166 222 168 246 174 262 C176 272 174 280 168 288 C156 306 140 326 127 343 C120 352 121 362 132 364 C140 366 146 367 150 371 C149 380 144 386 147 392 C150 398 156 400 160 403 C156 406 150 410 150 416 C150 424 158 428 164 432 C158 444 154 456 158 468 C162 482 172 490 188 494 C220 500 250 502 272 510 C284 540 290 590 292 640 Z"/>
 
           <g class="m-grid" aria-hidden="true" mask="url(#grid-mask)">
             <line x1="0" y1="80" x2="640" y2="80"/><line x1="0" y1="160" x2="640" y2="160"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="320" x2="640" y2="320"/><line x1="0" y1="400" x2="640" y2="400"/><line x1="0" y1="480" x2="640" y2="480"/><line x1="0" y1="560" x2="640" y2="560"/>
@@ -218,7 +218,7 @@
             <text x="-34" y="34">앞</text>
           </g>
 
-          <path class="m-head" pathLength="1" d="M450 640 C448 590 440 545 452 505 C506 440 544 336 524 244 C500 146 392 92 290 100 C220 105 175 150 168 215 C165 245 172 262 168 275 C160 300 140 325 122 348 C115 358 122 368 140 368 C152 368 160 372 160 380 C152 388 150 396 160 402 C168 405 168 408 160 412 C150 418 155 432 168 436 C160 455 165 478 190 488 C220 498 255 500 275 505 C285 540 290 590 292 640"/>
+          <path class="m-head" pathLength="1" d="M452 640 C450 598 446 560 454 528 C462 500 486 478 504 452 C528 414 540 350 532 290 C524 214 482 140 410 112 C370 97 322 94 282 100 C222 110 184 146 172 196 C166 222 168 246 174 262 C176 272 174 280 168 288 C156 306 140 326 127 343 C120 352 121 362 132 364 C140 366 146 367 150 371 C149 380 144 386 147 392 C150 398 156 400 160 403 C156 406 150 410 150 416 C150 424 158 428 164 432 C158 444 154 456 158 468 C162 482 172 490 188 494 C220 500 250 502 272 510 C284 540 290 590 292 640"/>
           <path class="m-head" pathLength="1" d="M384 268 C412 252 436 276 431 312 C427 342 412 364 392 370 C380 373 375 362 382 354 C394 344 400 330 398 318 M396 290 C410 286 418 300 414 316"/>
 
           <!-- 시안용: 소리·숨·음식이 지나는 관을 넓은 띠로 -->
@@ -233,8 +233,8 @@
             <path class="m-inner" d="M340 290 C334 276 344 262 356 266 C366 270 366 284 356 292 M350 292 C360 280 374 282 374 292 C374 300 364 304 356 300"/>
             <path class="m-route ear" id="route-ear" pathLength="1" d="M418 314 C404 313 388 312 372 312 C362 312 354 309 346 302"/>
             <g class="m-waves-ear" aria-hidden="true"></g>
-            <g class="m-stop ear"><circle cx="402" cy="313" r="4.5"/><text x="402" y="336" text-anchor="middle">외이도</text></g>
-            <g class="m-stop ear"><circle cx="370" cy="312" r="4.5"/><text x="346" y="326" text-anchor="end">고막과 중이</text></g>
+            <g class="m-stop ear"><circle cx="402" cy="313" r="4.5"/><text x="440" y="320">외이도</text></g>
+            <g class="m-stop key ear"><circle cx="370" cy="312" r="4.5"/><text x="382" y="339" text-anchor="middle">고막과 중이</text></g>
             <g class="m-stop ear"><circle cx="336" cy="300" r="4.5"/><text x="324" y="305" text-anchor="end">달팽이관</text></g>
             <g class="m-stop ear"><circle cx="350" cy="270" r="4.5"/><text x="364" y="258">반고리관</text></g>
           </g>
@@ -245,7 +245,7 @@
             <ellipse class="m-sinus" cx="240" cy="302" rx="30" ry="19"/>
             <path class="m-route nose" id="route-nose" pathLength="1" d="M134 360 C175 346 235 334 300 331 C334 330 348 345 347 375 C346 410 342 440 336 470 C330 498 314 520 310 548 L306 640"/>
             <g class="m-breath" aria-hidden="true"></g>
-            <g class="m-stop nose"><circle cx="222" cy="338" r="4.5"/><text x="222" y="364" text-anchor="middle">비강</text></g>
+            <g class="m-stop key nose"><circle cx="222" cy="338" r="4.5"/><text x="222" y="364" text-anchor="middle">비강</text></g>
             <g class="m-stop nose"><circle cx="240" cy="302" r="4.5"/><text x="240" y="276" text-anchor="middle">부비동(광대 뒤)</text></g>
             <g class="m-stop nose"><circle cx="202" cy="208" r="4.5"/><text x="226" y="200">부비동(이마)</text></g>
             <g class="m-stop nose"><circle cx="343" cy="352" r="4.5"/><text x="356" y="372">비인두</text></g>
@@ -256,15 +256,15 @@
           <g class="m-layer" data-r="throat">
             <path class="m-route throat" id="route-throat" pathLength="1" d="M300 552 C304 522 314 492 316 462 C318 432 312 416 288 411 C250 408 200 406 160 406"/>
             <g class="m-waves-throat" aria-hidden="true"></g>
-            <g class="m-stop throat"><circle cx="317" cy="436" r="4.5"/><text x="302" y="442" text-anchor="end">편도</text></g>
-            <g class="m-stop throat"><circle cx="302" cy="538" r="4.5"/><text x="290" y="544" text-anchor="end">성대</text></g>
+            <g class="m-stop key throat"><circle cx="317" cy="436" r="4.5"/><text x="302" y="442" text-anchor="end">편도</text></g>
+            <g class="m-stop key throat"><circle cx="302" cy="538" r="4.5"/><text x="290" y="544" text-anchor="end">성대</text></g>
           </g>
 
           <circle class="m-traveler nose" r="6" cx="-20" cy="-20" data-for="route-nose"/>
           <circle class="m-traveler ear" r="6" cx="-20" cy="-20" data-for="route-ear"/>
           <circle class="m-traveler throat" r="6" cx="-20" cy="-20" data-for="route-throat"/>
 
-          <a class="fm-hit" data-r="ear" href="/ear/" aria-label="귀 탐험로로 들어가기"><polygon class="fm-zone" points="376,250 436,252 482,296 460,384 384,384 356,336 320,322 320,276"/><g class="m-layer" data-r="ear"><g class="m-pin ear"><circle class="fm-ring" cx="466" cy="300" r="19"/><circle cx="466" cy="300" r="19"/><text x="466" y="300">귀</text></g></g></a>
+          <a class="fm-hit" data-r="ear" href="/ear/" aria-label="귀 탐험로로 들어가기"><polygon class="fm-zone" points="376,250 436,252 482,296 460,384 384,384 356,336 320,322 320,276"/><g class="m-layer" data-r="ear"><g class="m-pin ear"><circle class="fm-ring" cx="470" cy="262" r="19"/><circle cx="470" cy="262" r="19"/><text x="470" y="262">귀</text></g></g></a>
           <a class="fm-hit" data-r="nose" href="/nose/" aria-label="코 탐험로로 들어가기"><polygon class="fm-zone" points="108,342 126,300 168,270 262,272 298,316 312,346 256,356 176,358 142,376 112,366"/><g class="m-layer" data-r="nose"><g class="m-pin nose"><circle class="fm-ring" cx="96" cy="314" r="19"/><circle cx="96" cy="314" r="19"/><text x="96" y="314">코</text></g></g></a>
           <a class="fm-hit" data-r="throat" href="/throat/" aria-label="목 탐험로로 들어가기"><polygon class="fm-zone" points="146,388 210,392 300,396 348,382 352,470 334,560 322,640 268,640 272,508 196,494 158,446"/><g class="m-layer" data-r="throat"><g class="m-pin throat"><circle class="fm-ring" cx="238" cy="594" r="19"/><circle cx="238" cy="594" r="19"/><text x="238" y="594">목</text></g></g></a>
         </svg>
@@ -381,6 +381,6 @@
   <script src="/assets/hero.js?v=20261224r2" defer></script>
   <script src="/assets/guide.js?v=20261223f" defer></script>
   <script src="/assets/facemap.js?v=20261224a" defer></script>
-  <script type="module" src="/assets/hero3d.js?v=20261224r2"></script>
+  <script type="module" src="/assets/hero3d.js?v=20261224r4"></script>
 </body>
 </html>
