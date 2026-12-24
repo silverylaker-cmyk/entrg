@@ -1,0 +1,137 @@
+/*
+  얼굴 지도 (2026-12 원장 승인 시안 A)
+  밝은 해부 그림 — 흰 카드, 관을 넓은 띠로, 이름표 늘 보임, 3D는 버튼으로(켜면 무대가 .fm-dark로 어두워짐)
+  html[data-fm="a"]는 index.html에 고정되어 있습니다.
+*/
+
+/* 시안용 요소는 기본으로 숨김 */
+.fm-face, .fm-pass, .fm-ring, .rp-sub { display: none; }
+.fm-zone { fill: transparent; stroke: none; }
+.fm-hit { cursor: pointer; }
+.fm-hit:focus { outline: none; }
+.fm-hit:focus-visible .m-pin circle:not(.fm-ring) { stroke: var(--focus); stroke-width: 5; }
+.fm-card { display: none; }
+
+/* ───────── A·C 공통: 밝은 무대 ───────── */
+html[data-fm="a"] .stage-band:not(.fm-dark) {
+  --paper: var(--t-card);
+  --paper-2: #f4f7f5;
+  --ink: var(--t-ink);
+  --ink-soft: var(--t-muted);
+  --line: #e1e7e4;
+  --contour: #e6ece9;
+  --ear: #3452c0;
+  --ear-glow: #4565dc;
+  --nose: #0e7a5e;
+  --nose-glow: #11906b;
+  --throat: #a65d08;
+  --throat-glow: #d1801a;
+  --focus: var(--t-green);
+  --fm-skin-0: #f3f6f4;
+  --fm-skin-1: #e4ebe7;
+  color-scheme: light;
+  box-shadow: var(--t-shadow);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-fm="a"]:not([data-theme="light"]) .stage-band:not(.fm-dark) {
+    --paper-2: #1c2d26; --line: #2a3b34; --contour: #23342d;
+    --ear: #9fb2f7; --ear-glow: #8ea4f5; --nose: #5fd0ab; --nose-glow: #4cc7a1; --throat: #f2b862; --throat-glow: #f0a947;
+    --fm-skin-0: #1d2e27; --fm-skin-1: #17261f;
+    color-scheme: dark;
+  }
+}
+html[data-fm="a"] .stage-band:not(.fm-dark) .stage-kicker .t-pill { background: var(--t-green-tint); color: var(--t-green); }
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a { background: var(--t-fill); box-shadow: none; color: var(--t-ink); }
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a:hover,
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a:focus-visible,
+html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a.is-on { background: var(--c); color: #fff; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .map-3d-on { background: var(--t-fill); color: var(--t-ink); }
+
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-grid,
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-contour,
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass { display: none; }
+html[data-fm="a"] .fm-face { display: inline; fill: url(#fm-skin); }
+.fm-skin-0 { stop-color: var(--fm-skin-0, #f3f6f4); }
+.fm-skin-1 { stop-color: var(--fm-skin-1, #e4ebe7); }
+html[data-fm="a"] .m-head { stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 2; }
+
+/* 관(소리·숨·음식길)을 넓은 띠로 */
+.fm-pass path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fm-pass[data-r="nose"] path { stroke: color-mix(in srgb, var(--nose) 16%, transparent); stroke-width: 22; }
+.fm-pass[data-r="throat"] path { stroke: color-mix(in srgb, var(--throat) 16%, transparent); stroke-width: 18; }
+.fm-pass[data-r="ear"] path { stroke: color-mix(in srgb, var(--ear) 18%, transparent); stroke-width: 13; }
+html[data-fm="a"] .fm-pass { display: inline; }
+
+/* 길·부위 선 굵기 */
+html[data-fm="a"] .m-route { stroke-width: 3; }
+html[data-fm="a"] .m-inner { stroke-width: 2; }
+html[data-fm="a"] .m-sinus { stroke-width: 1.6; opacity: 1; fill: color-mix(in srgb, var(--nose) 8%, transparent); }
+
+/* A: 이름표 늘 보이게(흐리게), 고른 부위는 진하게 */
+html[data-fm="a"] .m-stop text { opacity: .78; font-size: 12.5px; font-weight: 600; fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+html[data-fm="a"] .map[data-focus] .m-stop text { opacity: 0; }
+html[data-fm="a"] .map[data-focus="ear"] .m-stop.ear text,
+html[data-fm="a"] .map[data-focus="nose"] .m-stop.nose text,
+html[data-fm="a"] .map[data-focus="throat"] .m-stop.throat text { opacity: 1; fill: var(--ink); font-weight: 750; font-size: 14px; }
+html[data-fm="a"] .m-stop circle { r: 5; }
+
+/* 누를 수 있는 핀: 크게, 고리 */
+html[data-fm="a"] .m-pin circle:not(.fm-ring) { r: 23; stroke-width: 4; filter: drop-shadow(0 4px 10px rgba(18, 32, 28, .18)); }
+html[data-fm="a"] .m-pin text { font-size: 19px; }
+html[data-fm="a"] .fm-ring { display: inline; fill: none !important; stroke-width: 2; r: 23; transform-box: fill-box; transform-origin: center; animation: fmPing 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
+.m-pin.ear .fm-ring { stroke: var(--ear); }
+.m-pin.nose .fm-ring { stroke: var(--nose); animation-delay: .8s !important; }
+.m-pin.throat .fm-ring { stroke: var(--throat); animation-delay: 1.6s !important; }
+.map[data-focus] .fm-ring { animation: none !important; opacity: 0; }
+@keyframes fmPing { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fm-ring { animation: none !important; opacity: 0; } }
+
+/* 2D 부위 카드(facemap.js가 만듦) */
+html[data-fm] .fm-card.on { display: block; }
+.fm-card {
+  position: absolute; right: -2%; bottom: 2%; width: min(248px, 44%);
+  padding: 14px 16px 12px; border-radius: 18px;
+  background: var(--t-card); color: var(--t-ink);
+  box-shadow: 0 1px 2px rgba(18,32,28,.06), 0 10px 30px rgba(18,32,28,.12), inset 0 0 0 1px var(--t-line);
+}
+.fm-card .mc-route { font-size: 11.5px; font-weight: 750; letter-spacing: .04em; color: var(--rc); margin: 0; }
+.fm-card .mc-title { margin: 2px 0 6px; font-size: 21px; font-weight: 850; letter-spacing: -.02em; }
+.fm-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 1.45; }
+.fm-card li { display: flex; align-items: baseline; gap: 8px; }
+.fm-card li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--rc); translate: 0 -2px; }
+.fm-card li.pub::before { background: var(--rc); }
+.fm-card li a { color: inherit; }
+.fm-card li em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--rc); }
+.fm-card .mc-fact { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--t-line); font-size: 12.5px; color: var(--t-muted); }
+.fm-card .mc-cta { display: inline-block; margin-top: 8px; font-weight: 750; font-size: 14.5px; color: var(--rc); text-decoration: none; }
+.fm-card[data-r="ear"] { --rc: var(--ear); }
+.fm-card[data-r="nose"] { --rc: var(--nose); }
+.fm-card[data-r="throat"] { --rc: var(--throat); }
+
+/* ───────── 휴대폰: 지도 바로 아래에 부위 카드·버튼 ───────── */
+@media (max-width: 880px) {
+  html[data-fm="a"] .stage-band:not(.fm-dark) .hero > div:first-child { display: contents; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .hero .map { order: -3; margin: 0 -6px; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .fm-card.on { order: -2; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick { order: -1; margin-top: 4px; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .stage-kicker { margin-top: 18px; }
+  .hero { row-gap: 10px; }
+  html[data-fm] .fm-card { position: static; width: auto; margin: 0; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a { flex: 1 1 0; justify-content: center; padding: 13px 6px; white-space: nowrap; font-size: .92rem; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a { gap: 6px; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a::before { width: 8px; height: 8px; box-shadow: none; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick { flex-wrap: nowrap; gap: 8px; }
+}
+
+/* ───────── 3D를 켰을 때: 어두운 무대 ───────── */
+html[data-fm="a"] .stage-band.fm-dark {
+  --paper: #0b1d18;
+  --paper-2: #102a23;
+  --line: #1c3831;
+  --contour: #1f3d35;
+  --fm-head-fill: #0f2a23;
+  --fm-contours: keep;
+  --fm-skin-0: #123129;
+  --fm-skin-1: #0d241e;
+}
+

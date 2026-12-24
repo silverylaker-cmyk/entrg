@@ -51,7 +51,7 @@ export function mount(map, { forceMotion = false } = {}) {
   const inner = [...svg.querySelectorAll('path.m-inner')].map(p => p.getAttribute('d'));
   const GEO = {
     head: heads[0], earOutline: heads[1],
-    contours: [...svg.querySelectorAll('.m-contour path')].map(p => p.getAttribute('d')),
+    contours: [...svg.querySelectorAll(tok('--fm-contours') === 'keep' ? '.m-contour path.fm-keep' : '.m-contour path')].map(p => p.getAttribute('d')),
     clip: svg.querySelector('#head-clip path').getAttribute('d'),
     routes: Object.fromEntries(ORDER.map(r => [r, svg.querySelector(`#route-${r}`).getAttribute('d')])),
     eardrum: inner[0], cochlea: inner[1], canals: inner[2],
@@ -165,7 +165,7 @@ export function mount(map, { forceMotion = false } = {}) {
     const grid = new THREE.LineSegments(g, m); grid.position.z = -80; grid.renderOrder = 0; root.add(grid);
   }
   const fillShape = new THREE.Shape(headPoly.map(([x, y]) => new THREE.Vector2(wx(x), wy(y))));
-  const fillMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#0f2033'), transparent: true, opacity: .92, depthTest: false });
+  const fillMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(tok('--fm-head-fill') || '#0f2033'), transparent: true, opacity: .92, depthTest: false });
   const fill = new THREE.Mesh(new THREE.ShapeGeometry(fillShape), fillMat); fill.renderOrder = 1; root.add(fill);
 
   const relief = new THREE.Group(); root.add(relief);
