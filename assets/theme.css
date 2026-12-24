@@ -337,6 +337,15 @@ body { font-size: 17.5px; }
 .line .stop.open a { font-weight: 750; text-underline-offset: 4px; }
 .line .stop.open a::after { content: " →" / ""; text-decoration: none; display: inline-block; margin-left: 4px; }
 
+/* 6회차: 세 갈래 탐험로 제목 — 부위 글자를 색 원으로 */
+.route-col h3 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.route-col h3 a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rc, var(--t-green)); color: #fff; font-size: 20px; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 5px color-mix(in srgb, var(--rc, var(--t-green)) 16%, transparent); }
+.route-col h3 a:hover, .route-col h3 a:focus-visible { box-shadow: 0 0 0 7px color-mix(in srgb, var(--rc, var(--t-green)) 28%, transparent); }
+.route-col h3 small { font-size: 17px; font-weight: 700; color: var(--t-ink); }
+.route-col:has(.line.ear) { --rc: var(--ear); }
+.route-col:has(.line.nose) { --rc: var(--nose); }
+.route-col:has(.line.throat) { --rc: var(--throat); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .route-col h3 a { color: #0d1813; } }
 
 /* ===== 7회차: 목록 페이지 오른쪽 '지금 읽을 수 있는 글' ===== */
 .hub-side { display: grid; gap: 12px; align-content: start; margin-top: 18px; max-width: 40rem; }
