@@ -159,3 +159,19 @@ html[data-fm="a"] .stage-band .routes-pick .rp-sub { display: inline; font-size:
 @media (max-width: 880px) {
   html[data-fm="a"] .stage-band .routes-pick { max-width: none; }
 }
+
+/* 2회차: PC 지도 이름표를 더 크고 진하게 */
+@media (min-width: 881px) {
+  html[data-fm="a"] .stage-band:not(.fm-dark) .m-stop text { font-size: 14px; font-weight: 650; fill: var(--t-ink, #17201d); }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .map:not([data-focus]) .m-stop text { opacity: 1; }
+}
+
+/* 2회차: 밝은 지도에도 옅은 측량 격자와 방향 표시(위·앞)를 — 설계도 같은 차분한 미래감 */
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-grid { display: inline; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-grid line { stroke: color-mix(in srgb, var(--t-ink, #17201d) 9%, transparent); stroke-width: 1; stroke-dasharray: 2 6; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass { display: inline; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass path { fill: none; stroke: color-mix(in srgb, var(--t-ink, #17201d) 55%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass text { fill: var(--t-muted, #4c5955); font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+@media (max-width: 880px) {
+  html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass text { font-size: 19px; }
+}

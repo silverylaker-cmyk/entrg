@@ -5,7 +5,7 @@
 //  - 데이터 절약 모드면: 불러오지 않음
 const map = document.getElementById('map');
 const KEY = 'entrg-3d';
-const SCENE = '/assets/hero3d-scene.js?v=20261224a';
+const SCENE = '/assets/hero3d-scene.js?v=20261224r2';
 
 function hasWebGL() {
   try {

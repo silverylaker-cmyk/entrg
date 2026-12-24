@@ -43,7 +43,7 @@
     }
     return { cx: cx, cy: cy, from: from, to: to, paths: list };
   }
-  var earWaves = makeWaves(".m-waves-ear", "ear", 436, 314, -50, 50, 3);
+  var earWaves = makeWaves(".m-waves-ear", "ear", 420, 314, -50, 50, 3);
   var voiceWaves = makeWaves(".m-waves-throat", "throat", 156, 406, 130, 230, 3);
   var breath = makeWaves(".m-breath", "nose", 136, 360, 140, 220, 3);
 
