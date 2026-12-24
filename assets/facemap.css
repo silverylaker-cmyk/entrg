@@ -211,7 +211,7 @@ html[data-fm="a"] .stage-band:not(.fm-dark) .m-compass text { fill: var(--t-mute
 .fm-card .mc-cta { font-size: 16px; }
 .fm-card { width: min(284px, 48%); }
 
-/* 비교안(기본 꺼짐): 휴대폰 처음 화면에 주요 이름표 4개를 미리 보이기. html에 data-lbl="some"을 달면 켜짐 */
+/* 휴대폰 처음 화면에 주요 이름표 4개(비강·편도·성대·고막과 중이)를 미리 보이기. html의 data-lbl="some"으로 켬 */
 @media (max-width: 880px) {
   html[data-fm="a"][data-lbl="some"] .map:not([data-focus]) .m-stop.key.ear text { translate: 16px 4px; }
   html[data-fm="a"][data-lbl="some"] .map:not([data-focus]) .m-stop.key text { opacity: 1; font-size: 20px; font-weight: 750; fill: var(--t-ink, #17201d); stroke-width: 6px; }
