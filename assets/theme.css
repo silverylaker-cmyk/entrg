@@ -191,3 +191,49 @@ body { background: var(--t-bg); color: var(--t-ink); font-size: 16.5px; -webkit-
   .site-nav a { padding: 5px 9px; font-size: 14px; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ═══════════ 2026-12-24 다듬기 1회차 ═══════════
+   기준: AI가 만든 티 덜 나게 · 어르신도 읽기 쉽게 · 미래지향
+   방향: 공항·지하철 길 안내 표지처럼 — 크고 또렷한 글씨, 색 띠로 길 구분, 장식 줄이기 */
+:root { --t-muted: #4c5955; --t-faint: #6f7b77; --route-bar: linear-gradient(90deg, var(--ear) 0 33.3%, var(--nose) 33.3% 66.6%, var(--throat) 66.6%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --t-muted: #b4c2bc; --t-faint: #93a39d; } }
+body { font-size: 17.5px; }
+
+/* 둥근 라벨 → 길 안내 표지(세 색 띠 + 글자) */
+.t-pill { padding: 0; background: none !important; border-radius: 0; color: var(--t-ink) !important; font-size: 15px; font-weight: 750; letter-spacing: 0; gap: 10px; }
+.t-pill::before { content: ""; flex: none; width: 30px; height: 5px; border-radius: 3px; background: var(--route-bar); }
+.ask-card .t-pill { justify-content: center; }
+
+/* 제목의 무지개 글자 → 한 가지 색 */
+.hero h1 .acc { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--t-green); }
+.stage-band.fm-dark .hero h1 .acc { color: var(--t-sky); }
+
+/* 머리글 메뉴: 글자 키우고 누르기 쉽게 */
+.site-nav a { font-size: 16px; padding: 8px 16px; color: var(--t-ink); font-weight: 600; }
+.wordmark { font-size: 19px; }
+
+/* 질문 상자 주변 글씨 */
+.ask-sub { font-size: 18px; color: var(--t-muted); }
+.ask-examples { gap: 10px; }
+.ask-examples button { font-size: 15.5px; padding: 11px 18px; font-weight: 600; }
+.ask-note { font-size: 14.5px; }
+
+/* 목록·글: 작은 회색 글씨를 키우고 진하게 */
+.crumbs { font-size: 15px; }
+.page-head .lede { font-size: 1.12rem; color: var(--t-muted); }
+.line .seg { font-size: 14.5px; color: var(--t-ink); letter-spacing: .01em; }
+.line .stop { font-size: 17.5px; }
+.hub-body .line .stop .sym { font-size: 15.5px; color: var(--t-muted); margin-top: 2px; }
+.line .stop .soon { color: var(--t-muted); }
+.line .stop .soon em { font-size: 12.5px; padding: 1px 8px; color: var(--t-muted); background: transparent; box-shadow: inset 0 0 0 1px var(--line); vertical-align: 2px; }
+.article.prose { font-size: 18px; line-height: 1.8; }
+.reviewed { font-size: 15.5px; }
+.site-footer { font-size: 15px; color: var(--t-muted); }
+
+@media (max-width: 760px) {
+  .site-nav a { padding: 8px 12px; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .site-nav a { padding: 8px 11px; font-size: 16px; }
+  .wordmark { font-size: 18px; }
+}

@@ -114,13 +114,12 @@ html[data-fm] .fm-card.on { display: block; }
   html[data-fm="a"] .stage-band:not(.fm-dark) .hero .map { order: -3; margin: 0 -6px; }
   html[data-fm="a"] .stage-band:not(.fm-dark) .fm-card.on { order: -2; }
   html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick { order: -1; margin-top: 4px; }
-  html[data-fm="a"] .stage-band:not(.fm-dark) .stage-kicker { margin-top: 18px; }
+  /* 제목은 지도 위로 */
+  html[data-fm="a"] .stage-band:not(.fm-dark) .stage-kicker { order: -6; margin: 0; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .hero h1 { order: -5; margin-bottom: 0; font-size: clamp(30px, 8.4vw, 40px); }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .hero .lede { margin-top: 18px; }
   .hero { row-gap: 10px; }
   html[data-fm] .fm-card { position: static; width: auto; margin: 0; }
-  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a { flex: 1 1 0; justify-content: center; padding: 13px 6px; white-space: nowrap; font-size: .92rem; }
-  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a { gap: 6px; }
-  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a::before { width: 8px; height: 8px; box-shadow: none; }
-  html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick { flex-wrap: nowrap; gap: 8px; }
 }
 
 /* ───────── 3D를 켰을 때: 어두운 무대 ───────── */
@@ -135,3 +134,28 @@ html[data-fm="a"] .stage-band.fm-dark {
   --fm-skin-1: #0d241e;
 }
 
+
+/* 휴대폰: 작은 이름표는 숨기고, 고른 부위만 크게 */
+@media (max-width: 880px) {
+  html[data-fm="a"] .m-stop text { opacity: 0; font-size: 21px; }
+  html[data-fm="a"] .map[data-focus="ear"] .m-stop.ear text,
+  html[data-fm="a"] .map[data-focus="nose"] .m-stop.nose text,
+  html[data-fm="a"] .map[data-focus="throat"] .m-stop.throat text { opacity: 1; font-size: 21px; stroke-width: 6px; }
+  html[data-fm="a"] .m-pin circle:not(.fm-ring) { r: 30; }
+  html[data-fm="a"] .fm-ring { r: 30; }
+  html[data-fm="a"] .m-pin text { font-size: 25px; }
+}
+
+/* 부위 버튼 → 길 표지판(왼쪽 색 띠, 길 이름, 오른쪽 화살표), 한 줄에 하나 */
+html[data-fm="a"] .stage-band .routes-pick { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; max-width: 400px; }
+html[data-fm="a"] .stage-band .routes-pick a {
+  position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 12px;
+  min-height: 56px; padding: 15px 46px 15px 24px; border-radius: 14px;
+  font-size: 17.5px; font-weight: 750; white-space: normal; overflow: hidden; flex: none;
+}
+html[data-fm="a"] .stage-band .routes-pick a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; height: auto; border-radius: 0; box-shadow: none; background: var(--c); translate: none; }
+html[data-fm="a"] .stage-band .routes-pick a::after { content: "→"; position: absolute; right: 18px; top: 50%; translate: 0 -52%; font-weight: 600; opacity: .7; }
+html[data-fm="a"] .stage-band .routes-pick .rp-sub { display: inline; font-size: 15px; font-weight: 500; opacity: .8; }
+@media (max-width: 880px) {
+  html[data-fm="a"] .stage-band .routes-pick { max-width: none; }
+}
