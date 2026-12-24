@@ -453,3 +453,11 @@ html.arrive main { animation: arriveRise .7s cubic-bezier(.2,.7,.2,1) .15s both;
 .summary ul { margin-bottom: 0; }
 .note { border-left: 4px solid var(--crimson); padding: 6px 0 6px 16px; font-weight: 600; margin: 0 0 1.6em; }
 .cta { margin-top: 2.4em; padding-top: 1.4em; border-top: 1px solid var(--line); font-weight: 600; }
+
+/* 2026-12-24 3회차: 3D 지도 카드 글씨 키우기(어르신도 읽게) */
+.mc-route { font-size: 13.5px; letter-spacing: .02em; }
+.mc-title { font-size: 22px; }
+.map-card ul { font-size: 15.5px; gap: 5px; }
+.map-card li em { font-size: 12.5px; }
+.mc-fact { font-size: 14px; }
+.mc-cta { font-size: 15.5px; }
