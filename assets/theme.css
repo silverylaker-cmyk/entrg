@@ -336,3 +336,52 @@ body { font-size: 17.5px; }
 /* 열린 글에는 화살표를 붙여 누를 곳을 분명히 */
 .line .stop.open a { font-weight: 750; text-underline-offset: 4px; }
 .line .stop.open a::after { content: " →" / ""; text-decoration: none; display: inline-block; margin-left: 4px; }
+
+
+/* ===== 7회차: 목록 페이지 오른쪽 '지금 읽을 수 있는 글' ===== */
+.hub-side { display: grid; gap: 12px; align-content: start; margin-top: 18px; max-width: 40rem; }
+.hub-side .hs-kicker, .hub-side .hs-list { display: none; }
+.hub-side .hs-ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: var(--t-radius-sm); background: var(--t-green); color: #fff; font-size: 17px; font-weight: 750; text-decoration: none; }
+.hub-side .hs-ask::after { content: "→"; font-size: 20px; }
+.hub-side .hs-ask:hover { background: var(--t-green-hover); }
+@media (min-width: 1000px) {
+  .hub-body { display: grid; grid-template-columns: minmax(0, 40rem) minmax(18rem, 28rem); gap: 28px; align-items: start; }
+  .hub-side { position: sticky; top: 92px; margin-top: 0; }
+  .hub-side .hs-kicker { display: block; margin: 4px 4px 0; font-size: 15px; font-weight: 750; color: var(--t-ink); }
+  .hub-side .hs-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .hs-card { display: grid; gap: 4px; padding: 18px 52px 18px 20px; position: relative; border-radius: var(--t-radius); background: var(--t-card); box-shadow: var(--t-shadow); border: 1.5px solid transparent; color: var(--t-ink); text-decoration: none; }
+  .hs-card:hover { border-color: var(--pc); }
+  .hs-card::after { content: "→"; position: absolute; right: 18px; top: 50%; translate: 0 -50%; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--pc); color: #fff; font-size: 17px; font-weight: 700; }
+  .hs-card .hs-seg { font-size: 13.5px; font-weight: 700; color: var(--t-muted); }
+  .hs-card b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .hs-card .hs-sym { font-size: 15.5px; color: var(--t-muted); line-height: 1.45; }
+}
+@media (prefers-color-scheme: dark) {
+  .hub-side .hs-ask { background: var(--t-sky); color: #0d1813; }
+  .hub-side .hs-ask:hover { background: #9dd3ee; }
+  .hs-card::after { color: #0d1813; }
+}
+#ask-title { scroll-margin-top: 120px; }
+
+/* ===== 7회차: 글 오른쪽 '이 글의 차례' (넓은 화면만) ===== */
+.toc { display: none; }
+.article h2[id] { scroll-margin-top: 110px; }
+@media (min-width: 1100px) {
+  main.wrap:has(> .toc) { display: grid; grid-template-columns: minmax(0, 48rem) minmax(15rem, 19rem); column-gap: 32px; align-items: start; }
+  main.wrap:has(> .toc) > .page-head { grid-column: 1 / -1; }
+  main.wrap:has(> .toc) > .article { grid-column: 1; }
+  .toc { display: block; grid-column: 2; grid-row: 2; position: sticky; top: 92px; padding: 18px 10px 14px; border-radius: var(--t-radius); background: var(--t-card); box-shadow: var(--t-shadow); }
+  .toc .toc-title { margin: 0 12px 8px; font-size: 14.5px; font-weight: 750; color: var(--t-muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: tc; }
+  .toc li a { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 12px; font-size: 16px; font-weight: 650; line-height: 1.4; color: var(--t-ink); text-decoration: none; }
+  .toc li:not(.toc-alert) { counter-increment: tc; }
+  .toc li:not(.toc-alert) a::before { content: counter(tc); flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: var(--pc, var(--t-green)); border: 1.5px solid currentColor; translate: 0 2px; }
+  .toc li a:hover { background: var(--t-fill); }
+  .toc li.toc-alert a { color: var(--t-orange-ink); }
+  .toc li.toc-alert a::before { content: "!"; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 900; color: #fff; background: var(--t-orange-ink); translate: 0 2px; }
+  .toc li a[aria-current="true"] { background: color-mix(in srgb, var(--pc, var(--t-green)) 12%, transparent); }
+}
+@media (prefers-color-scheme: dark) {
+  .toc li.toc-alert a { color: #f5a07f; }
+  .toc li.toc-alert a::before { background: #f5a07f; color: #0d1813; }
+}

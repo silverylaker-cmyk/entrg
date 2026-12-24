@@ -59,7 +59,7 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v={css_v}">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261224r5">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261224r7p">
   <script>try{{var a=sessionStorage.getItem("entrg-arrive");if(a){{sessionStorage.removeItem("entrg-arrive");document.documentElement.classList.add("arrive","arrive-"+a)}}}}catch(e){{}}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
@@ -262,12 +262,33 @@ def build_hub(r):
     </div>
     <div class="hub-body">
 {route_list(r, with_symptom=True, indent="      ")}
+{hub_side(r)}
     </div>
   </main>
 """
     out = ROOT / r["id"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(h + body + FOOT, encoding="utf-8")
+
+
+def hub_side(r, ind="      "):
+    """넓은 화면 오른쪽: 이 길에서 지금 읽을 수 있는 글과 질문창으로 가는 길(휴대폰은 질문창 링크만)."""
+    cards = []
+    for seg in r["segments"]:
+        for st in seg["stops"]:
+            href = stop_href(r, seg, st)
+            if href:
+                cards.append(f'{ind}    <li><a class="hs-card" href="{href}"><span class="hs-seg">{escape(seg["name"])}</span>'
+                             f'<b>{escape(st["name"])}</b><span class="hs-sym">{escape(st["symptom"])}</span></a></li>')
+    out = [f'{ind}<aside class="hub-side" aria-label="읽을 수 있는 글">']
+    if cards:
+        out.append(f'{ind}  <p class="hs-kicker">지금 읽을 수 있는 글 {len(cards)}편</p>')
+        out.append(f'{ind}  <ul class="hs-list">')
+        out += cards
+        out.append(f'{ind}  </ul>')
+    out.append(f'{ind}  <a class="hs-ask" href="/#ask-title">증상을 적어서 물어보기</a>')
+    out.append(f'{ind}</aside>')
+    return "\n".join(out)
 
 
 # ---------- 질환 페이지 ----------
@@ -302,6 +323,40 @@ def render_blocks(blocks, ind="      "):
         else:
             raise ValueError(f"알 수 없는 본문 블록: {b}")
     return "\n".join(out)
+
+
+TOC_JS = ("(function(){var L=[].slice.call(document.querySelectorAll('.toc a'));if(!L.length||!('IntersectionObserver'in window))return;"
+          "var H=L.map(function(a){return document.getElementById(a.hash.slice(1))});"
+          "var io=new IntersectionObserver(function(){var y=innerHeight*.35,c=0;H.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<y)c=i});"
+          "L.forEach(function(a,i){a.setAttribute('aria-current',i===c?'true':'false')})},{rootMargin:'0px 0px -60% 0px'});"
+          "H.forEach(function(h){h&&io.observe(h)})})();")
+
+
+def with_toc(art_html, ind="    "):
+    """본문 h2에 id를 달고, 넓은 화면 오른쪽에 붙는 '이 글의 차례'를 만든다(휴대폰에서는 숨김)."""
+    items, n = [], 0
+
+    def rep(m):
+        nonlocal n
+        hid, inner = m.group(1), m.group(2)
+        if not hid:
+            n += 1
+            hid = f"sec-{n}"
+        label = re.sub(r"<[^>]+>", "", inner).strip()
+        cls = ' class="toc-alert"' if hid == "alert-title" else ""
+        items.append(f'{ind}    <li{cls}><a href="#{hid}">{escape(label)}</a></li>')
+        return f'<h2 id="{hid}">{inner}</h2>'
+
+    out = re.sub(r'<h2(?: id="([^"]+)")?>(.*?)</h2>', rep, art_html)
+    if len(items) < 3:
+        return out
+    nav = "\n".join([f'{ind}<nav class="toc" aria-label="이 글의 차례">', f'{ind}  <p class="toc-title">이 글의 차례</p>',
+                     f'{ind}  <ol>'] + items + [f'{ind}  </ol>', f'{ind}</nav>', f'{ind}<script>{TOC_JS}</script>'])
+    return out + "\n" + nav
+
+
+def add_toc(body):
+    return re.sub(r'    <article class="article prose">.*?</article>', lambda m: with_toc(m.group(0)), body, count=1, flags=re.S)
 
 
 def condition_jsonld(c, r, seg, st, url):
@@ -389,6 +444,7 @@ def build_condition(r, seg, st, c):
     </article>
   </main>
 """
+    body = add_toc(body)
     out = ROOT / path.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(h + body + FOOT, encoding="utf-8")
@@ -536,6 +592,7 @@ def build_article(a):
     </article>
   </main>
 """
+    body = add_toc(body)
     out = ROOT / path.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(h + body + FOOT, encoding="utf-8")
