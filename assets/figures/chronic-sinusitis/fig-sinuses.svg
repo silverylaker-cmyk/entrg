@@ -1,0 +1,43 @@
+<svg class="fig-svg sx" viewBox="0 0 700 540" role="img" aria-labelledby="fig-sinus-t fig-sinus-d" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-sinus-t">얼굴 앞에서 본 부비동 네 곳의 자리</title>
+<desc id="fig-sinus-d">이마 속, 두 눈 사이, 광대뼈 뒤, 코 가장 깊은 곳에 부비동이 있고, 광대뼈 뒤 부비동은 좁은 통로로 콧속과 이어집니다. 코 가장 깊은 곳의 부비동은 얼굴 안쪽 깊이 있어 점선으로 그렸습니다.</desc>
+<path class="sx-face" d="M350 46 C446 46 500 118 500 222 C500 330 478 424 426 482 C398 510 372 522 350 522 C328 522 302 510 274 482 C222 424 200 330 200 222 C200 118 254 46 350 46Z"/>
+<circle class="sx-face" cx="288" cy="214" r="38"/>
+<circle class="sx-face" cx="412" cy="214" r="38"/>
+<path class="sx-face" d="M314 432 Q350 446 386 432"/>
+<path class="sx-face" d="M343 248 L328 346 Q350 362 372 346 L357 248"/>
+<line class="sx-face" x1="350" y1="182" x2="350" y2="352"/>
+<path class="sx-sin" d="M350 166 C328 168 302 156 302 136 C302 114 324 108 338 122 L350 130 L362 122 C376 108 398 114 398 136 C398 156 372 168 350 166Z"/>
+<rect class="sx-sin" x="330" y="186" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="330" y="201" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="330" y="216" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="330" y="231" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="339" y="186" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="339" y="201" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="339" y="216" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="339" y="231" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="353" y="186" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="353" y="201" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="353" y="216" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="353" y="231" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="362" y="186" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="362" y="201" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="362" y="216" width="8" height="12" rx="2.5"/>
+<rect class="sx-sin" x="362" y="231" width="8" height="12" rx="2.5"/>
+<rect class="sx-deep" x="324" y="258" width="52" height="34" rx="11"/>
+<path class="sx-sin" d="M320 262 L319 338 Q304 360 270 356 Q240 350 238 316 Q238 276 256 262Z"/>
+<path class="sx-pass" d="M319 268 L337 258"/>
+<path class="sx-sin" d="M380 262 L381 338 Q396 360 430 356 Q460 350 462 316 Q462 276 444 262Z"/>
+<path class="sx-pass" d="M381 268 L363 258"/>
+<path class="sx-lead" d="M196 106 L310 136"/><circle class="sx-dot" cx="310" cy="136" r="4"/>
+<path class="sx-lead" d="M196 188 L334 208"/><circle class="sx-dot" cx="334" cy="208" r="4"/>
+<path class="sx-lead" d="M196 264 L328 263"/><circle class="sx-dot" cx="328" cy="263" r="4"/>
+<path class="sx-lead" d="M504 159 L356 282"/><circle class="sx-dot" cx="356" cy="282" r="4"/>
+<path class="sx-lead" d="M504 320 L424 318"/><circle class="sx-dot" cx="424" cy="318" r="4"/>
+<text class="sx-t" x="186" y="116" text-anchor="end">이마</text>
+<text class="sx-t" x="186" y="198" text-anchor="end">두 눈 사이</text>
+<text class="sx-t" x="186" y="274" text-anchor="end">좁은 통로</text>
+<text class="sx-t" x="514" y="150" text-anchor="start">코 가장</text>
+<text class="sx-t" x="514" y="188" text-anchor="start">깊은 곳</text>
+<text class="sx-t" x="514" y="330" text-anchor="start">광대뼈 뒤</text>
+</svg>

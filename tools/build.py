@@ -59,7 +59,7 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v={css_v}">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261224r8p">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261227s6">
   <script>try{{var a=sessionStorage.getItem("entrg-arrive");if(a){{sessionStorage.removeItem("entrg-arrive");document.documentElement.classList.add("arrive","arrive-"+a)}}}}catch(e){{}}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
@@ -182,7 +182,7 @@ def route_list(region, with_symptom=False, indent="        "):
             if href:
                 lines.append(f'{indent}  <li class="stop open"><a href="{href}">{name}</a>{sym}</li>')
             else:
-                lines.append(f'{indent}  <li class="stop"><span class="soon">{name}<em>준비 중</em></span>{sym}</li>')
+                lines.append(f'{indent}  <li class="stop"><span class="soon">{name}<span class="sr-only"> (준비 중)</span></span>{sym}</li>')
                 soon += 1
     lines.append(f"{indent}</ol>")
     if soon and not with_symptom:
@@ -259,6 +259,7 @@ def build_hub(r):
       <p class="crumbs"><a href="/">귀코목 알지</a><span aria-hidden="true">/</span>{r['name']}</p>
       <h1><span class="dot" aria-hidden="true"></span>{r['name']}: {escape(r['route'])}</h1>
       <p class="lede">{escape(r['intro'])} 길을 따라 {count}가지 질환을 차례로 정리하고 있습니다.</p>
+      <p class="legend">색이 채워진 정류장은 지금 읽을 수 있는 글이고, 빈 정류장은 차례로 열립니다.</p>
     </div>
     <div class="hub-body">
 {route_list(r, with_symptom=True, indent="      ")}
@@ -278,7 +279,7 @@ def hub_side(r, ind="      "):
         for st in seg["stops"]:
             href = stop_href(r, seg, st)
             if href:
-                cards.append(f'{ind}    <li><a class="hs-card" href="{href}"><span class="hs-seg">{escape(seg["name"])}</span>'
+                cards.append(f'{ind}    <li><a class="hs-card" href="{href}">'
                              f'<b>{escape(st["name"])}</b><span class="hs-sym">{escape(st["symptom"])}</span></a></li>')
     out = [f'{ind}<aside class="hub-side" aria-label="읽을 수 있는 글">']
     if cards:
@@ -310,6 +311,10 @@ def render_blocks(blocks, ind="      "):
             out.append(f'{ind}<ol class="steps">')
             out += [f"{ind}  <li><strong>{s['title']}</strong>{s['text']}</li>" for s in b["steps"]]
             out.append(f"{ind}</ol>")
+        elif "fig" in b:
+            svg = (FIG_DIR / f"{b['fig']}.svg").read_text(encoding="utf-8").strip()
+            cap = f"\n{ind}  <figcaption>{b['caption']}</figcaption>" if b.get("caption") else ""
+            out.append(f'\n{ind}<figure class="fig fig-anat">\n{svg}{cap}\n{ind}</figure>\n')
         elif "alert" in b:
             a = b["alert"]
             out.append(f'\n{ind}<section class="alert" aria-labelledby="alert-title">')

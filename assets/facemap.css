@@ -229,3 +229,7 @@ html[data-fm="a"] .stage-band:not(.fm-dark) .map-3d-on:hover { background: color
 .map .map-card { z-index: 3; }
 .map .map-card { background: rgba(10, 24, 19, .96); border-color: rgba(255,255,255,.16); color: #f1f5f3; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
 .map .map-card li { color: #e3ebe7; }
+
+/* ===== 2026-12-27 정리: 본문 글씨 16 · 18 · 20px 세 단계 ===== */
+html[data-fm="a"] .stage-band .routes-pick .rp-sub { font-size: 16px; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .map-3d-on { font-size: 16px; }
