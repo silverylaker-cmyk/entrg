@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>귀, 코, 목 안쪽으로 떠나는 탐험 | 귀코목 알지</title>
+<meta name="description" content="스크롤하면 귓구멍에서 고막과 속귀, 이관을 지나 코 안과 목까지, 귀·코·목 안쪽 길을 종이 그림으로 차례로 지나갑니다.">
+<link rel="canonical" href="https://entrg.net/explore/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="귀코목 알지">
+<meta property="og:title" content="귀, 코, 목 안쪽으로 떠나는 탐험">
+<meta property="og:description" content="스크롤하면 귓구멍에서 고막과 속귀, 이관을 지나 코 안과 목까지, 귀·코·목 안쪽 길을 종이 그림으로 차례로 지나갑니다.">
+<meta property="og:url" content="https://entrg.net/explore/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#f2f4f3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://entrg.net/explore/#webpage",
+      "url": "https://entrg.net/explore/",
+      "name": "귀, 코, 목 안쪽으로 떠나는 탐험",
+      "description": "스크롤하면 귓구멍에서 고막과 속귀, 이관을 지나 코 안과 목까지, 귀·코·목 안쪽 길을 종이 그림으로 차례로 지나갑니다.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://entrg.net/#website"
+      },
+      "author": {
+        "@id": "https://entrg.net/#physician"
+      },
+      "breadcrumb": {
+        "@id": "https://entrg.net/explore/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://entrg.net/explore/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "귀코목 알지",
+          "item": "https://entrg.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "귀, 코, 목 안쪽으로 떠나는 탐험",
+          "item": "https://entrg.net/explore/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:light;--ink:#12201c;--soft:#46544f;--paper:#f2f4f3;--ear:#3452c0;--deep:#121c4a;--nose:#0e7a5e;--throat:#a65d08}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+h1,h2,p{margin:0}
+p{text-wrap:pretty}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid #e5552b;outline-offset:3px}
+.trip{position:relative;height:1090vh;height:1090svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--side)}
+.bar a,.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;font-weight:700;font-size:17px;text-decoration:none}
+.bar a{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(18,32,28,.18)}
+.bar a:first-child{font-weight:800;font-size:18px}
+.stage{--side:max(20px,calc((100% - 1240px)/2 + 20px))}
+.scene{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff}
+.scene.light{color:var(--ink)}
+.say{position:absolute;left:var(--side);top:50%;transform:translateY(-50%);width:min(38%,460px)}
+.say>*{pointer-events:auto}
+.say h1,.say h2{outline-offset:8px}
+.say h2{font-size:clamp(36px,3.8vw,52px)}
+.say p{margin:18px 0 28px;font-size:21px}
+.light .say p{color:var(--soft)}
+.one .say{width:min(44%,540px)}
+.one h1{font-size:clamp(40px,4.6vw,64px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:2px solid transparent;font-family:inherit;cursor:pointer;background:#fff;color:var(--c,var(--deep))}
+.btn.line{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.light .btn{background:var(--c,var(--ear));color:#fff}
+.light .btn.line{background:#fff;border-color:var(--ink);color:var(--ink)}
+.tag{position:absolute;left:0;top:0;padding:3px 11px;border-radius:15px;background:rgba(255,255,255,.95);color:var(--ink);font-size:16px;font-weight:700;line-height:24px;white-space:nowrap;box-shadow:0 1px 4px rgba(8,16,40,.28)}
+.tag,.lead{opacity:var(--pin,0)}
+.lead{position:absolute;left:0;top:-1px;height:2px;background:#12201c;transform-origin:0 1px}
+.lead::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#12201c;box-shadow:0 0 0 2px #fff}
+.foot{border-top:1px solid rgba(18,32,28,.12);color:var(--soft);font-size:16px;line-height:1.7}
+.foot div{max-width:1240px;margin:auto;padding:32px 20px 48px}
+.foot p+p{margin-top:6px}
+@media (max-width:819px),(max-aspect-ratio:1/1){
+  .say{top:auto;bottom:max(24px,4svh);transform:none;width:auto;right:20px}
+  .say h2{font-size:clamp(28px,7.8vw,48px)}
+  .say p{margin:8px 0 16px;font-size:18px}
+  .one .say{top:78px;bottom:auto;width:auto}
+  .one h1{font-size:clamp(33px,9.2vw,56px)}
+  .one .say p{margin:10px 0 14px}
+  .btns{gap:10px}
+  .btn{padding:0 17px}
+}
+/* 움직임 줄이기·데이터 절약: 여섯 장면이 위에서 아래로 놓인 보통 페이지 */
+.still .trip{height:auto}
+.still .stage{position:relative;height:auto;overflow:visible}
+.still #cv{display:none}
+.still .scene{position:relative;inset:auto;height:100vh;height:100svh;overflow:hidden}
+.still .scene .say{z-index:1}
+</style>
+<noscript><style>.trip,.stage{height:auto}.stage{position:static}.stage canvas,.next{display:none}.bar,.scene,.say,.one .say{position:static;transform:none;width:auto}.scene{max-width:1240px;margin:auto;padding:28px 20px;color:var(--ink)}.say p{color:var(--soft)}.btn.line{border-color:var(--ink);color:var(--ink)}</style></noscript>
+</head>
+<body>
+<main>
+  <div class="trip" id="trip">
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="bar"><a href="/">귀코목 알지</a><a href="/#exp-title">글 목록 보기</a></div>
+      <section class="scene light one">
+        <div class="say">
+          <h1>귀, 코, 목 안쪽으로 떠나는 탐험</h1>
+          <p>소리가 들어오는 길, 숨이 지나는 길, 목소리가 나오는 길.</p>
+          <div class="btns"><button class="btn next" type="button">귓속으로 들어가기</button></div>
+        </div>
+      </section>
+      <section class="scene" style="--c:#24368c">
+        <div class="say">
+          <h2>소리와 균형의 길</h2>
+          <p>바깥귀에서 고막과 중이를 지나, 소리를 듣고 균형을 잡는 속귀까지 들어갑니다.</p>
+          <div class="btns"><button class="btn next" type="button">고막 너머로</button><a class="btn line" href="/ear/">귀 글 보기</a></div>
+        </div>
+      </section>
+      <section class="scene" style="--c:#24368c">
+        <div class="say">
+          <h2>소리를 듣고 균형을 잡는 속귀</h2>
+          <p>코 뒤쪽 비인두에는 귀로 통하는 관(이관)이 열려 있습니다.</p>
+          <div class="btns"><button class="btn next" type="button">이관 지나 코로</button><a class="btn line" href="/ear/">귀 글 보기</a></div>
+        </div>
+      </section>
+      <section class="scene" style="--c:#0a5f4a">
+        <div class="say">
+          <h2>숨과 냄새의 길</h2>
+          <p>부비동은 코 주위 뼈 속의 빈 공간입니다.</p>
+          <div class="btns"><button class="btn next" type="button">목으로 내려가기</button><a class="btn line" href="/nose/">코 글 보기</a></div>
+        </div>
+      </section>
+      <section class="scene" style="--c:#7a4204">
+        <div class="say">
+          <h2>목소리와 잠의 길</h2>
+          <p>편도에서 인두를 지나 성대까지 내려가고, 잠잘 때 좁아지는 숨길도 함께 봅니다.</p>
+          <div class="btns"><button class="btn next" type="button">지나온 길 보기</button><a class="btn line" href="/throat/">목 글 보기</a></div>
+        </div>
+      </section>
+      <section class="scene light last">
+        <div class="say">
+          <h2>세 갈래 탐험로</h2>
+          <p>소리가 들어오는 길, 숨이 지나는 길, 목소리가 나오는 길.</p>
+          <div class="btns"><a class="btn" style="--c:var(--ear)" href="/ear/">귀</a><a class="btn" style="--c:var(--nose)" href="/nose/">코</a><a class="btn" style="--c:var(--throat)" href="/throat/">목</a><a class="btn line" href="/#ask-form">증상 물어보기</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div>
+  <p>이 사이트의 글은 일반적인 의학 정보이며 진료를 대신하지 않습니다. 증상이 있거나 오래 지속되면 이비인후과 진료를 받으세요.</p>
+  <p>작성·검수 이비인후과 전문의 박종원 © 2026 귀코목 알지</p>
+</div></footer>
+<script>
+/* 귀코목 알지 - 귀, 코, 목 안쪽으로 떠나는 탐험 (스크롤 입체 화면, 여섯 장면)
+   종이를 겹쳐 세운 길을 카메라가 지나갑니다. 모든 위치는 진행률 u(0~1) 하나로만 정해져
+   스크롤을 되돌리면 똑같이 거꾸로 움직입니다. 그림 파일 없이 캔버스에 그립니다. */
+const Trip = (() => {
+  const smooth = (pts, k = 1 / 6) => { // 점들을 부드럽게 잇는 닫힌 곡선
+    const n = pts.length, at = i => pts[(i + n) % n];
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < n; i++) {
+      const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+      d += `C${(b[0] + (c[0] - a[0]) * k).toFixed(1)} ${(b[1] + (c[1] - a[1]) * k).toFixed(1)} ${(c[0] - (e[0] - b[0]) * k).toFixed(1)} ${(c[1] - (e[1] - b[1]) * k).toFixed(1)} ${c[0]} ${c[1]}`;
+    }
+    return d + 'Z';
+  };
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const rgb = c => `rgb(${c.map(Math.round).join(',')})`;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const span = (p, a, b) => ease(clamp((p - a) / (b - a)));
+  const flip = pts => pts.map(([x, y]) => [-x, y]).reverse();
+  const at = (pts, x, y, s = 1) => pts.map(q => [q[0] * s + x, q[1] * s + y]);
+  const oval = (rx, ry, w = 0, ph = 0, n = 12) => Array.from({ length: n }, (_, i) => {
+    const a = i / n * Math.PI * 2, r = 1 + w * Math.sin(a * 2 + ph) + w * .6 * Math.sin(a * 3 + ph * 1.7);
+    return [Math.cos(a) * rx * r, Math.sin(a) * ry * r];
+  });
+  const curve = (pts, n = 6) => { // 열린 곡선 위의 점들
+    const o = [], g = i => pts[clamp(i, 0, pts.length - 1)];
+    for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < n; j++) {
+      const t = j / n, [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)];
+      o.push([0, 1, 2].map(m => .5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t * t * t)));
+    }
+    o.push(pts[pts.length - 1]); return o;
+  };
+  const tube = pts => { // [x, y, 굵기]를 잇는 끝이 둥근 띠
+    const c = curve(pts), l = [], r = [];
+    c.forEach(([x, y, w], i) => {
+      const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / m * w / 2, ny = (b[0] - a[0]) / m * w / 2;
+      l.push([x + nx, y + ny]); r.unshift([x - nx, y - ny]);
+      if (i === 0) r.end = [x - (b[0] - a[0]) / m * w * .45, y - (b[1] - a[1]) / m * w * .45];
+      if (i === c.length - 1) l.push([x + (b[0] - a[0]) / m * w * .45, y + (b[1] - a[1]) / m * w * .45]);
+    });
+    return [...l, ...r, r.end];
+  };
+
+  // ── 장면 1. 귓바퀴 (외이도 입구가 원점, 얼굴은 왼쪽)
+  const EAR = [[-96, -128], [-92, -212], [-46, -292], [42, -334], [140, -318], [212, -244], [238, -140], [226, -28], [186, 78], [136, 166], [92, 240], [36, 290], [-26, 288], [-66, 240], [-82, 176], [-98, 110], [-104, 40], [-100, -50]];
+  const HELIX = [[-96, -128], [-92, -212], [-46, -292], [42, -334], [140, -318], [212, -244], [238, -140], [226, -28], [186, 78], [148, 150], [128, 150], [140, 84], [172, 0], [188, -100], [172, -196], [120, -262], [44, -282], [-20, -252], [-54, -190], [-56, -120], [-30, -84], [14, -70], [22, -56], [-10, -50], [-60, -66], [-92, -96]];
+  const ANTIHELIX = [[118, -26], [140, -92], [138, -160], [116, -220], [86, -240], [74, -218], [90, -170], [74, -146], [32, -166], [-8, -170], [-16, -150], [26, -130], [66, -104], [84, -58], [82, 0], [66, 54], [34, 88], [20, 112], [44, 134], [82, 112], [106, 50]];
+  const TRAGUS = [[-112, -46], [-82, -60], [-52, -44], [-32, -14], [-30, 18], [-46, 48], [-74, 72], [-104, 78], [-122, 50], [-124, 0]];
+  const LOBE = [[-70, 128], [-34, 116], [20, 146], [74, 150], [112, 168], [84, 232], [34, 276], [-20, 274], [-58, 230], [-74, 176]];
+  const CONCHA = [[-62, -58], [-24, -88], [30, -92], [70, -66], [86, -14], [72, 44], [40, 84], [-6, 100], [-48, 92], [-70, 56], [-76, 0]];
+  // ── 장면 6. 옆얼굴 (왼쪽을 봄)
+  const FACE = [[20, -252], [112, -236], [178, -176], [204, -92], [192, -4], [160, 62], [150, 122], [164, 196], [184, 246], [80, 262], [-34, 252], [-26, 196], [-36, 158], [-86, 146], [-130, 130], [-150, 104], [-148, 82], [-140, 68], [-156, 56], [-160, 44], [-148, 32], [-164, 22], [-166, 8], [-154, -8], [-164, -18], [-196, -24], [-206, -38], [-192, -58], [-170, -92], [-154, -122], [-156, -150], [-146, -200], [-96, -238]];
+
+  const PAPER = [242, 244, 243], SHELL = [250, 250, 247], BLUE = [52, 82, 192], DEEP = [18, 28, 74], GREEN = [14, 122, 94], PINE = [10, 58, 46], AMBER = [166, 93, 8], BARK = [88, 46, 10], NIGHT = mix(BLUE, DEEP, .9);
+  // 각 장면에서 카메라가 머무는 깊이와, 길이 휘는 자리
+  const R3 = 4, R4 = 7.9, R5 = 9.8, R6 = 13.5, HOLE = 1.56, RING = 7; // 구멍 셋(귓길·이관·목)은 길이와 고리 수가 같음
+  const TX = -185 * 1.6, TY = 22 * 1.6, X4 = TX - 65, Y4 = TY + 140, Y5 = Y4 + 1050;
+  const route = z => {
+    const a = span(z, 4.55, 5.65), t = clamp((z - 5.65) / 1.85), b = ease(t), d = span(z, 8.5, 9.5);
+    return [TX * a + (X4 - TX) * b, TY * a + (Y4 - TY) * b + (Y5 - Y4) * d];
+  };
+
+  const P = pts => new Path2D(smooth(pts));
+  const box = list => { const x = list.flat().map(q => q[0]), y = list.flat().map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)].map((v, i) => v + (i < 2 ? -9 : 9)); }; // 곡선이 점 밖으로 조금 나감
+  let L = null;
+  const build = () => {
+    L = [];
+    const add = o => { L.push(Object.assign({ u: 1, X: 0, Y: 0, from: -9 }, o)); };
+    // 구멍 뚫린 종이: holes = 점 목록들. 화면 전체를 덮고 구멍으로만 뒤가 보임
+    const sheet = (z, holes, c, o = {}) => { const m = holes[0] || [[0, 0]]; add(Object.assign({ z, kind: 'wall', holes: holes.map(P), hb: holes.length ? box(holes) : null, r: holes.length ? Math.max(...m.map(q => Math.hypot(...q))) : 240, rin: holes.length === 1 ? Math.min(...m.map(q => Math.hypot(...q))) * .94 : 0, c }, o)); };
+    const isle = (z, pts, c, o = {}) => add(Object.assign({ z, kind: 'isle', d: P(pts), c }, o));
+
+    // 1. 귓바퀴
+    isle(1, HELIX, SHELL); isle(1.035, TRAGUS, [246, 247, 247]); isle(1.07, ANTIHELIX, [240, 242, 247]); isle(1.09, LOBE, [240, 242, 247]);
+    add({ z: 1.12, kind: 'plate', d: P(EAR), hole: P(CONCHA), c: [219, 226, 243] });
+    sheet(1.17, [at(CONCHA, 0, 0, .99)], PAPER, { kind: 'face', lines: 'ear' });
+    // 2. 바깥귀길: 안으로 갈수록 짙어지는 종이 고리, 그 끝의 고막
+    sheet(1.3, [CONCHA.map(([x, y]) => [x * .86 - 5, y * .84])], [203, 213, 240]);
+    sheet(1.42, [CONCHA.map(([x, y]) => [x * .72 - 8, y * .7 + 2])], [176, 191, 234]);
+    for (let i = 0; i < RING; i++) {
+      const t = i / (RING - 1);
+      sheet(1.58 + HOLE * t, [oval(50 - 4 * t, 62 - 12 * t, .035, i * 1.9)], mix([143, 163, 226], mix(BLUE, DEEP, .82), Math.pow(t, .72)));
+    }
+    add({ z: 3.4, kind: 'drum' });
+    sheet(3.43, [oval(57, 60)], NIGHT, { plain: true });
+
+    // 3. 가운데귀와 속귀 (왼쪽 귀를 바깥에서 본 모습: 달팽이관이 앞=왼쪽, 반고리관이 뒤=오른쪽)
+    const S3 = (dz, f) => ({ z: R3 + dz, u: dz, from: 2.9, ...f });
+    const s3 = (dz, holes, c, f) => { const o = S3(dz, f); sheet(o.z, holes, c, o); }, i3 = (dz, pts, c, f) => { const o = S3(dz, f); isle(o.z, pts, c, o); };
+    s3(.5, [oval(250, 254, .02, 1)], [26, 42, 116]);
+    s3(.6, [oval(236, 240, .02, 2.2)], [62, 88, 186]);
+    i3(.84, [...at(oval(30, 33), -58, -162)], SHELL);                                      // 망치뼈 머리
+    i3(.845, tube([[-58, -160, 34], [-55, -118, 19], [-64, -66, 17], [-80, -16, 12]]), SHELL); // 망치뼈 자루
+    i3(.95, tube([[92, -166, 13], [58, -168, 24], [12, -166, 50], [-14, -164, 46]]), [240, 243, 250]); // 모루뼈 몸통
+    i3(.955, tube([[14, -150, 30], [26, -112, 17], [32, -72, 13], [22, -52, 14]]), [240, 243, 250]);   // 모루뼈 긴 다리
+    add(S3(1.07, { kind: 'plate', d: P(at([[14, -48], [30, -50], [58, -28], [80, 0], [84, 14], [70, 24], [44, 34], [26, 38], [20, 28], [10, -6], [6, -34]], -6, 0)), hole: P(at([[26, -30], [46, -14], [62, 4], [44, 16], [30, 18], [22, -6]], -6, 0)), c: [250, 250, 247] })); // 등자뼈
+    const inner = [128, 151, 228];
+    i3(1.42, tube(Array.from({ length: 21 }, (_, i) => { // 달팽이관 두 바퀴 반: 한 줄로 감긴 띠
+      const t = i / 20, a = -.36 * Math.PI + t * 5 * Math.PI, r = 78 - 68 * Math.pow(t, .9); return [-62 + Math.cos(a) * r, 104 + Math.sin(a) * r * .95, 25 - 9 * t];
+    })), mix(inner, SHELL, .12));
+    i3(1.3, tube([[48, 40, 26], [46, -14, 20], [76, -66, 19], [122, -80, 19], [154, -48, 19], [134, 2, 20], [82, 44, 26]]), mix(inner, SHELL, .2)); // 위 반고리관
+    i3(1.4, tube([[78, 74, 26], [136, 60, 19], [178, 84, 19], [178, 128, 19], [136, 148, 19], [90, 128, 20], [62, 88, 26]]), inner);                // 뒤 반고리관
+    i3(1.36, tube([[66, 56, 26], [108, 22, 19], [160, 10, 18], [194, 28, 18], [166, 54, 19], [110, 68, 22], [70, 68, 26]]), mix(inner, SHELL, .34));   // 가쪽 반고리관
+    i3(1.33, at(oval(40, 38, .05, 1), 50, 62), mix(inner, SHELL, .26));                      // 안뜰
+    s3(1.6, [at(oval(38, 30, .04, 1), -185, 22)], [206, 216, 243], { r: 90 });
+
+    // 이관: 가운데귀에서 코 뒤쪽으로. 좁아졌다가 넓어지며 파랑에서 초록으로
+    for (let i = 0; i < RING; i++) {
+      const t = i / (RING - 1), z = 5.82 + HOLE * t, [X, Y] = route(z), n = .62 + .38 * Math.abs(t - .34) / .66;
+      sheet(z, [oval((44 + 34 * t) * n, (50 + 40 * t) * n, .04, i * 1.7)], mix(mix([150, 170, 230], [40, 66, 160], clamp(t * 2.4)), mix([24, 128, 104], PINE, clamp(t * 1.6 - .6)), span(t, .3, .72)), { X, Y, from: Math.max(2.9, z - 3.2) });
+    }
+
+    // 4. 코 안: 이관 입구 너머로 콧살 세 겹과 부비동
+    const S4 = (dz, f) => ({ z: R4 + dz, u: dz, X: X4, Y: Y4, from: 5.5, ...f });
+    const s4 = (dz, holes, c, f) => { const o = S4(dz, f); sheet(o.z, holes, c, o); }, i4 = (dz, pts, c, f) => { const o = S4(dz, f); isle(o.z, pts, c, o); };
+    s4(.5, [[[-40, -250], [70, -252], [170, -206], [234, -110], [250, 20], [222, 138], [140, 226], [20, 254], [-110, 236], [-208, 160], [-250, 40], [-234, -100], [-160, -204]]], [9, 60, 47]);
+    s4(.6, [[[-40, -222], [66, -222], [150, -178], [206, -92], [224, 24], [204, 128], [130, 210], [18, 240], [-104, 224], [-198, 152], [-238, 38], [-222, -96], [-150, -190]]], [26, 116, 92]);
+    const up = [[96, -112], [70, -112], [46, -96], [30, -74], [32, -56], [46, -58], [58, -76], [80, -86], [100, -88]], mid = [[112, -44], [80, -42], [50, -26], [28, 4], [24, 34], [38, 42], [52, 26], [60, 4], [82, -10], [114, -14]], low = [[134, 36], [96, 34], [58, 50], [30, 80], [26, 112], [44, 126], [66, 114], [74, 90], [98, 74], [136, 72]];
+    const slim = pts => pts.map(([x, y]) => [x * .73, y]);
+    [[up, 1.32, [214, 233, 225]], [mid, 1.24, [230, 242, 237]], [low, 1.16, [248, 250, 247]]].forEach(([q, dz, c]) => { i4(dz, slim(q), c); i4(dz + .004, flip(slim(q)), c); });
+    i4(1.38, tube([[2, -150, 10], [0, -90, 12], [4, -20, 13], [-1, 60, 15], [0, 128, 22], [0, 150, 30]]), [238, 245, 241]);
+    const cav = [[-14, -156], [0, -164], [14, -156], [34, -122], [70, -122], [104, -96], [118, -40], [138, 30], [142, 100], [116, 148], [60, 160], [0, 158], [-60, 160], [-116, 148], [-142, 100], [-138, 30], [-118, -40], [-104, -96], [-70, -122], [-34, -122]];
+    const maxi = [[116, -10], [150, -18], [188, -10], [210, 14], [209, 54], [190, 98], [164, 134], [140, 144], [124, 128], [117, 90], [113, 40]], front = [[10, -196], [34, -212], [72, -208], [98, -184], [82, -164], [44, -158], [16, -166]], cell = [at(oval(18, 14, .06, 1), 102, -112), at(oval(17, 15, .06, 2), 113, -79), at(oval(13, 12, .06, 3), 141, -100), at(oval(16, 14, .06, 4), 118, -44), at(oval(11, 12, .06, 5), 148, -62)];
+    s4(1.62, [slim(cav), maxi, flip(maxi), front, flip(front), ...cell, ...cell.map(flip)], [196, 222, 211], { edge: 340, r: 130 });
+    s4(1.9, [], [30, 122, 97], { edge: 338, lines: 'cav' });
+    // 코에서 목으로 내려가는 길: 종이 자락이 한 겹씩 걷힘
+    [[9.92, 690, [92, 128, 70]], [10.02, 770, [160, 134, 58]], [10.12, 850, [206, 142, 66]]].forEach(([z, e, c], i) => sheet(z, [], c, { X: X4, Y: Y4, edge: e, ph: i * 2.1, from: 8.1 }));
+
+    // 5. 목: 목젖과 편도, 후두덮개, 성대 (코내시경으로 내려다본 방향: 아래가 앞)
+    const S5 = (dz, f) => ({ z: R5 + dz, u: dz, X: X4, Y: Y5, from: 8.1, ...f });
+    const s5 = (dz, holes, c, f) => { const o = S5(dz, f); sheet(o.z, holes, c, o); }, i5 = (dz, pts, c, f) => { const o = S5(dz, f); isle(o.z, pts, c, o); };
+    s5(.5, [[[0, -252], [110, -236], [200, -166], [246, -50], [244, 80], [196, 186], [100, 244], [0, 254], [-100, 244], [-196, 186], [-244, 80], [-246, -50], [-200, -166], [-110, -236]]], BARK);
+    s5(.62, [[[24, -188], [70, -206], [146, -166], [202, -74], [218, 40], [204, 150], [120, 226], [0, 240], [-120, 226], [-204, 150], [-218, 40], [-202, -74], [-146, -166], [-70, -206], [-24, -188], [-21, -140], [-13, -108], [0, -98], [13, -108], [21, -140]]], [196, 122, 44]);
+    const ton = [[176, -62], [204, -44], [216, 10], [204, 66], [176, 86], [150, 62], [140, 10], [152, -40]], pits = [at(oval(6, 5), 172, -22), at(oval(5, 6), 184, 18), at(oval(6, 5), 166, 44)];
+    i5(.8, ton, [250, 226, 196], { pits: pits.map(P) }); i5(.804, flip(ton), [250, 226, 196], { pits: pits.map(flip).map(P) });
+    i5(.92, [[-250, 300], [-214, 210], [-130, 168], [-50, 158], [0, 164], [50, 158], [130, 168], [214, 210], [250, 300], [120, 340], [-120, 340]], [240, 190, 140]);
+    s5(1.02, [[[0, -166], [84, -150], [140, -86], [158, 20], [150, 130], [96, 214], [0, 230], [-96, 214], [-150, 130], [-158, 20], [-140, -86], [-84, -150]]], [216, 148, 72]);
+    i5(1.2, [[-30, 240], [-62, 190], [-92, 140], [-96, 104], [-70, 80], [-34, 70], [0, 67], [34, 70], [70, 80], [96, 104], [92, 140], [62, 190], [30, 240]], [253, 238, 214]);
+    s5(1.42, [[[0, -122], [50, -126], [92, -92], [108, -30], [96, 40], [56, 88], [0, 100], [-56, 88], [-96, 40], [-108, -30], [-92, -92], [-50, -126]]], [226, 164, 92]);
+    const ary = [[0, -92], [22, -102], [46, -104], [72, -84], [76, -60], [54, -52], [34, -64], [14, -76], [0, -78], [-14, -76], [-34, -64], [-54, -52], [-76, -60], [-72, -84], [-46, -104], [-22, -102]], fold = [[60, -74], [92, -60], [96, 0], [66, 58], [14, 78], [6, 66], [40, 34], [62, -16]], cord = [[42, -72], [66, -66], [70, -14], [44, 40], [6, 72], [0, 62], [22, 16], [38, -34]];
+    i5(1.56, ary, [250, 222, 184]);
+    i5(1.6, fold, [238, 186, 122]); i5(1.602, flip(fold), [238, 186, 122]);
+    i5(1.7, cord, [255, 252, 244]); i5(1.702, flip(cord), [255, 252, 244]);
+    for (let i = 0; i < RING; i++) { // 기관을 지나 밝은 종이로
+      const t = i / (RING - 1); sheet(11.62 + HOLE * t, [oval(66 + 26 * t, 74 + 20 * t, .03, i * 1.3)], mix(mix([150, 82, 20], [232, 176, 104], clamp(t * 1.7)), PAPER, span(t, .5, 1.05)), { X: X4, Y: Y5, from: 8.1 });
+    }
+
+    // 6. 세 갈래 길: 지나온 길을 옆얼굴에 표시
+    const S6 = (dz, f) => ({ z: R6 + dz, u: dz, X: X4, Y: Y5, from: 10.3, rise: 10.3, ...f });
+    const i6 = (dz, pts, c, f) => { const o = S6(dz, f); isle(o.z, pts, c, o); };
+    sheet(R6 + 1.1, [], PAPER, { ...S6(1.1), kind: 'face', lines: 'face', from: 8.1, rise: 0 });
+    i6(1.02, FACE, SHELL); i6(1, FACE.map(([x, y]) => [x * .9 + 6, y * .9 + 4]), [236, 241, 239]);
+    i6(.95, tube([[-172, -20, 14], [-126, -40, 30], [-66, -46, 30], [-24, -34, 24]]), mix(GREEN, PAPER, .12));
+    i6(.955, tube([[-20, -34, 24], [6, 6, 26], [10, 64, 26], [4, 118, 22], [8, 236, 24]]), mix(AMBER, PAPER, .1));
+    i6(.945, tube([[70, -58, 20], [36, -50, 12], [2, -38, 12], [-14, -32, 16]]), mix(BLUE, PAPER, .08));
+    i6(.9, at(EAR, 82, -52, .24), SHELL); i6(.895, at(HELIX, 82, -52, .24), [214, 223, 246]); i6(.89, at(CONCHA, 80, -52, .24), BLUE);
+    L.sort((a, b) => b.z - a.z);
+  };
+
+  // ── 화면 배치: 넓은 화면은 그림이 오른쪽, 휴대폰은 위쪽. 첫 귀만 휴대폰에서 아래쪽
+  const layout = (w, h) => {
+    const wide = w >= 820 && w > h;
+    if (wide) { const s = Math.min(h / 760, w / 1180); return { wide, x: w * .69, y: h * .52, s, ex: w * .66, ey: h * .5, s2: s * 1.25, s3: Math.min(s * 1.25, w * .3 / 255) }; }
+    const s = Math.max(.4, Math.min(w / 440, (h - 340) / 624, 1.2));
+    return { wide, x: w * .47, y: 316 + 334 * s, s, ex: w * .5, ey: h * .35, s2: Math.min(w / 440, h / 1000) * 1.25, s3: Math.min(w / 530, h / 1160) };
+  };
+  // 장면마다 머무는 진행률
+  const REST = [0, .18, .36, .57, .775, 1];
+  const KEYS = [[0, 0], [.03, .1], [.06, .6], [.145, 2.6], [.18, 3], [.344, R3 - .012], [.376, R3 + .012], [.409, 4.9], [.514, 7.1], [.554, R4 - .012], [.586, R4 + .012], [.623, 8.56], [.72, 9.46], [.759, R5 - .008], [.791, R5 + .008], [.839, 10.8], [.914, 12.6], [.984, R6 - .004], [1.0001, R6]];
+  const slope = KEYS.map((_, i) => { // 단조 3차 보간: 되튀지 않고 부드럽게
+    if (!i || i === KEYS.length - 1) return 0;
+    const a = (KEYS[i][1] - KEYS[i - 1][1]) / (KEYS[i][0] - KEYS[i - 1][0]), b = (KEYS[i + 1][1] - KEYS[i][1]) / (KEYS[i + 1][0] - KEYS[i][0]);
+    return 2 * a * b / (a + b);
+  });
+  const depth = u => {
+    let i = 0; while (i < KEYS.length - 2 && u > KEYS[i + 1][0]) i++;
+    const [a, za] = KEYS[i], [b, zb] = KEYS[i + 1], H = b - a, t = clamp((u - a) / H), t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * za + (t3 - 2 * t2 + t) * H * slope[i] + (3 * t2 - 2 * t3) * zb + (t3 - t2) * H * slope[i + 1];
+  };
+  const state = (u, w, h) => {
+    const a = layout(w, h), p = clamp(u / REST[1]), go = span(p, .04, .94), c = span(p, .06, .46), m = span(u, REST[1] + .01, REST[2] - .02);
+    const cam = depth(u), [X, Y] = route(cam);
+    const s = a.s + (a.s2 - a.s) * go;
+    return { cam, X, Y, x: a.x + (a.ex - a.x) * c, y: a.y + (a.ey - a.y) * c, s: s + (a.s3 - s) * m, wide: a.wide };
+  };
+  // 글자는 카메라가 머무는 동안만
+  const text = u => REST.map((r, i) => i === 0 ? 1 - span(u, .025, .06) : (i === 5 ? span(u, .945, .98) : span(u, r - .05, r - .018) * (1 - span(u, r + .018, r + .045))));
+  // 이름표는 그림이 제자리에 섰을 때만
+  const pin = u => REST.map(r => span(u, r - .024, r - .012) * (1 - span(u, r + .012, r + .022)));
+  // 이름표: 장면, 말, 그 장면 좌표
+  const TAGS = [[1, '고막', 0, -190], [2, '귓속뼈', 146, -122, 72, -152], [2, '달팽이관', -58, 214, -58, 172], [2, '반고리관', 146, 186, 136, 142], [2, '이관', -178, -34, -185, 14], [3, '콧살', 0, 206, 34, 114], [3, '부비동', 176, 186, 164, 84], [4, '목젖', 74, -190, 8, -128], [4, '편도', 176, 116, 178, 66], [4, '성대', 122, -92, 54, -34], [4, '후두덮개', 0, 128]];
+  // 이름표 자리와, 가리키는 곳. 위 막대와 겹치지 않게
+  const tag = (t, w, h, half) => {
+    const a = layout(w, h), s = t[0] === 1 ? a.s2 : a.s3;
+    return [clamp(a.ex + t[2] * s, half + 8, w - half - 8), Math.max(84, a.ey + t[3] * s), t.length > 4 ? a.ex + t[4] * s : null, a.ey + t[5] * s];
+  };
+
+  const grain = make => { // 종이 결: 작은 무늬 한 장을 코드로 만들어 모든 종이에 깝니다
+    const n = 256, c = make(n, n), g = c.getContext('2d'), im = g.createImageData(n, n), H = new Float32Array(n * n);
+    let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    for (const [m, a] of [[16, .7], [32, .8], [64, 1], [128, 1.1]]) {
+      const V = Float32Array.from({ length: m * m }, rnd), q = n / m;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const u = x / q, v = y / q, i = u | 0, j = v | 0, s = ease(u - i), t = ease(v - j), I = (i + 1) % m, J = (j + 1) % m;
+        H[y * n + x] += a * ((V[j * m + i] * (1 - s) + V[j * m + I] * s) * (1 - t) + (V[J * m + i] * (1 - s) + V[J * m + I] * s) * t);
+      }
+    }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const e = H[y * n + x] - H[((y + 2) % n) * n + (x + 2) % n], i = (y * n + x) * 4, w = e > 0 ? 255 : 0;
+      im.data[i] = im.data[i + 1] = w; im.data[i + 2] = w ? 255 : 40; im.data[i + 3] = Math.min(40, Math.abs(e) * (w ? 40 : 19));
+    }
+    g.putImageData(im, 0, 0); return c;
+  };
+
+  const ECHO = [], echo = i => { // 옆얼굴을 따라 퍼지는 선: 멀수록 둥글어짐
+    let q = FACE.map(([x, y]) => { const r = Math.hypot(x, y); return [x * (1 + i * 34 / r), y * (1 + i * 34 / r)]; });
+    for (let k = 0; k < i * 2; k++) q = q.map((c, j) => { const a = q[(j + q.length - 1) % q.length], b = q[(j + 1) % q.length]; return [(a[0] + 2 * c[0] + b[0]) / 4, (a[1] + 2 * c[1] + b[1]) / 4]; });
+    return q;
+  };
+  const NEAR = .12;
+  const wave = (l, x) => l.edge + 16 * Math.sin(x / 74 + (l.ph || 0)) + 9 * Math.sin(x / 31 + (l.ph || 0) * 2);
+  let count = 0;
+  const draw = (g, w, h, u, o = {}) => {
+    if (!L) build();
+    const st = state(u, w, h), lx = o.lx || 0, ly = o.ly || 0, lite = !!o.lite, reach = Math.hypot(w, h);
+    g.globalAlpha = 1; g.fillStyle = rgb(st.cam < 4.4 ? NIGHT : st.cam < 8.1 ? PINE : mix(PAPER, AMBER, .2)); g.fillRect(0, 0, w, h);
+    // 앞에서 뒤로 훑으며, 앞 종이의 구멍으로 보이는 만큼만 남김
+    const seen = []; let B = [0, 0, w, h];
+    for (let i = L.length - 1; i >= 0; i--) {
+      const l = L[i], dz = l.z - st.cam;
+      if (dz < NEAR || st.cam < l.from) continue;
+      const k = st.s / dz, K = k * l.u, x = st.x + (l.X - st.X) * k - lx * (1 / dz - .2) * 60 * (l.z > 3.45 ? .5 : 1), y = st.y + (l.Y - st.Y) * k - ly * (1 / dz - .2) * 60 * (l.z > 3.45 ? .5 : 1);
+      const full = l.kind === 'wall' || l.kind === 'face';
+      if (full && l.rin && Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)) < l.rin * K) continue;
+      if (l.edge && y + (l.edge + 26) * K < 0) continue;
+      const fade = clamp((dz - NEAR) / .1), alpha = l.kind === 'drum' ? clamp((dz - NEAR) / .18) : l.rise ? fade * clamp((st.cam - l.rise) / 1.2) : fade;
+      seen.push({ l, k, K, x, y, fade: alpha, B });
+      if (full && fade === 1) {
+        let n = l.hb ? [x + l.hb[0] * K, y + l.hb[1] * K, x + l.hb[2] * K, y + l.hb[3] * K] : [1e9, 1e9, -1e9, -1e9];
+        if (l.edge && y + (l.edge - 26) * K < h) n = [0, Math.min(n[1], y + (l.edge - 26) * K), w, h];
+        B = [Math.max(B[0], n[0] - 2), Math.max(B[1], n[1] - 2), Math.min(B[2], n[2] + 2), Math.min(B[3], n[3] + 2)];
+        if (B[2] <= B[0] || B[3] <= B[1]) break;
+      }
+    }
+    count = seen.length;
+    for (let i = seen.length - 1; i >= 0; i--) {
+      const { l, K, x, y, fade, B } = seen[i];
+      g.save(); g.beginPath(); g.rect(B[0], B[1], B[2] - B[0], B[3] - B[1]); g.clip();
+      g.save(); g.translate(x, y); g.scale(K, K);
+      if (l.kind === 'drum') { drum(g, fade); g.restore(); g.restore(); continue; }
+      const full = l.kind === 'wall' || l.kind === 'face';
+      const x0 = (B[0] - x) / K, x1 = (B[2] - x) / K, y0 = (B[1] - y) / K, y1 = (B[3] - y) / K, pad = 40 / K + 2;
+      const q = new Path2D(), rims = full ? [...l.holes] : l.hole ? [l.hole, l.d] : [l.d];
+      if (full) {
+        const b = l.hb || [0, 0, 0, 0], a0 = Math.min(x0, b[0]) - pad, a1 = Math.max(x1, b[2]) + pad, b0 = Math.min(y0, b[1]) - pad;
+        if (l.edge) { // 아래가 물결치는 종이 자락
+          const e = new Path2D(), n = 72; let a = '';
+          for (let j = 0; j <= n; j++) { const X = a1 + (a0 - a1) * j / n; a += `${j ? 'L' : 'M'}${X.toFixed(1)} ${wave(l, X).toFixed(1)}`; }
+          e.addPath(new Path2D(a)); rims.push(e); q.addPath(new Path2D(a + `L${a0} ${b0}L${a1} ${b0}Z`));
+        } else q.rect(a0, b0, a1 - a0, Math.max(y1, b[3]) + pad - b0);
+        for (const e of l.holes) q.addPath(e);
+      } else { q.addPath(l.d); if (l.hole) q.addPath(l.hole); }
+      if (!l.plain) { // 뒤 종이에 지는 그림자: 가장자리만 칠해 가볍게
+        const big = !full, v = big ? [5, 8, 5] : [3.2, 5, 4], e = l.u === 1 || l.u > 2 ? 1 : .8, n = lite ? 1 : Math.min(14, Math.ceil(v[2] * Math.max(1, K * .9)));
+        const tone = l.z < 5.7 ? '10,18,56' : l.z < 9.9 ? '4,34,26' : l.z < 12.9 ? '58,26,2' : '18,32,28';
+        g.lineJoin = 'round';
+        for (let i = n; i > 0; i--) {
+          g.save(); g.translate(v[0] * e * i / n, v[1] * e * i / n);
+          g.lineWidth = 15 * e * i / n; g.strokeStyle = `rgba(${tone},${.17 / n * 1.35 * fade})`; for (const r of rims) g.stroke(r); g.restore();
+        }
+      }
+      g.globalAlpha = fade;
+      if (l.kind === 'wall' && !l.plain) { // 구멍 가까이는 밝고 멀어질수록 어둡게
+        const v = g.createRadialGradient(0, 0, l.r * .8, 0, 0, l.r * 3.4), d = l.c[0] + l.c[1] + l.c[2] > 700 ? 1 : .8;
+        v.addColorStop(0, rgb(mix(l.c, [255, 255, 255], .1))); v.addColorStop(.35, rgb(l.c)); v.addColorStop(1, rgb(l.c.map(q => q * d))); g.fillStyle = v;
+      } else g.fillStyle = rgb(l.c);
+      g.fill(q, 'evenodd');
+      if (o.grain && !lite && !l.plain && !(full && K > 14)) {
+        const z = .55 * Math.pow(clamp(K, .5, 9), .55) / K, t = g.createPattern(o.grain, 'repeat');
+        t.setTransform(new DOMMatrix([z, 0, 0, z, l.z * 37 % 90, l.z * 91 % 90])); g.fillStyle = t;
+        g.globalAlpha = fade * (l.kind === 'face' ? .6 : l.kind === 'wall' ? .3 + .7 * clamp((Math.min(...l.c) - 20) / 150) : 1);
+        g.fill(q, 'evenodd'); g.globalAlpha = fade;
+      }
+      if (l.pits) { g.fillStyle = 'rgba(150,84,30,.45)'; for (const e of l.pits) g.fill(e); }
+            // 종이 단면(빛 받는 가장자리)
+      if (!l.plain) { g.lineWidth = Math.max(1.1, .9 / K); g.strokeStyle = l.kind === 'wall' ? 'rgba(255,255,255,.34)' : 'rgba(255,255,255,.95)'; for (const r of rims) g.stroke(r); }
+      if (l.kind === 'wall' && l.rin && !lite && !l.plain) for (let i = 1; i < 6; i++) { // 벽에도 등고선
+        const m = 1 + i * .15 + i * i * .035; if (l.r * m * K > reach) break;
+        g.save(); g.scale(m, m); g.lineWidth = Math.max(.35, 1.1 / K) / m; g.strokeStyle = `rgba(255,255,255,${.2 - i * .03})`; g.stroke(l.holes[0]); g.restore();
+      }
+      if (l.lines === 'cav' && !lite) { g.strokeStyle = 'rgba(255,255,255,.13)'; for (let i = 1; i < 9; i++) { g.lineWidth = 1.4; g.beginPath(); g.ellipse(0, -10, 22 * i, 30 * i, 0, 0, 7); g.stroke(); } }
+      if (l.lines === 'ear' || l.lines === 'face') {
+        const f = l.lines === 'face', E = P(EAR); g.strokeStyle = f ? 'rgba(23,70,60,.15)' : 'rgba(52,82,192,.17)';
+        for (let i = 1; i < 9; i++) { g.save(); const m = 1 + i * .17 + i * i * .012; if (f) { g.lineWidth = 1.1; g.stroke(ECHO[i] || (ECHO[i] = P(echo(i)))); } else { g.translate(-46 * (m - 1), 14 * (m - 1)); g.scale(m, m); g.lineWidth = 1.1 / m; g.stroke(E); } g.restore(); }
+      }
+      g.restore(); g.restore();
+    }
+    g.globalAlpha = 1;
+    return st;
+  };
+  const drum = (g, a) => { // 고막. 가까워지면 옅어지며 안쪽이 드러남
+    g.globalAlpha = a;
+    const glow = g.createRadialGradient(0, 0, 40, 0, 0, 150);
+    glow.addColorStop(0, 'rgba(190,206,255,.55)'); glow.addColorStop(1, 'rgba(60,86,190,0)');
+    g.fillStyle = glow; g.fillRect(-150, -150, 300, 300);
+    g.rotate(.18); g.scale(-1.45, 1.55); // 왼쪽 귀: 빛 원뿔은 앞아래(얼굴 쪽)
+    const m = g.createRadialGradient(-6, 6, 3, 0, 0, 42);
+    m.addColorStop(0, '#dfe3ea'); m.addColorStop(.55, '#eef0f1'); m.addColorStop(1, '#bcc6de');
+    g.fillStyle = m; g.beginPath(); g.arc(0, 0, 41, 0, 7); g.fill();
+    g.lineWidth = 2.4; g.strokeStyle = '#8b9ac6'; g.stroke();
+    g.lineWidth = .7; g.strokeStyle = 'rgba(96,112,164,.35)';
+    for (const r of [33, 25, 17]) { g.beginPath(); g.arc(-2, 2, r, 0, 7); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.moveTo(-3, 7); g.lineTo(13, 34); g.lineTo(23, 27); g.closePath(); g.fill();
+    g.lineCap = 'round'; g.strokeStyle = '#a9b3cc'; g.lineWidth = 5.4; g.beginPath(); g.moveTo(8, -31); g.quadraticCurveTo(5, -10, -3, 6); g.stroke();
+    g.strokeStyle = '#cfd6e6'; g.lineWidth = 2.6; g.stroke();
+    g.fillStyle = '#b4bdd4'; g.beginPath(); g.arc(9, -31, 4.4, 0, 7); g.fill();
+  };
+  return { draw, text, pin, state, layout, grain, REST, TAGS, tag, get count() { return count; } };
+})();
+if (typeof module !== 'undefined') module.exports = Trip;
+</script>
+<script>
+{
+  const $ = i => document.getElementById(i), root = document.documentElement;
+  const trip = $('trip'), stage = $('stage'), cv = $('cv'), scenes = [...stage.querySelectorAll('.scene')];
+  const q = new URLSearchParams(location.search), fixed = q.has('p') ? +q.get('p') : null;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const isStill = () => calm.matches || q.has('reducedMotion') || !!(navigator.connection && navigator.connection.saveData);
+  let level = 0, slow = 0, last = 0, asked = 0, lx = 0, ly = 0, stills = null, grain = null; // level 0 보통, 1 가볍게, 2 멈춘 장면만
+
+  const tags = Trip.TAGS.map(t => { // 부위 이름표: 그림이 아니라 진짜 글자
+    const e = document.createElement('span'); e.className = 'tag'; e.textContent = t[1]; scenes[t[0]].append(e);
+    const l = t.length > 4 ? document.createElement('i') : null; if (l) { l.className = 'lead'; e.before(l); }
+    return [t, e, l];
+  });
+  const place = () => {
+    const w = stage.clientWidth, h = scenes[0].clientHeight;
+    for (const [t, e, l] of tags) {
+      const [x, y, ax, ay] = Trip.tag(t, w, h, e.offsetWidth / 2);
+      e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
+      if (l) { l.style.width = Math.hypot(ax - x, ay - y).toFixed(1) + 'px'; l.style.transform = `translate(${ax.toFixed(1)}px,${ay.toFixed(1)}px) rotate(${Math.atan2(y - ay, x - ax).toFixed(3)}rad)`; }
+    }
+  };
+  const paint = (c, u) => {
+    const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(devicePixelRatio || 1, level ? 1.25 : 2);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const g = c.getContext('2d', { alpha: false });
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    grain ??= Trip.grain((w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }));
+    Trip.draw(g, w, h, u, { lx, ly, grain, lite: level > 0 });
+  };
+  const show = (e, o) => { e.style.opacity = o; e.style.visibility = o < .02 ? 'hidden' : 'visible'; };
+  const range = () => trip.offsetHeight - stage.offsetHeight, TAIL = 1.02; // 끝에 닿기 조금 전에 도착
+  const progress = () => fixed ?? Math.min(1, Math.max(0, -trip.getBoundingClientRect().top / range() * TAIL));
+
+  // 스크롤이 이어지는 동안만 돕니다. 멈추면 곧 쉬어서 배터리를 쓰지 않습니다.
+  let cur = null, until = 0, drawn = '';
+  const frame = now => {
+    asked = 0;
+    if (root.classList.contains('still')) return;
+    if (last) { // 화면 사이 간격이 길면 느린 기기로 보고 한 단계씩 가볍게
+      const gap = now - last;
+      slow = gap > 40 && gap < 400 ? slow + 1 : Math.max(0, slow - .5);
+      if (slow > 12 && level < 2) { level++; slow = 0; drawn = ''; }
+    }
+    let u = progress();
+    if (level === 2) u = Trip.REST.reduce((a, b) => Math.abs(b - u) < Math.abs(a - u) ? b : a);
+    cur = cur === null || level === 2 || fixed !== null ? u : cur + (u - cur) * .22;
+    if (Math.abs(u - cur) < .0002) cur = u;
+    const key = [cur, lx, ly, cv.clientWidth, cv.clientHeight, level].join();
+    if (key !== drawn) {
+      drawn = key; until = now + 250;
+      paint(cv, cur);
+      const pin = Trip.pin(cur);
+      Trip.text(cur).forEach((o, i) => { show(scenes[i], o); scenes[i].style.setProperty('--pin', pin[i]); });
+    }
+    if (now < until) { last = now; asked = requestAnimationFrame(frame); } else last = 0;
+  };
+  const ask = () => { if (!asked) asked = requestAnimationFrame(frame); };
+
+  let width = 0;
+  const setup = () => {
+    const still = isStill();
+    root.classList.toggle('still', still);
+    if (still) {
+      if (stills && stage.clientWidth === width) return; // 주소창이 접히는 정도로는 다시 그리지 않음
+      stills ??= scenes.map(e => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); e.prepend(c); return c; });
+      lx = ly = 0; cur = null; drawn = ''; scenes.forEach(e => { show(e, 1); e.style.setProperty('--pin', 1); });
+      stills.forEach((c, i) => paint(c, Trip.REST[i]));
+    } else { if (stills) { stills.forEach(c => c.remove()); stills = null; } ask(); }
+    width = stage.clientWidth; place();
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', setup);
+  calm.addEventListener('change', setup);
+  if (document.fonts) document.fonts.ready.then(place);
+  if (mouse.matches) stage.addEventListener('pointermove', e => {
+    if (level || root.classList.contains('still')) return;
+    lx = e.clientX / innerWidth - .5; ly = e.clientY / innerHeight - .5; ask();
+  });
+  // 단추를 누르면 다음 장면까지 저절로 갑니다. 손을 대면 바로 멈춥니다.
+  stage.querySelectorAll('.next').forEach((b, i) => b.addEventListener('click', () => {
+    const next = scenes[i + 1], arrive = () => { const t = next.querySelector('h2'); t.tabIndex = -1; t.focus({ preventScroll: true }); };
+    if (root.classList.contains('still')) { next.scrollIntoView(); arrive(); return; }
+    const from = scrollY, end = trip.offsetTop + range() * Trip.REST[i + 1] / TAIL, t0 = performance.now(), D = level === 2 ? 1 : 4800;
+    let stop = false; const halt = () => { stop = true; };
+    for (const n of ['wheel', 'touchstart', 'keydown']) addEventListener(n, halt, { once: true, passive: true });
+    const step = n => { if (stop) return; const t = Math.min(1, (n - t0) / D); scrollTo(0, from + (end - from) * t * t * (3 - 2 * t)); if (t < 1) requestAnimationFrame(step); else setTimeout(arrive, 400); };
+    requestAnimationFrame(step);
+  }));
+  setup();
+}
+</script>
+</body>
+</html>

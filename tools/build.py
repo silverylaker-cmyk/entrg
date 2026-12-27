@@ -605,7 +605,7 @@ def build_article(a):
 
 # ---------- sitemap, llms.txt ----------
 def build_sitemap():
-    urls = [(f"{SITE}/", None), (f"{SITE}/about/", None)]
+    urls = [(f"{SITE}/", None), (f"{SITE}/about/", None), (f"{SITE}/explore/", None)]
     urls += [(f"{SITE}/{r['id']}/", None) for r in DATA["regions"]]
     for r, s, st in published_stops():
         c = load_condition(st["slug"])
