@@ -6,17 +6,6 @@
   var NS = "http://www.w3.org/2000/svg";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 경로 강조: 버튼에 마우스·포커스가 가면 해당 길만 보이게
-  document.querySelectorAll("[data-route]").forEach(function (a) {
-    var r = a.getAttribute("data-route");
-    function on() { map.setAttribute("data-focus", r); }
-    function off() { map.removeAttribute("data-focus"); }
-    a.addEventListener("mouseenter", on);
-    a.addEventListener("focus", on);
-    a.addEventListener("mouseleave", off);
-    a.addEventListener("blur", off);
-  });
-
   if (reduce) return;
 
   // 등장 연출 한 번
@@ -43,9 +32,9 @@
     }
     return { cx: cx, cy: cy, from: from, to: to, paths: list };
   }
-  var earWaves = makeWaves(".m-waves-ear", "ear", 420, 314, -50, 50, 3);
-  var voiceWaves = makeWaves(".m-waves-throat", "throat", 156, 406, 130, 230, 3);
-  var breath = makeWaves(".m-breath", "nose", 136, 360, 140, 220, 3);
+  var earWaves = makeWaves(".m-waves-ear", "ear", 468, 312, -42, 42, 3);
+  var voiceWaves = makeWaves(".m-waves-throat", "throat", 154, 404, 134, 226, 3);
+  var breath = makeWaves(".m-breath", "nose", 134, 362, 128, 196, 3);
 
   function drawWaves(w, t, inward, rMin, rMax) {
     var n = w.paths.length;
@@ -90,9 +79,9 @@
       tr.el.style.opacity = u < .08 ? u / .08 : (u > .92 ? (1 - u) / .08 : 1);
     });
     if (t > 2600) {
-      drawWaves(earWaves, t / 2200, true, 6, 34);
-      drawWaves(voiceWaves, t / 2000, false, 8, 40);
-      drawWaves(breath, t / 1800, true, 6, 36);
+      drawWaves(earWaves, t / 2200, true, 12, 62);
+      drawWaves(voiceWaves, t / 2000, false, 10, 52);
+      drawWaves(breath, t / 1800, true, 8, 44);
     }
     requestAnimationFrame(frame);
   }

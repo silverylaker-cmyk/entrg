@@ -123,19 +123,10 @@
     return b;
   }
 
-  // 아래 지도(그림·3D)에서 해당 길을 켭니다. 지도를 직접 만지면 그쪽이 우선합니다.
+  // 아래 지도에서 해당 부위를 고르고 목록을 폅니다(facemap.js가 받음). 빈 값이면 질문창이 고른 것만 풉니다.
   function focusRegion(r) {
     var map = document.getElementById("map");
-    if (!map) return;
-    map.classList.toggle("is-guided", !!r);
-    if (r) map.setAttribute("data-focus", r); else map.removeAttribute("data-focus");
-    document.querySelectorAll(".routes-pick a[data-route]").forEach(function (a) {
-      var on = a.getAttribute("data-route") === r;
-      a.classList.toggle("is-on", on);
-      if (on) {
-        try { a.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" })); } catch (e) {}
-      }
-    });
+    if (map) map.dispatchEvent(new CustomEvent("guide-pick", { detail: r || null }));
   }
 
   function render(q, res) {

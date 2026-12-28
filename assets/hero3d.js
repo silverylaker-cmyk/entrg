@@ -5,7 +5,7 @@
 //  - 데이터 절약 모드면: 불러오지 않음
 const map = document.getElementById('map');
 const KEY = 'entrg-3d';
-const SCENE = '/assets/hero3d-scene.js?v=20261224r4';
+const SCENE = '/assets/hero3d-scene.js?v=20261228s8';
 
 function hasWebGL() {
   try {
@@ -27,12 +27,11 @@ async function start(forceMotion) {
   }
 }
 
-// 밝은 그림 지도가 기본, 3D는 버튼을 누르거나 전에 켜 둔 경우에만
-const FM = document.documentElement.getAttribute('data-fm');
+// 그림 지도가 기본, 3D는 버튼을 누르거나 전에 켜 둔 경우에만
 if (map && hasWebGL() && !(navigator.connection && navigator.connection.saveData)) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const btn = document.getElementById('map-3d-on');
-  if ((!reduce && FM !== 'a') || optedIn()) {
+  if (optedIn()) {
     start(reduce);
   } else if (btn) {
     btn.hidden = false;
