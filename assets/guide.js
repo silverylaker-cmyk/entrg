@@ -200,29 +200,18 @@
   });
 })();
 
-// 대문 휴대폰 화면: 귀·코·목 목록에서 글이 있는 질환을 먼저 보여 주고, 준비 중인 질환은 단추로 펼칩니다.
+// 대문: 귀·코·목 목록에서 글이 있는 질환을 먼저 보여 주고, 준비 중인 질환은 단추로 펼칩니다.
 (function () {
-  var mq = (typeof window !== "undefined" && window.matchMedia) ? window.matchMedia("(max-width: 880px)") : null;
-  if (!mq) return;
-  var cols = Array.prototype.slice.call(document.querySelectorAll(".route-col"));
-  cols.forEach(function (col) {
+  document.querySelectorAll(".route-col").forEach(function (col) {
     var btn = col.querySelector(".more-soon");
     if (!btn) return;
     var label = btn.textContent;
+    col.classList.add("folded");
+    btn.hidden = false;
     btn.addEventListener("click", function () {
-      var open = col.classList.toggle("folded") === false;
+      var open = !col.classList.toggle("folded");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "글이 있는 질환만 보기" : label;
     });
   });
-  function apply() {
-    cols.forEach(function (col) {
-      var btn = col.querySelector(".more-soon");
-      if (!btn) return;
-      if (mq.matches) { col.classList.add("folded"); btn.hidden = false; btn.setAttribute("aria-expanded", "false"); }
-      else { col.classList.remove("folded"); btn.hidden = true; }
-    });
-  }
-  apply();
-  if (mq.addEventListener) mq.addEventListener("change", apply);
 })();

@@ -168,6 +168,28 @@ def breadcrumb(url, items):
 
 
 # ---------- 대문 ----------
+# 대문 '지금 읽을 수 있는 글'의 카드 그림. 글이 새로 열리면 여기에 그림을 더합니다(그림이 없으면 카드에 나오지 않음).
+READ_CARDS = [("preauricular-fistula", "/assets/figures/card-fistula.svg", 800, 600),
+              ("tinnitus", "/assets/figures/tinnitus-high-frequency-trt/hero.webp", 1200, 675),
+              ("chronic-sinusitis", "/assets/figures/card-sinusitis.svg", 800, 600)]
+
+
+def read_cards():
+    stops = {st["slug"]: (r, s, st) for r in DATA["regions"] for s in r["segments"] for st in s["stops"]}
+    titles = {a["slug"]: a["title"] for a in load_articles()}
+    out = ['      <ul class="read-grid">']
+    for slug, src, w, h in READ_CARDS:
+        r, s, st = stops[slug]
+        href = stop_href(r, s, st)
+        if not href:
+            continue
+        title = titles.get(st.get("article"), st["name"])
+        out.append(f'        <li><img src="{src}" width="{w}" height="{h}" alt="" loading="lazy">'
+                   f'<h3><a href="{href}">{escape(title)}</a></h3><p>{escape(st["symptom"])}</p></li>')
+    out.append("      </ul>")
+    return "\n".join(out)
+
+
 def route_list(region, with_symptom=False, indent="        "):
     lines = [f'{indent}<ol class="line {region["id"]}">']
     soon = 0
@@ -221,6 +243,8 @@ def build_home():
     s = p.read_text(encoding="utf-8")
     s = re.sub(r"(<!-- build:routes -->)(.*?)(\s*<!-- /build:routes -->)",
                lambda m: m.group(1) + "\n" + block + m.group(3), s, flags=re.S)
+    s = re.sub(r"(<!-- build:reads -->)(.*?)(\s*<!-- /build:reads -->)",
+               lambda m: m.group(1) + "\n" + read_cards() + m.group(3), s, flags=re.S)
     title = re.search(r"<title>(.*?)</title>", s).group(1)
     desc = re.search(r'<meta name="description" content="(.*?)">', s).group(1)
     js = "  <script type=\"application/ld+json\">\n" + ld(home_jsonld(title, desc)) + "\n  </script>"
