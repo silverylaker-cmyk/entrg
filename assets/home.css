@@ -61,7 +61,7 @@ html[data-fm="a"] .stage-band:not(.fm-dark) .map-panel { --paper: var(--t-sky-ti
 }
 @media (max-width: 880px) {
   .stage-band .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "title" "map" "picks" "lede" "ways"; }
-  html[data-fm="a"] .stage-band .hero .map { margin: 0; order: 0; }
+  html[data-fm="a"] .stage-band .hero .map { margin: 0; padding-bottom: 64px; order: 0; }
   .map-panel { margin-top: 18px; padding: 16px 12px 60px; border-radius: 24px; }
   html[data-fm] .map-panel .fm-card { width: 100%; margin: 8px 0 12px; }
   html[data-fm="a"] .stage-band .routes-pick { margin-top: 12px; border-top: 0; }
