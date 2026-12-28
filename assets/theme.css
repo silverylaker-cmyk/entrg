@@ -131,7 +131,7 @@ body { background: var(--t-bg); color: var(--t-ink); font-size: 16.5px; -webkit-
 .stage-band .hero { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 48px); padding-inline: clamp(20px, 4vw, 48px); }
 .stage-band .stage-kicker { margin: 0 0 14px; }
 .stage-band .stage-kicker .t-pill { background: rgba(255, 255, 255, .08); color: var(--ink); }
-.hero h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.hero :is(h1, h2) { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 .routes-pick a { border-width: 0; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px var(--line); }
 .map.is-guided .m-pin circle { stroke-width: 4; }
 
@@ -201,8 +201,8 @@ body { font-size: 17.5px; }
 .ask-card .t-pill { justify-content: center; }
 
 /* 제목의 무지개 글자 → 한 가지 색 */
-.hero h1 .acc { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--t-green); }
-.stage-band.fm-dark .hero h1 .acc { color: var(--t-sky); }
+.hero :is(h1, h2) .acc { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--t-green); }
+.stage-band.fm-dark .hero :is(h1, h2) .acc { color: var(--t-sky); }
 
 .wordmark { font-size: 19px; }
 
@@ -454,9 +454,9 @@ body { font-size: 18px; }
 
 /* 제목: 크기 차이는 줄이고 굵기는 600. 가장 큰 글씨는 첫 화면의 질문 하나 */
 .ask-title { font-size: clamp(32px, 4.2vw, 50px); font-weight: 600; letter-spacing: -.035em; }
-.hero h1, .section-head h2, .connect h2, .guide h2 { font-size: clamp(26px, 2.2vw, 28px); font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
-html[data-fm="a"] .stage-band:not(.fm-dark) .hero h1 { font-size: clamp(26px, 2.2vw, 28px); }
-.hero h1 .acc, .stage-band.fm-dark .hero h1 .acc { color: inherit; }
+.hero :is(h1, h2), .section-head h2, .connect h2, .guide h2 { font-size: clamp(26px, 2.2vw, 28px); font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
+html[data-fm="a"] .stage-band:not(.fm-dark) .hero :is(h1, h2) { font-size: clamp(26px, 2.2vw, 28px); }
+.hero :is(h1, h2) .acc, .stage-band.fm-dark .hero :is(h1, h2) .acc { color: inherit; }
 .page-head h1 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 600; letter-spacing: -.03em; }
 .article h2 { font-size: 24px; font-weight: 600; }
 .article h3 { font-size: 20px; font-weight: 600; }

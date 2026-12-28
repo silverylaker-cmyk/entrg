@@ -1,0 +1,24 @@
+/*
+  대문(index.html)만의 배치. theme.css·facemap.css 뒤에 읽습니다.
+  구역마다 따로 떼어 고칠 수 있게 나눠 적습니다.
+*/
+
+/* ── 첫 화면: 질문창 하나 ── */
+.ask-hero { padding-top: clamp(40px, 9vh, 88px); }
+.ask-card { padding-block: 0; }
+.ask-title { margin-top: 0; text-wrap: balance; word-break: keep-all; }
+.ask-sub { margin-top: 14px; }
+.ask-box { max-width: 760px; min-height: 92px; margin-top: 36px; padding: 14px 22px 14px 28px; gap: 14px; background: var(--t-card); border-radius: 30px; box-shadow: inset 0 0 0 1px var(--line); }
+.ask-box:focus-within { box-shadow: inset 0 0 0 2px var(--t-green); }
+.ask-box input { font-size: 20px; }
+.ask-examples { margin-top: 20px; }
+.ask-examples button { min-height: 44px; padding: 8px 18px; background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.ask-examples button:hover { background: var(--t-fill); }
+.ask-note { margin-top: 20px; max-width: 760px; }
+@media (max-width: 760px) {
+  .ask-hero { padding-top: 32px; }
+  .ask-box { min-height: 88px; margin-top: 24px; padding: 12px 14px 12px 20px; gap: 10px; border-radius: 26px; }
+  .ask-box input { font-size: 18px; }
+  .ask-examples { margin-top: 14px; }
+  .ask-note { margin-top: 16px; }
+}

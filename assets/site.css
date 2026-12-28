@@ -102,14 +102,14 @@ p { margin: 0 0 1em; }
   padding-top: clamp(8px, 3vw, 32px);
   padding-bottom: clamp(32px, 5vw, 64px);
 }
-.hero h1 {
+.hero :is(h1, h2) {
   font-size: clamp(2.3rem, 5.2vw, 4.2rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.12;
   margin-bottom: 0.5em;
 }
-.hero h1 span { display: block; }
+.hero :is(h1, h2) span { display: block; }
 .hero .lede { font-size: 1.1rem; color: var(--ink-soft); max-width: 26em; }
 .routes-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .routes-pick a {
@@ -310,7 +310,7 @@ p { margin: 0 0 1em; }
 }
 .stage-band { background: var(--paper); overflow: hidden; }
 .site-header.on-stage { border-image: linear-gradient(var(--paper), var(--paper)) fill 0 / / 0 100vmax; }
-.hero h1 .acc { background: linear-gradient(90deg, var(--ear-glow), var(--nose-glow) 55%, var(--throat-glow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero :is(h1, h2) .acc { background: linear-gradient(90deg, var(--ear-glow), var(--nose-glow) 55%, var(--throat-glow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .map-hint { margin: 20px 0 0; font-size: .95rem; color: var(--ink-soft); }
 .map-hint b { color: var(--ink); font-weight: 700; }
 .map-3d-on {

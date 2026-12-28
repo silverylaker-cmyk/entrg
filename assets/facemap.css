@@ -116,7 +116,7 @@ html[data-fm] .fm-card.on { display: block; }
   html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick { order: -1; margin-top: 4px; }
   /* 제목은 지도 위로 */
   html[data-fm="a"] .stage-band:not(.fm-dark) .stage-kicker { order: -6; margin: 0; }
-  html[data-fm="a"] .stage-band:not(.fm-dark) .hero h1 { order: -5; margin-bottom: 0; font-size: clamp(30px, 8.4vw, 40px); }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .hero :is(h1, h2) { order: -5; margin-bottom: 0; font-size: clamp(30px, 8.4vw, 40px); }
   html[data-fm="a"] .stage-band:not(.fm-dark) .hero .lede { margin-top: 18px; }
   .hero { row-gap: 10px; }
   html[data-fm] .fm-card { position: static; width: auto; margin: 0; }
