@@ -1,10 +1,10 @@
 /* 홈의 띠: 입체 화면(/explore/)으로 들어가는 자리. 그림이 밝은 종이라 어두운 화면에서도 색을 그대로 둡니다 */
-.trip-band { position: relative; display: block; overflow: hidden; max-width: calc(var(--t-shell) - 2 * var(--gutter)); width: calc(100% - 2 * var(--gutter)); min-height: 260px; margin: 14px auto 0; border-radius: var(--t-radius-lg); background: #f2f4f3; color: #12201c; text-decoration: none; box-shadow: 0 0 0 1px rgba(18, 32, 28, .12); }
+.trip-band { position: relative; display: block; overflow: hidden; max-width: calc(var(--t-shell) - 2 * var(--gutter)); width: calc(100% - 2 * var(--gutter)); min-height: 260px; margin: var(--gap-section, 14px) auto 0; border-radius: var(--t-radius-lg); background: #f2f4f3; color: #12201c; text-decoration: none;  }
 .trip-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .trip-band .in { position: relative; display: block; width: min(56%, 520px); padding: 44px clamp(20px, 4vw, 48px); }
-.trip-band strong { display: block; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.25; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; word-break: keep-all; }
-.trip-band .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; padding: 0 20px; border-radius: 24px; background: #3452c0; color: #fff; font-weight: 700; font-size: 18px; }
-.trip-band:hover .go { background: #2a439f; }
+.trip-band strong { display: block; font-size: clamp(26px, 2.2vw, 28px); line-height: 1.35; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; word-break: keep-all; }
+.trip-band .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; padding: 0 20px; border-radius: 24px; background: #17463c; color: #fff; font-weight: 700; font-size: 18px; }
+.trip-band:hover .go { background: #0f342c; }
 .trip-band:focus-visible { outline: 3px solid #e5552b; outline-offset: 3px; }
 @media (max-width: 760px) { .trip-band { width: calc(100% - 24px); border-radius: 26px; } }
 @media (max-width: 640px) {
