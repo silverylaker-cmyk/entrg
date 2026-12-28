@@ -65,9 +65,9 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/site.css?v={css_v}">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261228s7">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261228s8">
   <script>try{{var a=sessionStorage.getItem("entrg-arrive");if(a){{sessionStorage.removeItem("entrg-arrive");document.documentElement.classList.add("arrive","arrive-"+a)}}}}catch(e){{}}</script>
-  <script src="/assets/nav.js?v=20261228s7" defer></script>
+  <script src="/assets/nav.js?v=20261228s8" defer></script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
 {jsonld}

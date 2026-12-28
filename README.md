@@ -15,7 +15,7 @@
 | `tools/build.py` | 대문 탐험로·JSON-LD, 허브 3개, 질환 페이지, sitemap.xml, llms.txt 생성 |
 | `tools/check.py` | 구조화 데이터 점검 (build.py 마지막에 자동 실행) |
 | `llms.txt` | AI 검색용 사이트 안내 (자동 생성) |
-| `assets/hero3d.js` · `hero3d-scene.js` | 대문 3D 지도(three.js). 모양은 index.html의 SVG 지도에서 읽음. WebGL 불가·동작 줄이기·데이터 절약 시 SVG 지도(`hero.js`)가 대신 표시 |
+| `assets/hero3d.js` · `hero3d-scene.js` | 대문 3D 지도(three.js). 모양은 index.html의 SVG 지도(`tools/draw_facemap.py`가 그림)에서 읽음. WebGL 불가·동작 줄이기·데이터 절약 시 SVG 지도(`hero.js`)가 대신 표시 |
 
 ## 새 질환 페이지 발행
 

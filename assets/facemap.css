@@ -4,10 +4,10 @@
   지도 바탕은 어두운 화면 모드에서도 밝은 아이보리로 둡니다.
 */
 .map-panel {
-  --ivory: #faf4ea; --map-ink: #3f372c;
+  --ivory: #fbf6ee; --map-ink: #3f372c;
   --ear-1: #e4eefd; --ear-2: #c9dcfa; --ear-3: #7fa3e3; --ear-ink: #24418f;
   --nose-1: #e0f4ea; --nose-2: #c3e8d5; --nose-3: #6bb898; --nose-ink: #0c5a45;
-  --throat-1: #fdeedd; --throat-2: #fbd9b4; --throat-3: #e39a55; --throat-ink: #834504;
+  --throat-1: #fdeedd; --throat-2: #ffd7ad; --throat-3: #e39a55; --throat-ink: #834504;
   background: var(--ivory); color: var(--map-ink); color-scheme: light;
 }
 
@@ -42,7 +42,7 @@
 .map[data-focus="ear"] [data-r="ear"] .m-stop, .map[data-focus="nose"] [data-r="nose"] .m-stop, .map[data-focus="throat"] [data-r="throat"] .m-stop { opacity: 1; }
 .map[data-focus="ear"] .m-traveler:not([data-r="ear"]), .map[data-focus="nose"] .m-traveler:not([data-r="nose"]), .map[data-focus="throat"] .m-traveler:not([data-r="throat"]) { visibility: hidden; }
 /* 휴대폰: 처음에는 주요 이름표만, 부위를 고르면 그 부위 이름표를 모두 */
-@media (max-width: 880px) {
+@media (max-width: 600px) {
   .m-stop text { font-size: 25px; stroke-width: 7px; }
   .map:not([data-focus]) .m-stop:not(.key) { opacity: 0; }
 }
@@ -56,7 +56,7 @@
 /* 고르기 목록: 귀, 코, 목 (facemap.js가 접고 폅니다) */
 .ways { border-bottom: 1px solid var(--line); }
 .way { border-top: 1px solid var(--line); }
-.way[data-r="ear"] { --k: #c9dcfa; --ki: #24418f; } .way[data-r="nose"] { --k: #c3e8d5; --ki: #0c5a45; } .way[data-r="throat"] { --k: #fbd9b4; --ki: #834504; }
+.way[data-r="ear"] { --k: #c9dcfa; --ki: #24418f; } .way[data-r="nose"] { --k: #c3e8d5; --ki: #0c5a45; } .way[data-r="throat"] { --k: #ffd7ad; --ki: #834504; }
 .way-h { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-items: center; width: 100%; min-height: 84px; padding: 14px 40px 14px 0; color: var(--ink); word-break: keep-all; -webkit-tap-highlight-color: transparent; }
 .way-k { grid-row: 1 / span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--k); color: var(--ki); font-size: 22px; font-weight: 700; }
 .way-t { align-self: end; font-size: 20px; font-weight: 600; line-height: 1.35; }
@@ -91,5 +91,5 @@ button.way-h::after { content: ""; position: absolute; right: 10px; top: 50%; wi
 .map-gl [data-r="ear"] { --c1: var(--ear-2); --c2: var(--ear-3); --ink-c: var(--ear-ink); }
 .map-gl [data-r="nose"] { --c1: var(--nose-2); --c2: var(--nose-3); --ink-c: var(--nose-ink); }
 .map-gl [data-r="throat"] { --c1: var(--throat-2); --c2: var(--throat-3); --ink-c: var(--throat-ink); }
-@media (max-width: 880px) { .map-pin { width: 50px; height: 50px; margin: -25px 0 0 -25px; font-size: 20px; border-width: 3px; } .map-lab { font-size: 16px; } }
+@media (max-width: 600px) { .map-pin { width: 50px; height: 50px; margin: -25px 0 0 -25px; font-size: 20px; border-width: 3px; } .map-lab { font-size: 16px; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }

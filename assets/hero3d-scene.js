@@ -9,9 +9,9 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 
 const ORDER = ['ear', 'nose', 'throat'];
 const CONF = {
-  ear: { name: '귀', wipe: '#c9dcfa', z: 58, entry: [446, 317], waves: [468, 312, -42, 42, true, 12, 62, 2.2], flow: [46, .3, 4] },
-  nose: { name: '코', wipe: '#c3e8d5', z: 36, entry: [141, 360], waves: [134, 362, 128, 196, true, 8, 44, 2.6], flow: [120, .09, 8] },
-  throat: { name: '목', wipe: '#fbd9b4', z: 28, entry: [161, 403], waves: [154, 404, 134, 226, false, 10, 52, 1.9], flow: [70, .16, 7] }
+  ear: { name: '귀', wipe: '#c9dcfa', z: 58, entry: [446, 317], waves: [468, 312, -42, 42, true, 12, 62, 2.2], flow: [14, .3, 4] },
+  nose: { name: '코', wipe: '#c3e8d5', z: 36, entry: [141, 360], waves: [134, 362, 128, 196, true, 8, 44, 2.6], flow: [34, .09, 8] },
+  throat: { name: '목', wipe: '#ffd7ad', z: 28, entry: [161, 403], waves: [154, 404, 134, 226, false, 10, 52, 1.9], flow: [22, .16, 7] }
 };
 const PALE = new THREE.Color('#fffcf7'); // 고르지 않은 부위는 이 색 쪽으로 옅어집니다
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -132,7 +132,7 @@ export function mount(map, { forceMotion = false } = {}) {
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const dot = document.createElement('canvas'); dot.width = dot.height = 32;
     const g2 = dot.getContext('2d'); g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(16, 16, 14, 0, 7); g2.fill();
-    const mat = new THREE.PointsMaterial({ color, size: 5.2, map: new THREE.CanvasTexture(dot), transparent: true, opacity: 0, alphaTest: .3, depthWrite: false });
+    const mat = new THREE.PointsMaterial({ color: '#ffffff', size: 11, map: new THREE.CanvasTexture(dot), transparent: true, opacity: 0, alphaTest: .3, depthWrite: false });
     const cloud = new THREE.Points(geo, mat); cloud.frustumCulled = false; groups[r].add(cloud);
     let ph = 0;
     flows[r] = { mat, update(dt, inten) {
@@ -164,14 +164,14 @@ export function mount(map, { forceMotion = false } = {}) {
       const ring = new THREE.Mesh(new THREE.CircleGeometry(5.8, 28), tint(new THREE.MeshBasicMaterial({ color }), r));
       const core = new THREE.Mesh(new THREE.CircleGeometry(3.4, 28), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
       ring.position.set(wx(x), wy(y), c.z + 5); core.position.set(wx(x), wy(y), c.z + 5.6);
-      groups[r].add(ring, core);
+      const mark = new THREE.Group(); mark.add(ring, core); groups[r].add(mark);
       const obj = new THREE.Object3D(); obj.position.set(wx(+t.getAttribute('x')), wy(+t.getAttribute('y') - 6), c.z + 5); groups[r].add(obj);
       const lead = s.querySelector('.m-lead');
-      if (lead) sample(lead.getAttribute('d'), 4).forEach(p => groups[r].add(line(p, c.z + 4.4, lineMat(color, 1.8, r))));
+      if (lead) sample(lead.getAttribute('d'), 4).forEach(p => mark.add(line(p, c.z + 4.4, lineMat(color, 1.8, r))));
       const el = document.createElement('span');
       el.className = 'map-lab'; el.dataset.r = r; el.textContent = t.textContent; el.setAttribute('aria-hidden', 'true');
       labelsEl.appendChild(el);
-      anchors.push({ obj, el, r, key: s.classList.contains('key'), al: { middle: '-50%', end: '-100%' }[t.getAttribute('text-anchor')] || '0%' });
+      anchors.push({ obj, el, mark, r, key: s.classList.contains('key'), al: { middle: '-50%', end: '-100%' }[t.getAttribute('text-anchor')] || '0%' });
     });
     // 누르는 곳
     const pinC = svg.querySelector(`.m-pin[data-r="${r}"] circle`);
@@ -258,7 +258,7 @@ export function mount(map, { forceMotion = false } = {}) {
   }
 
   /* ---------- 프레임 ---------- */
-  const tmp = new THREE.Vector3(), small = matchMedia('(max-width: 880px)');
+  const tmp = new THREE.Vector3(), small = matchMedia('(max-width: 600px)');
   let T = 0, last = performance.now(), raf = 0, running = true, first = true;
   function wake() { if (!motionOn && running && !raf) raf = requestAnimationFrame(frame); }
   function frame(now) {
@@ -294,7 +294,8 @@ export function mount(map, { forceMotion = false } = {}) {
       const x = ((tmp.x + 1) / 2 * W).toFixed(1), y = ((1 - tmp.y) / 2 * H).toFixed(1);
       if (a.pin) { a.el.style.transform = `translate(${x}px, ${y}px)`; a.el.style.visibility = trans ? 'hidden' : ''; return; }
       a.el.style.transform = `translate(${x}px, ${y}px) translate(${a.al}, -50%)`;
-      a.el.classList.toggle('on', !trans && I > 1 && (focus ? focus === a.r : (a.key || !small.matches)));
+      const show = focus ? focus === a.r : (a.key || !small.matches);
+      a.mark.visible = show; a.el.classList.toggle('on', !trans && I > 1 && show);
     });
     renderer.render(scene, camera);
     if (first) { first = false; map.classList.add('is-3d'); }

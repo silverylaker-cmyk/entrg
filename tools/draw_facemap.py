@@ -9,10 +9,10 @@ data-z 는 3D로 볼 때 그 조각이 떠 있는 높이이고, assets/hero3d-sc
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-C = dict(skin="#fffcf7", hair="#f0e3d0", line="#cdbba3",
+C = dict(skin="#fffcf7", hair="#f5ebdd", line="#d2c1aa",
          ear=("#e4eefd", "#c9dcfa", "#a9c5f3", "#7fa3e3", "#24418f"),
          nose=("#e0f4ea", "#c3e8d5", "#a2d8bf", "#6bb898", "#0c5a45"),
-         throat=("#fdeedd", "#fbd9b4", "#f6c08b", "#e39a55", "#834504"))
+         throat=("#fdeedd", "#ffd7ad", "#fac18a", "#e39a55", "#834504"))
 
 HEAD="M462 640 C456 602 454 566 464 534 C474 506 496 484 512 456 C536 414 546 352 538 292 C528 206 482 138 404 112 C362 98 312 96 272 106 C222 118 186 152 174 200 C168 222 168 242 171 256 C174 270 170 282 162 295 C150 313 137 329 127 344 C121 354 124 363 135 366 C142 368 149 368 152 372 C153 380 147 386 148 393 C150 399 158 401 163 404 C158 407 152 411 153 418 C154 426 162 428 165 434 C160 446 157 460 163 472 C170 486 186 493 206 497 C236 503 260 508 271 522 C284 540 284 590 284 640"
 HAIR="M175 196 C188 146 222 116 274 104 C314 95 364 97 406 111 C484 137 530 206 540 292 C547 352 537 414 513 456 C503 474 491 490 481 506 C466 500 458 484 458 462 C458 434 474 414 482 384 C490 350 500 310 494 268 C490 240 470 228 448 232 C432 235 424 246 420 262 C418 272 410 276 404 268 C396 238 380 206 350 188 C312 166 250 158 216 174 C200 182 186 190 175 196 Z"
@@ -67,7 +67,7 @@ SVG = "\n          ".join([
     '<desc id="map-desc">DESC</desc>',
     '<g class="fm-base" aria-hidden="true">',
     p(HEAD + " Z", C["skin"], z=0), p(HAIR, C["hair"], z=10),
-    p(HEAD, "none", C["line"], 2.4, 0), p(FEAT, "none", C["line"], 2.6, 12), "</g>",
+    p(HEAD, "none", C["line"], 2.4, 12), p(FEAT, "none", C["line"], 2.6, 12), "</g>",
     region("throat", p(THR, T[1], z=16), p(TONGUE, T[0], T[2], 1.6, 20), p(EPI, T[2], z=24),
            oval(305, 428, 9, 16, 0, T[2], 24), p(CORD, "none", T[3], 4, 26, 'class="m-cord"')),
     '<g class="m-waves-throat" aria-hidden="true"></g>',
@@ -79,17 +79,17 @@ SVG = "\n          ".join([
            p(TUBE, "none", N[2], 9, 34, 'class="m-tube"')),
     '<g class="m-breath" aria-hidden="true"></g>',
     stop("nose", 194, 208, "부비동(이마)", 216, 214),
-    stop("nose", 238, 296, "부비동(광대 뒤)", 200, 250, lead=(238, 256)),
+    stop("nose", 238, 296, "부비동(광대 뒤)", 196, 250, lead=(238, 256)),
     stop("nose", 164, 348, "비강", 178, 354, key=True),
-    stop("nose", 322, 366, "비인두", 344, 392, lead=(340, 384)), "</g>",
+    stop("nose", 322, 366, "비인두", 344, 401, lead=(340, 392)), "</g>",
     region("ear", p(EAR, E[1], z=50), p(CANAL, E[2], z=44), p(CONCHA, E[2], z=52), p(MID, E[2], z=40),
            p(EAR_IN, "none", E[3], 2.4, 54), p(DRUM, "none", E[4], 3, 46),
            p(COCH, "none", E[3], 4, 40, 'class="m-cochlea"'), p(CANALS, "none", E[3], 4, 40)),
     '<g class="m-waves-ear" aria-hidden="true"></g>',
     stop("ear", 420, 317, "외이도", 424, 416, lead=(442, 398)),
     stop("ear", 402, 317, "고막과 중이", 380, 372, "middle", True, (392, 354)),
-    stop("ear", 372, 318, "달팽이관", 358, 262, "end", lead=(350, 267)),
-    stop("ear", 384, 284, "반고리관", 368, 242, lead=(388, 248)), "</g>",
+    stop("ear", 372, 318, "달팽이관", 372, 250, "end", lead=(356, 256)),
+    stop("ear", 384, 284, "반고리관", 386, 232, lead=(402, 238)), "</g>",
     *[f'<circle class="m-traveler" data-r="{r}" r="6" cx="-20" cy="-20" fill="{C[r][3]}" data-for="route-{r}"/>' for r in ("nose", "ear", "throat")],
     hit("ear", "귀", "346,232 430,228 508,240 512,300 484,396 420,394 344,346", 572, 300, 503, 296),
     hit("nose", "코", "116,356 168,280 180,184 220,186 236,256 312,262 338,300 338,372 296,366 176,368 142,374", 102, 262, 140, 330),
