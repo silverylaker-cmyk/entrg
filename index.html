@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="/assets/site.css?v=20261228s7">
   <link rel="stylesheet" href="/assets/theme.css?v=20261228s7">
   <link rel="stylesheet" href="/assets/facemap.css?v=20261228s7">
-  <link rel="stylesheet" href="/assets/trip-band.css?v=20261228s7">
   <link rel="stylesheet" href="/assets/home.css?v=20261228s7">
   <script type="importmap">
   { "imports": {
@@ -168,9 +167,9 @@
           <a class="r-throat" href="/throat/" data-route="throat" data-k="목"><span class="rp-t">목 탐험하기</span><span class="rp-sub">목소리와 잠의 길</span></a>
         </div>
         <p class="map-hint" id="map-hint" hidden>얼굴의 <b>귀·코·목</b>을 가리켜 보고, 눌러서 들어가 보세요.</p>
-        <button type="button" class="map-3d-on" id="map-3d-on" hidden>움직이는 3D 지도 보기</button>
       </div>
 
+      <div class="map-panel">
       <div class="map" id="map">
         <svg viewBox="56 60 560 580" role="group" aria-labelledby="map-title map-desc">
           <title id="map-title">귀, 코, 목 탐험 지도</title>
@@ -269,10 +268,15 @@
           <a class="fm-hit" data-r="throat" href="/throat/" aria-label="목 탐험로로 들어가기"><polygon class="fm-zone" points="146,388 210,392 300,396 348,382 352,470 334,560 322,640 268,640 272,508 196,494 158,446"/><g class="m-layer" data-r="throat"><g class="m-pin throat"><circle class="fm-ring" cx="238" cy="594" r="19"/><circle cx="238" cy="594" r="19"/><text x="238" y="594">목</text></g></g></a>
         </svg>
       </div>
+      </div>
+
+      <ul class="home-ways">
+        <li><img src="/assets/trip-band.webp" width="1600" height="520" alt="" loading="lazy"><a href="/explore/">귓속으로 들어가기</a></li>
+        <li><svg class="way-3d" viewBox="70 60 520 600" aria-hidden="true"><path d="M452 640 C450 598 446 560 454 528 C462 500 486 478 504 452 C528 414 540 350 532 290 C524 214 482 140 410 112 C370 97 322 94 282 100 C222 110 184 146 172 196 C166 222 168 246 174 262 C176 272 174 280 168 288 C156 306 140 326 127 343 C120 352 121 362 132 364 C140 366 146 367 150 371 C149 380 144 386 147 392 C150 398 156 400 160 403 C156 406 150 410 150 416 C150 424 158 428 164 432 C158 444 154 456 158 468 C162 482 172 490 188 494 C220 500 250 502 272 510 C284 540 290 590 292 640 Z"/><path d="M310 74 L320 73 L329 74 L338 76 L346 78 L354 80 L362 82 L370 83 L378 85 L386 87 L394 88 L404 89 L414 89 L424 89 L432 88 L440 86 L448 84 L458 83 L468 84 L474 87 L480 92 L484 96 L488 102 L492 108 L496 115 L500 122 L503 128 L506 134 L510 142 L513 148 L517 154 L521 160 L525 166 L529 172 L534 178 L538 183 L543 188 L548 194 L552 198 L558 204 L562 209 L566 214 L570 220 L574 227 L577 234 L579 242 L580 250 L580 260 L579 268 L576 275 L572 282 L568 287 L563 292 L558 296 L552 302 L548 307 L544 313 L540 320 L537 326 L534 333 L532 340 L529 348 L526 355 L524 362 L520 370 L517 376 L513 382 L508 388 L503 392 L496 396 L490 398 L481 400 L472 401 L462 402 L454 403 L446 406 L440 409 L434 414 L430 419 L426 426 L423 432 L421 440 L418 448 L416 456 L414 464 L412 471 L410 478 L406 486 L403 492 L400 498 L396 505 L392 512 L388 518 L385 524 L382 530 L378 538 L375 544 L372 551 L369 558 L366 564 L362 572 L359 578 L356 584 L352 590 L347 596 L340 600 L332 601 L324 599 L318 595 L313 590 L308 584 L304 578 L301 572 L298 566 L294 558 L292 552 L289 544 L286 537 L283 530 L281 522 L278 514 L276 508 L273 500 L270 492 L268 486 L264 478 L261 472 L258 466 L253 460 L249 454 L244 449 L238 444 L234 440 L228 435 L222 430 L217 426 L212 422 L206 416 L202 412 L196 406 L192 402 L186 396 L182 391 L177 386 L172 380 L168 375 L164 370 L160 364 L155 358 L151 352 L147 346 L144 340 L140 333 L136 326 L133 320 L130 314 L126 306 L123 300 L120 292 L118 286 L115 278 L112 270 L111 262 L109 254 L108 244 L108 236 L108 228 L109 218 L111 210 L114 202 L117 196 L121 190 L126 185 L131 180 L136 176 L142 172 L148 167 L153 162 L158 156 L162 150 L166 144 L169 138 L173 132 L176 125 L180 118 L183 112 L187 106 L192 100 L196 96 L202 92 L210 88 L218 86 L226 86 L236 86 L244 86 L254 87 L264 87 L272 86 L280 84 L288 81 L296 78 L302 76 L310 74"/><path d="M358 166 L368 164 L378 164 L386 166 L394 169 L400 172 L406 176 L412 181 L416 186 L421 192 L425 198 L428 204 L432 212 L434 218 L436 226 L438 234 L440 242 L442 251 L444 260 L446 268 L448 276 L449 284 L450 294 L449 304 L446 312 L442 318 L438 322 L432 326 L424 330 L416 332 L408 333 L398 333 L388 334 L380 335 L373 338 L366 342 L361 346 L356 350 L350 354 L344 358 L336 362 L328 364 L320 365 L311 364 L302 363 L294 362 L284 360 L276 359 L266 359 L258 358 L248 357 L240 355 L232 352 L226 349 L220 345 L215 340 L211 334 L208 326 L208 319 L210 310 L213 304 L216 298 L220 292 L225 286 L229 280 L233 274 L236 267 L239 260 L241 252 L244 244 L246 236 L248 228 L250 221 L253 214 L257 208 L262 202 L267 198 L274 194 L280 191 L288 189 L296 186 L304 184 L311 182 L318 180 L326 177 L333 174 L340 171 L348 168 L356 166"/></svg><button type="button" class="map-3d-on" id="map-3d-on" hidden>움직이는 3D 지도 보기</button></li>
+        <li><img src="/assets/figures/tinnitus-high-frequency-trt/hero.webp" width="1200" height="675" alt="" loading="lazy"><a href="#read">지금 읽을 수 있는 글</a></li>
+      </ul>
     </section>
     </div>
-
-    <a class="trip-band" href="/explore/"><img src="/assets/trip-band.webp" width="1600" height="520" alt="" loading="lazy"><span class="in"><strong>귀, 코, 목 안쪽으로 떠나는 탐험</strong><span class="go">귓속으로 들어가기</span></span></a>
 
     <section class="expeditions wrap" aria-labelledby="exp-title">
       <div class="section-head">

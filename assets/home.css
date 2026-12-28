@@ -22,3 +22,56 @@
   .ask-examples { margin-top: 14px; }
   .ask-note { margin-top: 16px; }
 }
+
+/* ── 얼굴 지도: 큰 그림 하나 + 작은 안내 셋 ── */
+.stage-band { margin-top: clamp(48px, 5vw, 64px); }
+.stage-band .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(32px, 5vw, 72px); row-gap: 0; align-items: start;
+  grid-template-areas: "map title" "map lede" "map ways" "picks picks"; }
+.stage-band .hero > div:first-child { display: contents; }
+.hero #hero-title { grid-area: title; margin: 8px 0 0; }
+.hero #hero-title span { display: inline; }
+.hero .lede { grid-area: lede; margin: 14px 0 0; font-size: 18px; }
+.map-hint { grid-area: map; align-self: end; justify-self: center; z-index: 1; margin: 0 0 18px; padding: 0 16px; text-align: center; pointer-events: none; }
+.map-panel { grid-area: map; display: grid; justify-items: center; padding: 28px 24px 56px; border-radius: 28px; background: var(--t-sky-tint); }
+.map-panel .map { width: min(100%, 600px); }
+html[data-fm="a"] .stage-band:not(.fm-dark) .map-panel { --paper: var(--t-sky-tint); --fm-skin-0: #fff; --fm-skin-1: #f1f6f8; }
+.stage-band .routes-pick { grid-area: picks; }
+.home-ways { grid-area: ways; align-self: end; list-style: none; margin: 32px 0 0; padding: 0; }
+.home-ways li { position: relative; display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.home-ways li:last-child { padding-bottom: 0; }
+.home-ways li:has([hidden]) { display: none; }
+.home-ways img, .home-ways svg { width: 132px; height: 92px; border-radius: 14px; object-fit: cover; }
+.home-ways img[src*="trip-band"] { object-position: 82% 50%; }
+.home-ways .way-3d { background: #0b1d18; padding: 8px; }
+.way-3d path { fill: none; stroke: #7cc4e8; stroke-width: 5; opacity: .5; }
+.way-3d path:first-child { opacity: 1; stroke-width: 7; }
+.home-ways a, html[data-fm="a"] .stage-band:not(.fm-dark) .home-ways .map-3d-on, .home-ways .map-3d-on { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); font-size: 20px; font-weight: 600; line-height: 1.35; word-break: keep-all; }
+.home-ways :is(a, .map-3d-on)::before { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.home-ways :is(a, .map-3d-on)::after { content: "→"; font-weight: 400; }
+.home-ways a[href="#read"]::after { content: "↓"; }
+.home-ways :is(a, .map-3d-on):hover { text-decoration: underline; text-underline-offset: 5px; }
+.home-ways :is(a, .map-3d-on):focus-visible::before { outline: 3px solid var(--focus); }
+.home-ways .map-3d-on[hidden] { display: none !important; }
+/* 3D를 켜면 무대 전체가 어두워집니다 */
+.stage-band.fm-dark .hero { padding: 32px; }
+.stage-band.fm-dark .map-panel { background: none; padding: 0 0 40px; }
+@media (min-width: 881px) {
+  html[data-fm="a"] .stage-band .routes-pick { flex-direction: row; gap: 32px; max-width: none; margin-top: 40px; border: 0; }
+  html[data-fm="a"] .stage-band .routes-pick a, html[data-fm="a"] .stage-band:not(.fm-dark) .routes-pick a { flex: 1; min-height: 84px; border-width: 1px 0; }
+}
+@media (max-width: 880px) {
+  .stage-band .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "title" "map" "picks" "lede" "ways"; }
+  html[data-fm="a"] .stage-band .hero .map { margin: 0; order: 0; }
+  .map-panel { margin-top: 18px; padding: 16px 12px 60px; border-radius: 24px; }
+  html[data-fm] .map-panel .fm-card { width: 100%; margin: 8px 0 12px; }
+  html[data-fm="a"] .stage-band .routes-pick { margin-top: 12px; border-top: 0; }
+  html[data-fm="a"] .stage-band:not(.fm-dark) .hero .lede { margin-top: 28px; }
+  .home-ways { margin-top: 20px; }
+  .home-ways li { grid-template-columns: 108px 1fr; gap: 16px; }
+  .home-ways img, .home-ways svg { width: 108px; height: 80px; }
+  .stage-band.fm-dark .hero { padding: 24px var(--gutter); }
+}
+@media (prefers-color-scheme: dark) {
+  html[data-fm="a"]:not([data-theme="light"]) .stage-band:not(.fm-dark) .map-panel { --fm-skin-0: #24475a; --fm-skin-1: #1c3948; }
+  :root:not([data-theme="light"]) .home-ways img { filter: brightness(.82); }
+}
