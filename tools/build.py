@@ -18,8 +18,14 @@
      (질환 페이지 대신 글이 있으면 "article": "<글 slug>" 를 달면 목록에서 그 글이 열린다)
   3. python3 tools/build.py
 
+질환 그림 바꾸기(대문 '세 갈래 탐험로', 네모난 작은 그림)
+  - assets/stops/<slug>.webp (또는 .jpg, .png) 파일을 넣고 python3 tools/build.py 를 돌리면
+    코드로 그린 그림(<slug>.svg) 대신 그 그림이 나옵니다. 네모(1:1), 한 변 288px 정도면 충분합니다.
+  - 코드로 그린 그림은 tools/draw_stops.py 가 만듭니다.
+
 사용: python3 tools/build.py
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -61,6 +67,7 @@ HEAD = """<!doctype html>
   <link rel="stylesheet" href="/assets/site.css?v={css_v}">
   <link rel="stylesheet" href="/assets/theme.css?v=20261228s7">
   <script>try{{var a=sessionStorage.getItem("entrg-arrive");if(a){{sessionStorage.removeItem("entrg-arrive");document.documentElement.classList.add("arrive","arrive-"+a)}}}}catch(e){{}}</script>
+  <script src="/assets/nav.js?v=20261228s7" defer></script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
 {jsonld}
@@ -90,12 +97,53 @@ FOOT = """
 NAV = [("ear", "/ear/", "귀"), ("nose", "/nose/", "코"), ("throat", "/throat/", "목"), ("about", "/about/", "소개")]
 
 
+CHEVRON = '<svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def nav_sub(region):
+    """머리글에서 귀·코·목 아래로 펼쳐지는 세부 항목. 여는 동작은 assets/nav.js."""
+    rid, name = region["id"], region["name"]
+    out = [f'        <div class="nav-sub" id="nav-{rid}" hidden>', '          <div class="nav-sub-in">',
+           f'            <p class="nav-go"><a href="/{rid}/">{name} 탐험하기</a><span>{escape(region["route"])}</span></p>',
+           '            <div class="nav-groups">']
+    for seg in region["segments"]:
+        lis = []
+        for st in seg["stops"]:
+            href = stop_href(region, seg, st)
+            nm = escape(st["name"])
+            lis.append(f'<li><a href="{href}">{nm}</a></li>' if href
+                       else f'<li><span>{nm}<span class="sr-only"> (준비 중)</span></span></li>')
+        out.append(f'              <div><p>{escape(seg["name"])}</p><ul>{"".join(lis)}</ul></div>')
+    out += ['            </div>', '            <p class="nav-note">밑줄이 없는 항목은 준비 중입니다.</p>', '          </div>', '        </div>']
+    return "\n".join(out)
+
+
 def nav(current=None):
+    regions = {r["id"]: r for r in DATA["regions"]}
     out = []
     for key, href, label in NAV:
         cur = ' aria-current="page"' if key == current else ""
-        out.append(f'      <a href="{href}"{cur}>{label}</a>')
+        if key not in regions:
+            out.append(f'      <a href="{href}"{cur}>{label}</a>')
+            continue
+        out.append(f'      <div class="nav-item">')
+        out.append(f'        <span class="nav-top"><a href="{href}"{cur}>{label}</a>'
+                   f'<button type="button" hidden aria-expanded="false" aria-controls="nav-{key}" aria-label="{label} 세부 항목">{CHEVRON}</button></span>')
+        out.append(nav_sub(regions[key]))
+        out.append('      </div>')
     return "\n".join(out)
+
+
+# 손으로 쓴 페이지의 머리글 메뉴도 같은 것으로 맞춥니다.
+HAND_PAGES = [("index.html", None), ("about/index.html", "about"), ("404.html", None)]
+
+
+def sync_nav():
+    for rel, cur in HAND_PAGES:
+        p = ROOT / rel
+        s = p.read_text(encoding="utf-8")
+        s = re.sub(r'(<nav class="site-nav"[^>]*>\n).*?(\n    </nav>)', lambda m: m.group(1) + nav(cur) + m.group(2), s, count=1, flags=re.S)
+        p.write_text(s, encoding="utf-8")
 
 
 def ld(graph, indent="  "):
@@ -190,6 +238,22 @@ def read_cards():
     return "\n".join(out)
 
 
+STOP_DIR = ROOT / "assets" / "stops"
+STOP_FALLBACK = {"chronic-sinusitis": "/assets/figures/card-sinusitis.svg"}
+
+
+def stop_pic(slug):
+    """질환의 작은 그림. 사진 파일(webp·jpg·png)이 있으면 그것, 없으면 코드로 그린 svg."""
+    for ext in ("webp", "jpg", "png", "svg"):
+        f = STOP_DIR / f"{slug}.{ext}"
+        if f.exists():
+            v = hashlib.md5(f.read_bytes()).hexdigest()[:6]
+            return f"/assets/stops/{slug}.{ext}?v={v}"
+    if slug in STOP_FALLBACK:
+        return STOP_FALLBACK[slug]
+    raise SystemExit(f"그림이 없습니다: assets/stops/{slug}.webp")
+
+
 def route_list(region, with_symptom=False, indent="        "):
     lines = [f'{indent}<ol class="line {region["id"]}">']
     soon = 0
@@ -200,11 +264,12 @@ def route_list(region, with_symptom=False, indent="        "):
         for st in seg["stops"]:
             name = escape(st["name"])
             sym = f'<span class="sym">{escape(st["symptom"])}</span>' if with_symptom else ""
+            pic = "" if with_symptom else f'<img src="{stop_pic(st["slug"])}" width="72" height="72" alt="" loading="lazy">'
             href = stop_href(region, seg, st)
             if href:
-                lines.append(f'{indent}  <li class="stop open"><a href="{href}">{name}</a>{sym}</li>')
+                lines.append(f'{indent}  <li class="stop open">{pic}<a href="{href}">{name}</a>{sym}</li>')
             else:
-                lines.append(f'{indent}  <li class="stop"><span class="soon">{name}<span class="sr-only"> (준비 중)</span></span>{sym}</li>')
+                lines.append(f'{indent}  <li class="stop">{pic}<span class="soon">{name}<span class="sr-only"> (준비 중)</span></span>{sym}</li>')
                 soon += 1
     lines.append(f"{indent}</ol>")
     if soon and not with_symptom:
@@ -238,6 +303,7 @@ def build_home():
         parts.append(route_list(r, indent="          "))
         parts.append("        </div>")
     parts.append("      </div>")
+    parts.append('      <p class="route-note">그림 일부는 이해를 돕기 위해 AI로 만든 의학 일러스트입니다.</p>')
     block = "\n".join(parts)
     p = ROOT / "index.html"
     s = p.read_text(encoding="utf-8")
@@ -667,6 +733,7 @@ def build_llms():
 
 
 if __name__ == "__main__":
+    sync_nav()
     build_home()
     for region in DATA["regions"]:
         build_hub(region)

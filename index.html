@@ -25,6 +25,7 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   } }
   </script>
+  <script src="/assets/nav.js?v=20261228s7" defer></script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <!-- build:jsonld -->
   <script type="application/ld+json">
@@ -127,9 +128,51 @@
   <header class="site-header">
     <a class="wordmark" href="/"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>귀코목 알지</a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="/ear/">귀</a>
-      <a href="/nose/">코</a>
-      <a href="/throat/">목</a>
+      <div class="nav-item">
+        <span class="nav-top"><a href="/ear/">귀</a><button type="button" hidden aria-expanded="false" aria-controls="nav-ear" aria-label="귀 세부 항목"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
+        <div class="nav-sub" id="nav-ear" hidden>
+          <div class="nav-sub-in">
+            <p class="nav-go"><a href="/ear/">귀 탐험하기</a><span>소리와 균형의 길</span></p>
+            <div class="nav-groups">
+              <div><p>바깥귀</p><ul><li><a href="/ear/preauricular-fistula/">전이개 누공</a></li><li><span>외이도염<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>고막과 중이</p><ul><li><span>급성 중이염<span class="sr-only"> (준비 중)</span></span></li><li><span>삼출성 중이염<span class="sr-only"> (준비 중)</span></span></li><li><span>만성 중이염<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>달팽이관</p><ul><li><span>돌발성 난청<span class="sr-only"> (준비 중)</span></span></li><li><a href="/ear/tinnitus-high-frequency-trt/">이명</a></li></ul></div>
+              <div><p>전정과 반고리관</p><ul><li><span>이석증<span class="sr-only"> (준비 중)</span></span></li><li><span>전정신경염<span class="sr-only"> (준비 중)</span></span></li><li><span>메니에르병<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+            </div>
+            <p class="nav-note">밑줄이 없는 항목은 준비 중입니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top"><a href="/nose/">코</a><button type="button" hidden aria-expanded="false" aria-controls="nav-nose" aria-label="코 세부 항목"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
+        <div class="nav-sub" id="nav-nose" hidden>
+          <div class="nav-sub-in">
+            <p class="nav-go"><a href="/nose/">코 탐험하기</a><span>숨과 냄새의 길</span></p>
+            <div class="nav-groups">
+              <div><p>콧구멍과 비강</p><ul><li><span>코피<span class="sr-only"> (준비 중)</span></span></li><li><span>비중격만곡증<span class="sr-only"> (준비 중)</span></span></li><li><span>하비갑개 비대<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>코 점막</p><ul><li><span>알레르기 비염<span class="sr-only"> (준비 중)</span></span></li><li><span>비알레르기성 비염<span class="sr-only"> (준비 중)</span></span></li><li><span>약물성 비염<span class="sr-only"> (준비 중)</span></span></li><li><span>비용종<span class="sr-only"> (준비 중)</span></span></li><li><span>후각 장애<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>부비동</p><ul><li><span>급성 부비동염<span class="sr-only"> (준비 중)</span></span></li><li><a href="/nose/chronic-sinusitis/">만성 부비동염(축농증)</a></li><li><span>치성 부비동염<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>코 뒤쪽</p><ul><li><span>후비루<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+            </div>
+            <p class="nav-note">밑줄이 없는 항목은 준비 중입니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top"><a href="/throat/">목</a><button type="button" hidden aria-expanded="false" aria-controls="nav-throat" aria-label="목 세부 항목"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
+        <div class="nav-sub" id="nav-throat" hidden>
+          <div class="nav-sub-in">
+            <p class="nav-go"><a href="/throat/">목 탐험하기</a><span>목소리와 잠의 길</span></p>
+            <div class="nav-groups">
+              <div><p>편도</p><ul><li><span>편도결석<span class="sr-only"> (준비 중)</span></span></li><li><span>급성 편도염<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>잠잘 때의 숨길</p><ul><li><span>코골이<span class="sr-only"> (준비 중)</span></span></li><li><span>폐쇄성 수면무호흡<span class="sr-only"> (준비 중)</span></span></li><li><span>소아 코골이와 수면무호흡<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>인두와 후두</p><ul><li><span>인후두 역류<span class="sr-only"> (준비 중)</span></span></li><li><span>목 이물감<span class="sr-only"> (준비 중)</span></span></li><li><span>성대결절과 폴립<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+              <div><p>목 바깥</p><ul><li><span>목 멍울<span class="sr-only"> (준비 중)</span></span></li></ul></div>
+            </div>
+            <p class="nav-note">밑줄이 없는 항목은 준비 중입니다.</p>
+          </div>
+        </div>
+      </div>
       <a href="/about/">소개</a>
     </nav>
   </header>
@@ -159,7 +202,7 @@
     <div class="stage-band on-stage">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
-        <h2 id="hero-title"><span>귀, 코, 목</span><span>안쪽으로 떠나는</span><span class="acc">탐험</span></h2>
+        <h2 id="hero-title"><span>귀, 코, 목</span> <span>안쪽으로 떠나는</span> <span class="acc">탐험</span></h2>
         <p class="lede">소리가 들어오는 길, 숨이 지나는 길, 목소리가 나오는 길. 이비인후과 전문의가 그 길 위에서 생기는 질환을 하나씩 짚어 드립니다.</p>
         <div class="routes-pick">
           <a class="r-ear" href="/ear/" data-route="ear" data-k="귀"><span class="rp-t">귀 탐험하기</span><span class="rp-sub">소리와 균형의 길</span></a>
@@ -301,19 +344,19 @@
           <p>바깥귀에서 고막과 중이를 지나, 소리를 듣고 균형을 잡는 속귀까지 들어갑니다.</p>
           <ol class="line ear">
             <li class="seg has-open" aria-hidden="true">바깥귀</li>
-            <li class="stop open"><a href="/ear/preauricular-fistula/">전이개 누공</a></li>
-            <li class="stop"><span class="soon">외이도염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop open"><img src="/assets/stops/preauricular-fistula.webp?v=7d3ae4" width="72" height="72" alt="" loading="lazy"><a href="/ear/preauricular-fistula/">전이개 누공</a></li>
+            <li class="stop"><img src="/assets/stops/otitis-externa.svg?v=20e552" width="72" height="72" alt="" loading="lazy"><span class="soon">외이도염<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg" aria-hidden="true">고막과 중이</li>
-            <li class="stop"><span class="soon">급성 중이염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">삼출성 중이염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">만성 중이염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/acute-otitis-media.svg?v=13b33a" width="72" height="72" alt="" loading="lazy"><span class="soon">급성 중이염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/otitis-media-effusion.svg?v=1c4e5b" width="72" height="72" alt="" loading="lazy"><span class="soon">삼출성 중이염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/chronic-otitis-media.svg?v=3a430c" width="72" height="72" alt="" loading="lazy"><span class="soon">만성 중이염<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg has-open" aria-hidden="true">달팽이관</li>
-            <li class="stop"><span class="soon">돌발성 난청<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop open"><a href="/ear/tinnitus-high-frequency-trt/">이명</a></li>
+            <li class="stop"><img src="/assets/stops/sudden-hearing-loss.svg?v=fcb348" width="72" height="72" alt="" loading="lazy"><span class="soon">돌발성 난청<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop open"><img src="/assets/stops/tinnitus.webp?v=b1b58d" width="72" height="72" alt="" loading="lazy"><a href="/ear/tinnitus-high-frequency-trt/">이명</a></li>
             <li class="seg" aria-hidden="true">전정과 반고리관</li>
-            <li class="stop"><span class="soon">이석증<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">전정신경염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">메니에르병<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/bppv.svg?v=05ce76" width="72" height="72" alt="" loading="lazy"><span class="soon">이석증<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/vestibular-neuritis.svg?v=5f11f4" width="72" height="72" alt="" loading="lazy"><span class="soon">전정신경염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/menieres-disease.svg?v=59bf6f" width="72" height="72" alt="" loading="lazy"><span class="soon">메니에르병<span class="sr-only"> (준비 중)</span></span></li>
           </ol>
           <button type="button" class="more-soon" hidden aria-expanded="false">준비 중인 질환 8개 더 보기</button>
         </div>
@@ -322,21 +365,21 @@
           <p>콧구멍에서 비강과 부비동을 지나, 목으로 넘어가는 코 뒤쪽까지 따라갑니다.</p>
           <ol class="line nose">
             <li class="seg" aria-hidden="true">콧구멍과 비강</li>
-            <li class="stop"><span class="soon">코피<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">비중격만곡증<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">하비갑개 비대<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/nosebleed.svg?v=a89b2e" width="72" height="72" alt="" loading="lazy"><span class="soon">코피<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/deviated-septum.webp?v=20aa4a" width="72" height="72" alt="" loading="lazy"><span class="soon">비중격만곡증<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/turbinate-hypertrophy.svg?v=f4e4a0" width="72" height="72" alt="" loading="lazy"><span class="soon">하비갑개 비대<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg" aria-hidden="true">코 점막</li>
-            <li class="stop"><span class="soon">알레르기 비염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">비알레르기성 비염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">약물성 비염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">비용종<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">후각 장애<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/allergic-rhinitis.webp?v=740491" width="72" height="72" alt="" loading="lazy"><span class="soon">알레르기 비염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/nonallergic-rhinitis.webp?v=422d73" width="72" height="72" alt="" loading="lazy"><span class="soon">비알레르기성 비염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/rhinitis-medicamentosa.webp?v=8ad915" width="72" height="72" alt="" loading="lazy"><span class="soon">약물성 비염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/nasal-polyps.svg?v=197de1" width="72" height="72" alt="" loading="lazy"><span class="soon">비용종<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/smell-loss.svg?v=d21de5" width="72" height="72" alt="" loading="lazy"><span class="soon">후각 장애<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg has-open" aria-hidden="true">부비동</li>
-            <li class="stop"><span class="soon">급성 부비동염<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop open"><a href="/nose/chronic-sinusitis/">만성 부비동염(축농증)</a></li>
-            <li class="stop"><span class="soon">치성 부비동염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/acute-sinusitis.svg?v=7fe358" width="72" height="72" alt="" loading="lazy"><span class="soon">급성 부비동염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop open"><img src="/assets/figures/card-sinusitis.svg" width="72" height="72" alt="" loading="lazy"><a href="/nose/chronic-sinusitis/">만성 부비동염(축농증)</a></li>
+            <li class="stop"><img src="/assets/stops/odontogenic-sinusitis.svg?v=f91799" width="72" height="72" alt="" loading="lazy"><span class="soon">치성 부비동염<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg" aria-hidden="true">코 뒤쪽</li>
-            <li class="stop"><span class="soon">후비루<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/postnasal-drip.svg?v=d0329d" width="72" height="72" alt="" loading="lazy"><span class="soon">후비루<span class="sr-only"> (준비 중)</span></span></li>
           </ol>
           <button type="button" class="more-soon" hidden aria-expanded="false">준비 중인 질환 11개 더 보기</button>
         </div>
@@ -345,22 +388,23 @@
           <p>편도에서 인두를 지나 성대까지 내려가고, 잠잘 때 좁아지는 숨길도 함께 봅니다.</p>
           <ol class="line throat">
             <li class="seg" aria-hidden="true">편도</li>
-            <li class="stop"><span class="soon">편도결석<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">급성 편도염<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/tonsil-stones.svg?v=008e7f" width="72" height="72" alt="" loading="lazy"><span class="soon">편도결석<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/tonsillitis.svg?v=692990" width="72" height="72" alt="" loading="lazy"><span class="soon">급성 편도염<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg" aria-hidden="true">잠잘 때의 숨길</li>
-            <li class="stop"><span class="soon">코골이<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">폐쇄성 수면무호흡<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">소아 코골이와 수면무호흡<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/snoring.svg?v=cf839a" width="72" height="72" alt="" loading="lazy"><span class="soon">코골이<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/sleep-apnea.svg?v=6981d3" width="72" height="72" alt="" loading="lazy"><span class="soon">폐쇄성 수면무호흡<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/pediatric-sleep-apnea.svg?v=ca1ffe" width="72" height="72" alt="" loading="lazy"><span class="soon">소아 코골이와 수면무호흡<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg" aria-hidden="true">인두와 후두</li>
-            <li class="stop"><span class="soon">인후두 역류<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">목 이물감<span class="sr-only"> (준비 중)</span></span></li>
-            <li class="stop"><span class="soon">성대결절과 폴립<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/laryngopharyngeal-reflux.svg?v=496faf" width="72" height="72" alt="" loading="lazy"><span class="soon">인후두 역류<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/globus.svg?v=e72409" width="72" height="72" alt="" loading="lazy"><span class="soon">목 이물감<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/vocal-nodules.svg?v=0c5b11" width="72" height="72" alt="" loading="lazy"><span class="soon">성대결절과 폴립<span class="sr-only"> (준비 중)</span></span></li>
             <li class="seg" aria-hidden="true">목 바깥</li>
-            <li class="stop"><span class="soon">목 멍울<span class="sr-only"> (준비 중)</span></span></li>
+            <li class="stop"><img src="/assets/stops/neck-lump.svg?v=b3703b" width="72" height="72" alt="" loading="lazy"><span class="soon">목 멍울<span class="sr-only"> (준비 중)</span></span></li>
           </ol>
           <button type="button" class="more-soon" hidden aria-expanded="false">준비 중인 질환 9개 더 보기</button>
         </div>
       </div>
+      <p class="route-note">그림 일부는 이해를 돕기 위해 AI로 만든 의학 일러스트입니다.</p>
       <!-- /build:routes -->
     </section>
 
